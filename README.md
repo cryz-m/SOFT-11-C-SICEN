@@ -31,11 +31,19 @@ El proyecto consiste en el desarrollo e implementación de una solución web par
 
 ```
 ├── docs
+│   ├── general
+│   │   ├── dependencias.md
+│   │   ├── restricciones.md
+│   │   └── supocisiones.md
 │   ├── matriz-de-trazabilidad
 │   │   └── matriz-de-trazabilidad.md
+│   ├── normativas
+│   │   ├── control-de-versiones.md
+│   │   └── nomenclatura-y-formato-del-codigo.md
 │   └── requerimientos
 │       └── requerimientos-funcionales.md
 └── README.md
+
 ```
 
 ---
