@@ -1,4 +1,4 @@
-# Supocisiones
+# Suposiciones
 
 Para el correcto uso de este proyecto se asumen las siguientes proposiciones: 
 
