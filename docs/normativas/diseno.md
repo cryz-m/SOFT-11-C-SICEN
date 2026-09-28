@@ -77,5 +77,5 @@ Antes de dar por aprobado un diseño o prototipo en Figma, se debe revisar lo si
 - [ ] ¿El texto sobre el fondo azul `#003366` es blanco y se lee sin esfuerzo?
 - [ ] ¿Los botones e insumos interactivos muestran cómo se ven al enfocar con el teclado?
 - [ ] ¿Las alertas de error incluyen texto e icono además del color rojo?
-- [ ] ¿Todos los campos de los formularios tienen su etiqueta visible sobre el recuadro?[cite: 1]
+- [ ] ¿Todos los campos de los formularios tienen su etiqueta visible sobre el recuadro?
 - [ ] ¿Las tipografías del cuerpo de texto tienen un tamaño mínimo de 14px?
