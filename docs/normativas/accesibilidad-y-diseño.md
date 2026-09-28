@@ -1,4 +1,4 @@
-# Guía Técnica de Accesibilidad y Sistema de Diseño de UI
+# Normativa Técnica de Accesibilidad y Sistema de Diseño de UI
 
 **Proyecto:** SICEN – Sistema de Gestión de Censos Escolares (DAE / MEP)  
 **Estándar:** WCAG 2.1 Nivel AA  
