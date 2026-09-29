@@ -4,7 +4,7 @@ Para conservar la estabilidad y consistencia del proyecto se define lo siguiente
 
 ## Convenciones de Nomenclatura de Archivos
 
-El proyecto considera las sigueientas categorías para 
+El proyecto considera las siguientes categorías:
 - **Archivos:** nombres en minúsculas y separados por guiones (`kebab-case`).
 - **Carpetas:** nombres en minúsculas, separados por guiones (`kebab-case`) y descriptivos.
 - **Excepciones:** El documento principal de ERS será `README.md`.
@@ -15,7 +15,7 @@ El proyecto considera las sigueientas categorías para
   
 ## Formato del Código
 
-El nombre de las funciones dentro del código utilizara `camelCase`, las variables con `snake_case` y las constantes con `SCREAMING_SNAKE_CASE`.
+El nombre de las funciones dentro del código utilizará `camelCase`, las variables con `snake_case` y las constantes con `SCREAMING_SNAKE_CASE`.
 
 **Ejemplo:**
 - **Funciones:** soyUnaFuncion()

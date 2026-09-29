@@ -2,16 +2,18 @@
 
 ## Resumen
 
-El proyecto consiste en el desarrollo e implementación de una solución web para el Ministerio de Educación Pública (MEP), cuyo objetivo principal es modernizar y automatizar los procesos de levantamiento, registro, seguimiento y validación de información estadística de los centros educativos públicos y privados, sustituyendo los registros manuales actuales. La plataforma debe centralizar los datos para garantizar su confiabilidad y transparencia, e incorporar distintos perfiles de usuario con roles específicos para la creación de formularios, revisión de datos, subsanación de errores, notificaciones y generación de reportes, con el fin de optimizar la gestión institucional y facilitar la toma de decisiones.
+El proyecto consiste en el desarrollo e implementación de una solución web para el Ministerio de Educación Pública (MEP), cuyo objetivo principal es modernizar y automatizar los procesos de levantamiento, registro, seguimiento y validación de información estadística de los centros educativos públicos y privados, sustituyendo los registros manuales actuales. La plataforma debe centralizar los datos en un repositorio único y auditable, de modo que cada registro quede asociado a un usuario y una fecha y no existan duplicados entre censos, e incorporar distintos perfiles de usuario con roles específicos para la creación de formularios, revisión de datos, subsanación de errores y generación de reportes, con el fin de optimizar la gestión institucional y facilitar la toma de decisiones.
 
 ---
 
 ## Características principales
-### Perfiles de Usuario
+### Roles de Usuario
 
-- **Jefatura de la DAE o Administrador General**: Administrador y configurador del sistema.
-- **Técnico de la DAE o Colaborador de Seguimiento**: Revisor, validador y analista operativo.
-- **Director del Centro Educativo o Encargado**: Usuario final, proveedor de datos.
+Los roles se nombran de forma canónica en toda la documentación. Los sinónimos entre paréntesis se declaran únicamente en este glosario.
+
+- **Administrador General** (Jefatura de la DAE): Administrador y configurador del sistema.
+- **Colaborador de Seguimiento** (Técnico de la DAE): Revisor, validador y analista operativo.
+- **Encargado** (Director del Centro Educativo): Usuario final, proveedor de datos.
 
 ### Actores
 - **Ministerio de Educación Pública (MEP)**: Ente rector que requiere la modernización. Es el cliente y dueño del ecosistema donde potencialmente se integrará el sistema como un módulo de su plataforma ministerial.
@@ -21,8 +23,10 @@ El proyecto consiste en el desarrollo e implementación de una solución web par
 ### Tecnologías utilizadas
 
 - **Frontend:** HTML5, CSS, JavaScript y Bootstrap.
-- **Backend:** Node.js (express, mongoose)
-- **Base de Datos:** MongoDB.
+- **Backend:** Node.js (Express.js, Mongoose)
+- **Base de Datos:** MongoDB Atlas (MongoDB online).
+- **Entorno de Desarrollo:** Visual Studio Code, Node.js LTS, npm, Postman e interfaz web de MongoDB Atlas.
+- **Pruebas:** Chrome, Edge y Firefox, con Lighthouse y axe para la revisión de accesibilidad.
 - **Control de Versiones:** GitHub.
 
 ---
@@ -30,30 +34,44 @@ El proyecto consiste en el desarrollo e implementación de una solución web par
 ## Estructura de carpetas
 
 ```
+.
 ├── docs
-│   ├── general
-│   │   ├── dependencias.md
-│   │   ├── restricciones.md
-│   │   └── supocisiones.md
-│   ├── matriz-de-trazabilidad
-│   │   └── matriz-de-trazabilidad.md
-│   ├── normativas
-│   │   ├── control-de-versiones.md
-│   │   └── nomenclatura-y-formato-del-codigo.md
-│   └── requerimientos
-│       └── requerimientos-funcionales.md
+│   ├── diagramas
+│   ├── general
+│   │   ├── dependencias.md
+│   │   ├── especificacion-de-diseno-de-software.md
+│   │   ├── restricciones.md
+│   │   └── suposiciones.md
+│   ├── matriz-de-trazabilidad
+│   │   └── matriz-de-trazabilidad.md
+│   ├── normativas
+│   │   ├── accesibilidad-y-diseño.md
+│   │   ├── control-de-versiones.md
+│   │   └── nomenclatura-y-formato-del-codigo.md
+│   ├── prototipos
+│   │   ├── administrador-general/
+│   │   ├── colaborador-de-seguimiento/
+│   │   ├── encargado/
+│   │   └── general/
+│   └── requerimientos
+│       └── requerimientos-funcionales.md
 └── README.md
-
 ```
+
+Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por cada rol y 2 compartidas entre la página de bienvenida y el inicio de sesión.
 
 ---
 
 ## Documentación
 
-- [Supocisiones](docs/general/supocisiones.md)
+- [Suposiciones](docs/general/suposiciones.md)
 - [Restricciones](docs/general/restricciones.md)
 - [Dependencias](docs/general/dependencias.md)
 - [Requerimientos Funcionales](docs/requerimientos/requerimientos-funcionales.md)
 - [Matriz de Trazabilidad](docs/matriz-de-trazabilidad/matriz-de-trazabilidad.md)
 - [Normativa de Nomenclatura y Formato del Código](docs/normativas/nomenclatura-y-formato-del-codigo.md)
 - [Normativa para el Control de Versiones](docs/normativas/control-de-versiones.md)
+- [Normativa Técnica de Accesibilidad y Diseño de UI](docs/normativas/accesibilidad-y-diseño.md)
+- [Especificación de Diseño de Software](docs/general/especificacion-de-diseno-de-software.md)
+- Diagramas: `docs/diagramas/`, con el diagrama de casos de uso y los mapas de sitio de los tres roles.
+- Prototipos: `docs/prototipos/`, con las carpetas `administrador-general/`, `colaborador-de-seguimiento/`, `encargado/` y `general/`.
