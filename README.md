@@ -23,8 +23,10 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 ### Tecnologías utilizadas
 
 - **Frontend:** HTML5, CSS, JavaScript y Bootstrap.
-- **Backend:** Node.js (express, mongoose)
+- **Backend:** Node.js (Express.js, Mongoose)
 - **Base de Datos:** MongoDB Atlas (MongoDB online).
+- **Entorno de Desarrollo:** Visual Studio Code, Node.js LTS, npm, Postman e interfaz web de MongoDB Atlas.
+- **Pruebas:** Chrome, Edge y Firefox, con Lighthouse y axe para la revisión de accesibilidad.
 - **Control de Versiones:** GitHub.
 
 ---
@@ -32,20 +34,32 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 ## Estructura de carpetas
 
 ```
+.
 ├── docs
+│   ├── diagramas
+│   │   └── diagramas.md
 │   ├── general
 │   │   ├── dependencias.md
+│   │   ├── especificacion-de-diseno-de-software.md
 │   │   ├── restricciones.md
 │   │   └── suposiciones.md
 │   ├── matriz-de-trazabilidad
 │   │   └── matriz-de-trazabilidad.md
 │   ├── normativas
+│   │   ├── accesibilidad-y-diseño.md
 │   │   ├── control-de-versiones.md
 │   │   └── nomenclatura-y-formato-del-codigo.md
+│   ├── prototipos
+│   │   ├── administrador-general/
+│   │   ├── colaborador-de-seguimiento/
+│   │   ├── encargado/
+│   │   └── general/
 │   └── requerimientos
 │       └── requerimientos-funcionales.md
 └── README.md
 ```
+
+Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por cada rol y 2 compartidas entre la página de bienvenida y el inicio de sesión.
 
 ---
 
@@ -58,3 +72,7 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 - [Matriz de Trazabilidad](docs/matriz-de-trazabilidad/matriz-de-trazabilidad.md)
 - [Normativa de Nomenclatura y Formato del Código](docs/normativas/nomenclatura-y-formato-del-codigo.md)
 - [Normativa para el Control de Versiones](docs/normativas/control-de-versiones.md)
+- [Normativa Técnica de Accesibilidad y Diseño de UI](docs/normativas/accesibilidad-y-diseño.md)
+- [Especificación de Diseño de Software](docs/general/especificacion-de-diseno-de-software.md)
+- [Diagramas del sistema](docs/diagramas/diagramas.md)
+- Prototipos: `docs/prototipos/`, con las carpetas `administrador-general/`, `colaborador-de-seguimiento/`, `encargado/` y `general/`.
