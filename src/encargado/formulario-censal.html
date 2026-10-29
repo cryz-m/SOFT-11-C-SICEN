@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario censal | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Encargado</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Encargado">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link" href="expediente-centro.html">Expediente del centro</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <nav aria-label="Ruta de navegación" class="panel-apoyo mb-3">
+      <a href="expediente-centro.html">Expediente del centro</a> /
+      <a href="detalle-censo.html">Detalle del censo</a> /
+      <span aria-current="page">Formulario censal</span>
+    </nav>
+
+    <section class="panel">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="panel-titulo">Dotación de Personal 2026</h1>
+          <p class="panel-apoyo mb-0">FOL-2026-002 · versión 1 · enviado el 15/09/2026</p>
+        </div>
+        <span class="badge estado-badge estado-subsanar">
+          <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Subsanar
+        </span>
+      </div>
+
+      <h2 class="panel-seccion">Observaciones del Colaborador de Seguimiento</h2>
+      <div class="tarjeta">
+        <ul class="mb-0">
+          <li><strong>Docentes por nivel:</strong> falta el desglose del nivel transición.</li>
+          <li><strong>Horas extra:</strong> el total no coincide con el detalle registrado.</li>
+        </ul>
+      </div>
+      <p class="panel-apoyo mt-3">
+        Los dos campos señalados abajo están marcados con observaciones. Al reenviar se registra
+        una nueva versión y el formulario pasa a En revisión; la versión anterior se conserva.
+      </p>
+
+      <h2 class="panel-seccion">Preguntas del formulario</h2>
+      <form>
+        <fieldset>
+          <legend class="panel-subtitulo">1. ¿El centro cuenta con biblioteca?</legend>
+          <div class="form-check mb-1">
+            <input class="form-check-input" type="radio" name="p1" id="p1-si">
+            <label class="form-check-label" for="p1-si">Sí</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="p1" id="p1-no">
+            <label class="form-check-label" for="p1-no">No</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-4">
+          <legend class="panel-subtitulo">2. Seleccione las modalidades que imparte</legend>
+          <div class="form-check mb-1">
+            <input class="form-check-input" type="checkbox" id="p2-manana" checked>
+            <label class="form-check-label" for="p2-manana">Jornada de mañana</label>
+          </div>
+          <div class="form-check mb-1">
+            <input class="form-check-input" type="checkbox" id="p2-tarde" checked>
+            <label class="form-check-label" for="p2-tarde">Jornada de tarde</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="p2-nocturna">
+            <label class="form-check-label" for="p2-nocturna">Jornada nocturna</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-4">
+          <legend class="panel-subtitulo">3 y 4. Datos con observación</legend>
+          <div class="mb-3">
+            <label for="p3-docentes" class="form-label fw-semibold">3. Docentes por nivel</label>
+            <input type="text" class="form-control campo-observado" id="p3-docentes" value="12"
+                   aria-describedby="p3-observacion">
+            <p id="p3-observacion" class="form-text">
+              <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+              Observación: falta el desglose del nivel transición.
+            </p>
+          </div>
+          <div>
+            <label for="p4-observaciones" class="form-label fw-semibold">4. Observaciones del centro</label>
+            <textarea class="form-control campo-observado" id="p4-observaciones" rows="4"
+                      aria-describedby="p4-observacion">Se cuenta con doce docentes distribuidos en dos jornadas.</textarea>
+            <p id="p4-observacion" class="form-text">
+              <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+              Observación: el total de horas extra no coincide con el detalle registrado.
+            </p>
+          </div>
+        </fieldset>
+
+        <div class="mt-4" role="group" aria-label="Acciones del formulario">
+          <button type="button" class="btn btn-primary">
+            <i class="bi bi-save me-2" aria-hidden="true"></i>Guardar
+          </button>
+          <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-reenvio">
+            <i class="bi bi-send me-2" aria-hidden="true"></i>Reenviar formulario
+          </button>
+          <a class="btn btn-outline-secondary" href="historial-versiones.html">Ver historial de versiones</a>
+        </div>
+        <p class="panel-apoyo mb-0">
+          Atajo de guardado: <kbd>Ctrl</kbd> + <kbd>G</kbd>. En el sistema, guardar registra la
+          fecha y el usuario asociados al cambio.
+        </p>
+      </form>
+
+      <div class="tarjeta mt-4">
+        <h2 class="tarjeta-titulo">
+          <i class="bi bi-lock me-2" aria-hidden="true"></i>Cuándo el formulario queda en solo lectura
+        </h2>
+        <p class="mb-2">
+          Si el formulario está en Aceptado o Finalizado, pasa a solo lectura y no admite edición
+          ni envío.
+        </p>
+        <p class="panel-apoyo mb-0">
+          El envío final solo se habilita con el formulario completo, y no si el censo está
+          en estado Pausado o Cerrado.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modal-reenvio" tabindex="-1" aria-labelledby="titulo-modal-reenvio" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titulo-modal-reenvio">Confirmar reenvío</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Al reenviar el formulario se registra una nueva versión y su estado cambia a
+            <strong>En revisión</strong>. La versión anterior se conserva.
+          </p>
+          <p class="panel-apoyo mb-0">Los campos marcados con observación deben estar corregidos.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary">Reenviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
