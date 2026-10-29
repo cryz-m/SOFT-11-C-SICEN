@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes consolidados | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Administrador General</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Administrador General">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="reportes-consolidados.html">Reportes consolidados</a></li>
+          <li class="nav-item"><a class="nav-link" href="formularios-censales.html">Formularios censales</a></li>
+          <li class="nav-item"><a class="nav-link" href="censos.html">Censos</a></li>
+          <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel" aria-labelledby="titulo-reportes">
+      <h1 class="panel-titulo" id="titulo-reportes">Reportes consolidados</h1>
+      <p class="panel-apoyo mb-4">Fecha del último corte: 20/09/2026</p>
+      <p>
+        Los totales coinciden con la suma de los registros de los centros y no incluyen
+        duplicados.
+      </p>
+
+      <h2 class="panel-seccion">Indicadores generales</h2>
+      <div class="rejilla-cinco">
+        <div class="tarjeta ancho-completo">
+          <i class="bi bi-building tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo-destacado">Centros registrados</h3>
+          <p class="mb-0">1 284</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-check-circle tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios completados</h3>
+          <p class="mb-0">942</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-hourglass-split tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios pendientes</h3>
+          <p class="mb-0">218</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-exclamation-triangle tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios para subsanar</h3>
+          <p class="mb-0">84</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-pencil tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios en proceso</h3>
+          <p class="mb-0">40</p>
+        </div>
+      </div>
+
+      <h2 class="panel-seccion">Visor por región</h2>
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Totales de formularios por región, con el avance del censo de matrícula.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Región</th>
+            <th scope="col">Centros</th>
+            <th scope="col">Formularios esperados</th>
+            <th scope="col">Completados</th>
+            <th scope="col">Avance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Región Central</th>
+            <td>412</td>
+            <td>1 236</td>
+            <td>942</td>
+            <td>76,3 %</td>
+          </tr>
+          <tr>
+            <th scope="row">Región Norte</th>
+            <td>287</td>
+            <td>861</td>
+            <td>521</td>
+            <td>60,5 %</td>
+          </tr>
+          <tr>
+            <th scope="row">Región Sur</th>
+            <td>344</td>
+            <td>1 032</td>
+            <td>640</td>
+            <td>62,0 %</td>
+          </tr>
+          <tr>
+            <th scope="row">Región Este y Caribe</th>
+            <td>241</td>
+            <td>723</td>
+            <td>458</td>
+            <td>63,3 %</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total</th>
+            <td>1 284</td>
+            <td>3 852</td>
+            <td>2 561</td>
+            <td>66,5 %</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <h2 class="panel-seccion">Filtros del reporte</h2>
+      <form>
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="filtro-censo" class="form-label">Censo</label>
+            <select class="form-select" id="filtro-censo">
+              <option>Censo de Matrícula 2026</option>
+              <option>Censo de Dotación de Personal 2026</option>
+              <option>Censo de Infraestructura 2025</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="filtro-region" class="form-label">Región</label>
+            <select class="form-select" id="filtro-region">
+              <option>Todas las regiones</option>
+              <option>Región Central</option>
+              <option>Región Norte</option>
+              <option>Región Sur</option>
+              <option>Región Este y Caribe</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="filtro-estado" class="form-label">Estado</label>
+            <select class="form-select" id="filtro-estado">
+              <option>Todos los estados</option>
+              <option>Borrador</option>
+              <option>En revisión</option>
+              <option>Subsanar</option>
+              <option>Aceptado</option>
+              <option>Finalizado</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary mt-3">Aplicar filtros</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
