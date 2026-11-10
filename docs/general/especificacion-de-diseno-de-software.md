@@ -77,7 +77,7 @@ A continuación se presenta el diagrama de colecciones:
 | password_hash | string | Sí | No | Contraseña almacenada como hash; nunca en texto plano. |
 | rol | string | Sí | No | Valor permitido: ADMINISTRADOR_GENERAL, COLABORADOR_SEGUIMIENTO o ENCARGADO. |
 | estado | string | Sí | No | Valor permitido: ACTIVO o INACTIVO. |
-| centro_id | ObjectId | Condicional | No | Obligatorio para el rol ENCARGADO; referencia a CENTROS._id. |
+| centro_id | ObjectId | Condicional | Sí | Obligatorio para el rol ENCARGADO; referencia a CENTROS._id. Índice único parcial para garantizar un solo encargado por centro. |
 | circuito_ids | array\<string\> | No | No | Lista sin elementos duplicados; se usa para el alcance del COLABORADOR_SEGUIMIENTO. |
 | ultimo_acceso_en | date | No | No | Fecha y hora en UTC de la última autenticación exitosa. |
 
@@ -91,7 +91,7 @@ A continuación se presenta el diagrama de colecciones:
 | region | string | Sí | No | Dirección regional a la que pertenece el centro. |
 | circuito | string | Sí | No | Circuito educativo al que pertenece el centro. |
 | ofertas | array\<string\> | Sí | No | Al menos una oferta educativa asociada. |
-| encargado_id | ObjectId | No | No | Referencia a USUARIOS._id; un centro debe tener un solo encargado activo. |
+| encargado_id | ObjectId | No | Sí | Referencia a USUARIOS._id. Índice único parcial para garantizar un solo encargado por centro. |
 | estado | string | Sí | No | Valor permitido: ACTIVO o INACTIVO. |
 
 ##### RESPUESTAS
