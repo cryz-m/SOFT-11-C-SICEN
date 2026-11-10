@@ -31,6 +31,7 @@ Se implementará una arquitectura cliente-servidor de tres capas, siguiendo el p
 - **Capa de datos (Modelo):** Gestionará la persistencia utilizando Mongoose como capa de abstracción sobre la base de datos documental. Los documentos representarán las entidades del dominio, entre ellas los usuarios con su rol y su asignación territorial, los centros educativos, las ofertas educativas, los censos con sus fechas y su estado, los formularios censales con sus preguntas, las versiones de cada formulario con la instantánea de cada envío, las respuestas del censo y las trazas de historial.
 - **Comunicación cliente-servidor:** La comunicación entre el cliente y el servidor se realizará mediante peticiones Fetch a una API RESTful que retorna datos en formato JSON, permitiendo una experiencia dinámica sin recargas completas de página.
 
+
 ### Base de datos
 
 Se utilizará MongoDB Atlas por su flexibilidad para almacenar documentos con estructura variable, que es el caso de los formularios censales con sus preguntas y de las versiones de cada formulario con la instantánea completa de cada envío, y por su escalabilidad en la nube. Las colecciones con sus campos se detallarán cuando se inicie el diseño de la base de datos.
@@ -40,7 +41,7 @@ Se utilizará MongoDB Atlas por su flexibilidad para almacenar documentos con es
 | Capa                  | Tecnologías                                                                        |
 | --------------------- | ---------------------------------------------------------------------------------- |
 | Frontend              | HTML5, CSS3, JavaScript, Bootstrap                                                  |
-| Backend               | Node.js, Express.js, Mongoose                                                      |
+| Backend               | Node.js, Nest.js, Mongoose                                                      |
 | Base de datos         | MongoDB Atlas                                                                      |
 | Entorno de desarrollo | Visual Studio Code, Node.js LTS, npm, Postman, interfaz web de MongoDB Atlas      |
 | Pruebas               | Chrome, Edge, Firefox, Lighthouse y axe para la revisión de accesibilidad           |

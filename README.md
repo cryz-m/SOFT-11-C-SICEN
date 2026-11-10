@@ -23,7 +23,7 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 ### Tecnologías utilizadas
 
 - **Frontend:** HTML5, CSS, JavaScript y Bootstrap.
-- **Backend:** Node.js (Express.js, Mongoose)
+- **Backend:** Node.js (Nest.js, Mongoose)
 - **Base de Datos:** MongoDB Atlas (MongoDB online).
 - **Entorno de Desarrollo:** Visual Studio Code, Node.js LTS, npm, Postman e interfaz web de MongoDB Atlas.
 - **Pruebas:** Chrome, Edge y Firefox, con Lighthouse y axe para la revisión de accesibilidad.
