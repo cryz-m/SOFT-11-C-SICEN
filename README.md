@@ -1,4 +1,4 @@
-# SOFT-11-C-SICEN-ERS
+# SOFT-11-C-SICEN
 
 ## Resumen
 
@@ -7,6 +7,7 @@ El proyecto consiste en el desarrollo e implementación de una solución web par
 ---
 
 ## Características principales
+
 ### Roles de Usuario
 
 Los roles se nombran de forma canónica en toda la documentación. Los sinónimos entre paréntesis se declaran únicamente en este glosario.
@@ -16,14 +17,14 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 - **Encargado** (Director del Centro Educativo): Usuario final, proveedor de datos.
 
 ### Actores
-- **Ministerio de Educación Pública (MEP)**: Ente rector que requiere la modernización. Es el cliente y dueño del ecosistema donde potencialmente se integrará el sistema como un módulo de su plataforma ministerial.
 
+- **Ministerio de Educación Pública (MEP)**: Ente rector que requiere la modernización. Es el cliente y dueño del ecosistema donde potencialmente se integrará el sistema como un módulo de su plataforma ministerial.
 - **Centros Educativos Públicos y Privados**: Entidades externas cuyos datos estadísticos son el objeto de recolección, registro, seguimiento y validación.
 
 ### Tecnologías utilizadas
 
 - **Frontend:** HTML5, CSS, JavaScript y Bootstrap.
-- **Backend:** Node.js (Express.js, Mongoose)
+- **Backend:** Node.js (NestJS, Mongoose).
 - **Base de Datos:** MongoDB Atlas (MongoDB online).
 - **Entorno de Desarrollo:** Visual Studio Code, Node.js LTS, npm, Postman e interfaz web de MongoDB Atlas.
 - **Pruebas:** Chrome, Edge y Firefox, con Lighthouse y axe para la revisión de accesibilidad.
@@ -33,30 +34,33 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 
 ## Estructura de carpetas
 
-```
-.
-├── docs
-│   ├── diagramas
-│   ├── general
-│   │   ├── dependencias.md
-│   │   ├── especificacion-de-diseno-de-software.md
-│   │   ├── restricciones.md
-│   │   └── suposiciones.md
-│   ├── matriz-de-trazabilidad
-│   │   └── matriz-de-trazabilidad.md
-│   ├── normativas
-│   │   ├── accesibilidad-y-diseño.md
-│   │   ├── control-de-versiones.md
-│   │   └── nomenclatura-y-formato-del-codigo.md
-│   ├── prototipos
-│   │   ├── administrador-general/
-│   │   ├── colaborador-de-seguimiento/
-│   │   ├── encargado/
-│   │   └── general/
-│   └── requerimientos
-│       └── requerimientos-funcionales.md
-└── README.md
-```
+La estructura objetivo del repositorio integrado es la siguiente. Las vistas se desarrollan en la rama feature/frontend-estatico y el scaffold de NestJS en la rama feature/backend; al integrarse, el repositorio queda así:
+
+    .
+    ├── backend
+    ├── frontend
+    ├── docs
+    │   ├── diagramas
+    │   ├── general
+    │   │   ├── dependencias.md
+    │   │   ├── especificacion-de-diseno-de-software.md
+    │   │   ├── listado-endpoints.md
+    │   │   ├── restricciones.md
+    │   │   └── suposiciones.md
+    │   ├── matriz-de-trazabilidad
+    │   │   └── matriz-de-trazabilidad.md
+    │   ├── normativas
+    │   │   ├── accesibilidad-y-diseño.md
+    │   │   ├── control-de-versiones.md
+    │   │   └── nomenclatura-y-formato-del-codigo.md
+    │   ├── prototipos
+    │   │   ├── administrador-general/
+    │   │   ├── colaborador-de-seguimiento/
+    │   │   ├── encargado/
+    │   │   └── general/
+    │   └── requerimientos
+    │       └── requerimientos-funcionales.md
+    └── README.md
 
 Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por cada rol y 2 compartidas entre la página de bienvenida y el inicio de sesión.
 
@@ -69,9 +73,10 @@ Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por ca
 - [Dependencias](docs/general/dependencias.md)
 - [Requerimientos Funcionales](docs/requerimientos/requerimientos-funcionales.md)
 - [Matriz de Trazabilidad](docs/matriz-de-trazabilidad/matriz-de-trazabilidad.md)
+- [Listado de endpoints](docs/general/listado-endpoints.md)
 - [Normativa de Nomenclatura y Formato del Código](docs/normativas/nomenclatura-y-formato-del-codigo.md)
 - [Normativa para el Control de Versiones](docs/normativas/control-de-versiones.md)
 - [Normativa Técnica de Accesibilidad y Diseño de UI](docs/normativas/accesibilidad-y-diseño.md)
 - [Especificación de Diseño de Software](docs/general/especificacion-de-diseno-de-software.md)
-- Diagramas: `docs/diagramas/`, con el diagrama de casos de uso y los mapas de sitio de los tres roles.
-- Prototipos: `docs/prototipos/`, con las carpetas `administrador-general/`, `colaborador-de-seguimiento/`, `encargado/` y `general/`.
+- Diagramas: docs/diagramas/, con el diagrama de arquitectura por capas, el diagrama de colecciones en PNG y SVG, el diagrama de casos de uso y los mapas de sitio de los tres roles.
+- Prototipos: docs/prototipos/, con las carpetas administrador-general/, colaborador-de-seguimiento/, encargado/ y general/.
