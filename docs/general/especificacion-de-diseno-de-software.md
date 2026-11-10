@@ -46,8 +46,17 @@ Se utilizará MongoDB Atlas por su flexibilidad para almacenar documentos con es
 | Pruebas               | Chrome, Edge, Firefox, Lighthouse y axe para la revisión de accesibilidad           |
 
 ---
+## 3. Base de datos
 
-## 3. Consideraciones adicionales
+A continuación se presenta el diagrama de colecciones:
+
+![diagrama de colecciones](./../diagramas/diagrama-de-colecciones.png)
+
+### Endpoints
+
+El listado de endpoints se encuentrado en el siguiente documento: [Listado de endpoints](./../general/listado-endpoints.md)
+
+## 4. Consideraciones adicionales
 
 El desarrollo se realizará en dos entregas:
 
