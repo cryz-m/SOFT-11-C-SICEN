@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <p class="mb-0">
+        <a class="fw-semibold text-decoration-none" href="landing.html">SICEN</a>
+        <span class="panel-apoyo">Sistema de Información Censal Educativa</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel" aria-labelledby="titulo-login">
+      <h1 class="panel-titulo" id="titulo-login">Iniciar sesión</h1>
+
+      <h2 class="panel-seccion">Credenciales</h2>
+      <p class="panel-apoyo mb-2">Los campos marcados con <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+      <form action="router.html" method="get">
+        <div class="mb-3">
+          <label for="correo" class="form-label">Correo electrónico <span aria-hidden="true">*</span></label>
+          <input type="email" class="form-control" id="correo" name="correo" required aria-required="true" autocomplete="email" aria-describedby="ayuda-correo">
+        </div>
+        <div class="mb-3">
+          <label for="contrasena" class="form-label">Contraseña <span aria-hidden="true">*</span></label>
+          <input type="password" class="form-control" id="contrasena" name="contrasena" required aria-required="true" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">
+          <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Entrar
+        </button>
+        <p class="panel-apoyo mt-2 mb-0" id="ayuda-correo">
+          Al entrar, el sistema te lleva a la pantalla principal de tu perfil.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">
+      <a href="landing.html">Volver a SICEN</a> — Ministerio de Educación Pública.
+     </p>
+  </footer>
+</body>
+</html>
