@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial de versiones del formulario | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Encargado</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Encargado">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link" href="expediente-centro.html">Expediente del centro</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <nav aria-label="Ruta de navegación" class="panel-apoyo mb-3">
+      <a href="expediente-centro.html">Expediente del centro</a> /
+      <a href="detalle-censo.html">Detalle del censo</a> /
+      <span aria-current="page">Historial de versiones</span>
+    </nav>
+
+    <section class="panel">
+      <h1 class="panel-titulo">Historial de versiones del formulario</h1>
+      <p class="panel-apoyo mb-4">Dotación de Personal 2026 · FOL-2026-002</p>
+
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Versiones del formulario, de la más reciente a la más antigua, con su estado y su autor.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Versión</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Autor</th>
+            <th scope="col">Comentario</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" id="version-v1">v1</th>
+            <td>15/09/2026 08:30</td>
+            <td>
+              <span class="badge estado-badge estado-subsanar">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Subsanar
+              </span>
+            </td>
+            <td>María Solís</td>
+            <td>Envío inicial</td>
+            <td>
+              <button type="button" class="btn btn-outline-secondary btn-sm" aria-describedby="version-v1">Ver versión</button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" id="version-v0">v0</th>
+            <td>14/09/2026 17:02</td>
+            <td>
+              <span class="badge estado-badge estado-borrador">
+                <i class="bi bi-pencil" aria-hidden="true"></i> Borrador
+              </span>
+            </td>
+            <td>María Solís</td>
+            <td>Creación del formulario</td>
+            <td>
+              <button type="button" class="btn btn-outline-secondary btn-sm" aria-describedby="version-v0">Ver versión</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tarjeta mt-4">
+        <h2 class="tarjeta-titulo">
+          <i class="bi bi-journal-text me-2" aria-hidden="true"></i>Registro auditable
+        </h2>
+        <p class="mb-0">
+          La versión anterior se conserva cuando el formulario se reenvía, de modo que siempre
+          exista un registro auditable de lo enviado.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usuarios | SICEN</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/estilos.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="bg-white border-bottom">
+      <div class="envoltorio py-3">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+        >
+          <p class="mb-0">
+            <a class="fw-semibold text-decoration-none" href="../landing.html"
+              >SICEN</a
+            >
+            <span class="badge text-bg-secondary">Administrador General</span>
+          </p>
+          <a class="panel-apoyo text-decoration-none" href="../login.html"
+            >Cerrar sesi&oacute;n</a
+          >
+        </div>
+        <nav aria-label="Secciones del Administrador General">
+          <ul class="nav nav-pills gap-2">
+            <li class="nav-item">
+              <a class="nav-link" href="reportes-consolidados.html"
+                >Reportes consolidados</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="formularios-censales.html"
+                >Formularios censales</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="censos.html">Censos</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="usuarios.html"
+                >Usuarios</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="historial-propio.html"
+                >Historial propio</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="envoltorio py-4">
+      <section class="panel" aria-labelledby="titulo-usuarios">
+        <h1 class="panel-titulo" id="titulo-usuarios">Usuarios</h1>
+
+        <h2 class="panel-seccion">Usuarios registrados</h2>
+        <table class="table table-striped align-middle">
+          <caption class="caption-accesible">
+            Usuarios del sistema con su rol, circuito o centro asignado y
+            estado.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Correo</th>
+              <th scope="col">Rol</th>
+              <th scope="col">Circuito o centro</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" id="usuario-ana-vargas">Ana Vargas</th>
+              <td>jefatura@mep.go.cr</td>
+              <td>Administrador General</td>
+              <td>Todos los circuitos</td>
+              <td>Activo</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  aria-describedby="usuario-ana-vargas" data-bs-toggle="modal"
+                  data-bs-target="#modal-editar"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  aria-describedby="usuario-ana-vargas" data-bs-toggle="modal"
+                  data-bs-target="#modal-desactivar"
+                >
+                  Desactivar
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" id="usuario-luis-brice-o">Luis Briceño</th>
+              <td>tecnico@mep.go.cr</td>
+              <td>Colaborador de Seguimiento</td>
+              <td>Circuito 01 - San José</td>
+              <td>Activo</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  aria-describedby="usuario-luis-brice-o" data-bs-toggle="modal"
+                  data-bs-target="#modal-editar"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  aria-describedby="usuario-luis-brice-o" data-bs-toggle="modal"
+                  data-bs-target="#modal-desactivar"
+                >
+                  Desactivar
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" id="usuario-rosa-jim-nez">Rosa Jiménez</th>
+              <td>rosa.jimenez@mep.go.cr</td>
+              <td>Colaborador de Seguimiento</td>
+              <td>Circuito 02 - Alajuela</td>
+              <td>Activo</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  aria-describedby="usuario-rosa-jim-nez" data-bs-toggle="modal"
+                  data-bs-target="#modal-editar"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  aria-describedby="usuario-rosa-jim-nez" data-bs-toggle="modal"
+                  data-bs-target="#modal-desactivar"
+                >
+                  Desactivar
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" id="usuario-mar-a-sol-s">María Solís</th>
+              <td>encargado@educatrj.go.cr</td>
+              <td>Encargado</td>
+              <td>Centro Educativo Escuela Central</td>
+              <td>Activo</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  aria-describedby="usuario-mar-a-sol-s" data-bs-toggle="modal"
+                  data-bs-target="#modal-editar"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  aria-describedby="usuario-mar-a-sol-s" data-bs-toggle="modal"
+                  data-bs-target="#modal-desactivar"
+                >
+                  Desactivar
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" id="usuario-carlos-jim-nez">Carlos Jiménez</th>
+              <td>carlos.jimenez@educatrj.go.cr</td>
+              <td>Encargado</td>
+              <td>Centro Educativo Escuela de Tibás</td>
+              <td>Inactivo</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  aria-describedby="usuario-carlos-jim-nez" data-bs-toggle="modal"
+                  data-bs-target="#modal-editar"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  aria-describedby="usuario-carlos-jim-nez" data-bs-toggle="modal"
+                  data-bs-target="#modal-activar"
+                >
+                  Activar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="panel-seccion">Registrar usuario</h2>
+        <p>
+          Cada usuario recibe un rol del sistema y el circuito o dirección
+          regional al que dará seguimiento.
+        </p>
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="usuario-nombre" class="form-label"
+                >Nombre completo</label
+              >
+              <input type="text" class="form-control" id="usuario-nombre" />
+            </div>
+            <div class="col-md-6">
+              <label for="usuario-correo" class="form-label"
+                >Correo electrónico</label
+              >
+              <input
+                type="email"
+                class="form-control"
+                id="usuario-correo"
+                aria-describedby="ayuda-correo"
+              />
+              <p id="ayuda-correo" class="form-text">
+                El Administrador General requiere un dominio
+                <code>@mep.go.cr</code>.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <label for="usuario-rol" class="form-label">Rol</label>
+              <select class="form-select" id="usuario-rol">
+                <option>Seleccione un rol</option>
+                <option>Administrador General</option>
+                <option>Colaborador de Seguimiento</option>
+                <option>Encargado</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="usuario-circuito" class="form-label"
+                >Circuito o dirección regional</label
+              >
+              <select class="form-select" id="usuario-circuito">
+                <option>Seleccione una asignación</option>
+                <option>Circuito 01 - San José</option>
+                <option>Circuito 02 - Alajuela</option>
+                <option>Todos los circuitos</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary mt-3">
+            Registrar usuario
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <div
+      class="modal fade"
+      id="modal-editar"
+      tabindex="-1"
+      aria-labelledby="titulo-editar"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-editar">Editar usuario</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Abre el usuario seleccionado. En el sistema, los valores concretos
+              dependen de la fila desde la que se abra este diálogo.
+            </p>
+            <div class="mb-3">
+              <label for="editar-usuario-nombre" class="form-label"
+                >Nombre completo</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="editar-usuario-nombre"
+                value="Ana Vargas"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editar-usuario-correo" class="form-label"
+                >Correo electrónico</label
+              >
+              <input
+                type="email"
+                class="form-control"
+                id="editar-usuario-correo"
+                value="jefatura@mep.go.cr"
+                aria-describedby="ayuda-editar-correo"
+              />
+              <p id="ayuda-editar-correo" class="form-text">
+                El Administrador General requiere un dominio
+                <code>@mep.go.cr</code>.
+              </p>
+            </div>
+            <div class="mb-3">
+              <label for="editar-usuario-rol" class="form-label">Rol</label>
+              <select class="form-select" id="editar-usuario-rol">
+                <option>Administrador General</option>
+                <option>Colaborador de Seguimiento</option>
+                <option>Encargado</option>
+              </select>
+            </div>
+            <div>
+              <label for="editar-usuario-circuito" class="form-label"
+                >Circuito o dirección regional</label
+              >
+              <select class="form-select" id="editar-usuario-circuito">
+                <option>Todos los circuitos</option>
+                <option>Circuito 01 - San José</option>
+                <option>Circuito 02 - Alajuela</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-primary">
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="modal-desactivar"
+      tabindex="-1"
+      aria-labelledby="titulo-desactivar"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-desactivar">
+              Desactivar usuario
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert alert-danger" role="alert">
+              <p class="mb-1">
+                <i
+                  class="bi bi-exclamation-triangle me-2"
+                  aria-hidden="true"
+                ></i>
+                El usuario seleccionado no podrá iniciar sesión.
+              </p>
+              <p class="mb-0">
+                Sus datos, sus circuitos asignados y su historial se
+                conservan intactos.
+              </p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-danger">
+              Desactivar usuario
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="modal-activar"
+      tabindex="-1"
+      aria-labelledby="titulo-activar"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-activar">Activar usuario</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">
+              El usuario seleccionado podrá volver a iniciar sesión con las
+              mismas credenciales que tiene registradas. Sus permisos y su
+              circuito no cambian.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-primary">
+              Activar usuario
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="envoltorio pb-4">
+      <p class="panel-apoyo mb-0">
+        Ministerio de Educación Pública — SICEN
+      </p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
