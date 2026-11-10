@@ -139,6 +139,8 @@ Regla compuesta: no puede existir más de una respuesta para la misma combinaci�
 | version | number | Sí | No | Entero mayor o igual a 1; se incrementa al publicar cambios. |
 | estado | string | Sí | No | Valor permitido: BORRADOR, PUBLICADO o ARCHIVADO. |
 | preguntas | array\<object\> | Sí | No | Al menos una pregunta. Cada pregunta incluye identificador, tipo, enunciado, opciones y obligatoriedad. |
+| es_plantilla | boolean | Sí | No | Valor por defecto false. Es true cuando el formulario se usa como plantilla. |
+| plantilla_origen_id | ObjectId | No | No | Referencia a FORMULARIOS._id cuando el formulario se creó a partir de una plantilla. |
 | creado_por | ObjectId | Sí | No | Referencia a USUARIOS._id. |
 | creado_en | date | Sí | No | Fecha de creación. |
 | actualizado_en | date | Sí | No | Fecha de la última actualización. |
@@ -160,6 +162,66 @@ Tipos de pregunta permitidos: UNICA, MULTIPLE y DESCRIPCION.
 | censo_id | ObjectId | No | No | Referencia a CENSOS._id cuando el evento está asociado a un censo. |
 | detalle | object | No | No | Datos adicionales del evento; no debe contener contraseñas ni información sensible. |
 
+#### Estructuras embebidas en arrays
+
+Los arrays que almacenan objetos se detallan a continuación. Los arrays de valores simples solo requieren indicar el tipo del elemento.
+
+##### Arrays de valores simples
+
+| Array | Tipo de elemento | Obligatorio | Único | Reglas de validación |
+| :--- | :--- | :--- | :--- | :--- |
+| USUARIOS.circuito_ids | string | No | No | Código de circuito. Sin elementos duplicados dentro del arreglo. |
+| CENTROS.ofertas | string | Sí | No | Código de oferta educativa. Al menos un elemento y sin duplicados dentro del arreglo. |
+| CENSOS.ofertas | string | Sí | No | Código de oferta educativa. Al menos un elemento y sin duplicados dentro del arreglo. |
+| CENSOS.formulario_ids | ObjectId | Sí | No | Referencia a FORMULARIOS._id. Al menos un elemento y sin duplicados dentro del arreglo. |
+
+##### FORMULARIOS.preguntas
+
+| Campo | Tipo | Obligatorio | Único | Reglas de validación |
+| :--- | :--- | :--- | :--- | :--- |
+| id | string | Sí | Sí | Identificador único dentro del formulario. |
+| tipo | string | Sí | No | Valor permitido: UNICA, MULTIPLE o DESCRIPCION. |
+| enunciado | string | Sí | No | Texto de la pregunta, entre 3 y 500 caracteres. |
+| opciones | arreglo de string | Condicional | No | Obligatorio para preguntas UNICA y MULTIPLE. Debe tener al menos dos opciones. |
+| obligatoria | boolean | Sí | No | Indica si la pregunta debe responderse antes del envío. |
+| orden | number | Sí | Sí | Entero mayor o igual a 1. No se repite dentro del formulario. |
+| validaciones | object | No | No | Puede contener min, max, minSeleccion, maxSeleccion y patron. |
+
+##### RESPUESTAS.respuestas
+
+| Campo | Tipo | Obligatorio | Único | Reglas de validación |
+| :--- | :--- | :--- | :--- | :--- |
+| pregunta_id | string | Sí | Sí | Debe existir en el formulario_snapshot del documento. No se repite dentro del arreglo. |
+| tipo | string | Sí | No | Debe coincidir con el tipo de la pregunta original. |
+| valor | string, number, arreglo de string o null | Condicional | No | Obligatorio si la pregunta es obligatoria. El tipo depende de la pregunta. |
+| actualizado_en | date | Sí | No | Fecha y hora de la última modificación de la respuesta. |
+
+##### RESPUESTAS.observaciones
+
+| Campo | Tipo | Obligatorio | Único | Reglas de validación |
+| :--- | :--- | :--- | :--- | :--- |
+| pregunta_id | string | Sí | No | Debe existir en el formulario_snapshot del documento. |
+| mensaje | string | Sí | No | Texto de la observación, entre 3 y 500 caracteres. |
+| autor_id | ObjectId | Sí | No | Referencia a USUARIOS._id. |
+| autor_nombre | string | Sí | No | Copia del nombre del usuario que registró la observación. |
+| fecha | date | Sí | No | Fecha y hora en UTC de la observación. |
+| estado | string | Sí | No | Valor permitido: PENDIENTE o CORREGIDA. |
+
+##### RESPUESTAS.versiones
+
+| Campo | Tipo | Obligatorio | Único | Reglas de validación |
+| :--- | :--- | :--- | :--- | :--- |
+| numero | number | Sí | Sí | Entero mayor o igual a 1. No se repite dentro del arreglo. |
+| estado | string | Sí | No | Estado del formulario en esa versión. |
+| respuestas | arreglo de objetos | Sí | No | Copia de las respuestas con la misma estructura de RESPUESTAS.respuestas. |
+| observaciones | arreglo de objetos | No | No | Copia de las observaciones con la misma estructura de RESPUESTAS.observaciones. |
+| autor_id | ObjectId | Sí | No | Referencia a USUARIOS._id. |
+| autor_nombre | string | Sí | No | Copia del nombre del usuario que generó la versión. |
+| fecha | date | Sí | No | Fecha y hora en UTC de la versión. |
+| comentario | string | No | No | Comentario opcional del envío o reenvío. |
+
+Estos arrays se almacenan embebidos en el documento y no generan colecciones independientes.
+
 #### Relaciones y cardinalidad
 
 | Relación | Cardinalidad | Implementación |
@@ -170,7 +232,10 @@ Tipos de pregunta permitidos: UNICA, MULTIPLE y DESCRIPCION.
 | CENSOS – RESPUESTAS | 1:N | RESPUESTAS.censo_id. |
 | FORMULARIOS – RESPUESTAS | 1:N | RESPUESTAS.formulario_id. |
 | CENSOS – FORMULARIOS | N:M | CENSOS.formulario_ids. |
+| FORMULARIOS – FORMULARIOS (plantilla) | 1:N | FORMULARIOS.plantilla_origen_id. |
 | FORMULARIOS – preguntas | 1:N embebida | FORMULARIOS.preguntas. |
+| RESPUESTAS – respuestas | 1:N embebida | RESPUESTAS.respuestas. |
+| RESPUESTAS – observaciones | 1:N embebida | RESPUESTAS.observaciones. |
 | RESPUESTAS – versiones | 1:N embebida | RESPUESTAS.versiones. |
 | USUARIOS, CENTROS, CENSOS, FORMULARIOS y RESPUESTAS – EVENTOS | 1:N polimórfica | EVENTOS.entidad y EVENTOS.entidad_id. |
 

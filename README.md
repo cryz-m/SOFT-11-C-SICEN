@@ -78,5 +78,5 @@ Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por ca
 - [Normativa para el Control de Versiones](docs/normativas/control-de-versiones.md)
 - [Normativa Técnica de Accesibilidad y Diseño de UI](docs/normativas/accesibilidad-y-diseño.md)
 - [Especificación de Diseño de Software](docs/general/especificacion-de-diseno-de-software.md)
-- Diagramas: docs/diagramas/, con el diagrama de arquitectura por capas, el diagrama de colecciones, el diagrama de casos de uso y los mapas de sitio de los tres roles.
+- Diagramas: docs/diagramas/, con el diagrama de arquitectura por capas, el diagrama de colecciones en PNG y SVG, el diagrama de casos de uso y los mapas de sitio de los tres roles.
 - Prototipos: docs/prototipos/, con las carpetas administrador-general/, colaborador-de-seguimiento/, encargado/ y general/.
