@@ -1,0 +1,360 @@
+/* ==========================================================================
+   base.css — Puente entre tokens.css y Bootstrap 5.3
+   --------------------------------------------------------------------------
+   Bootstrap compila sus colores con Sass, así que sobreescribir
+   `--bs-primary` no alcanza para todos los componentes. Por eso este
+   archivo hace dos cosas:
+     1. reenlaza las variables CSS que Bootstrap sí respeta en runtime;
+     2. redeclara las variables de cada componente que usamos.
+   Ningún color se escribe aquí: todo sale de tokens.css.
+   ========================================================================== */
+
+/* --- 1. Puente de variables CSS ---------------------------------------- */
+
+:root {
+  --bs-body-font-family: var(--fuente-base);
+  --bs-body-bg: var(--color-surface);
+  --bs-body-color: var(--color-text);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-tertiary-bg: var(--color-surface-alt);
+  --bs-border-color: var(--color-border-suave);
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-primary-rgb: var(--color-primary-rgb);
+  --bs-secondary-rgb: var(--color-secondary-rgb);
+  --bs-danger-rgb: var(--color-danger-rgb);
+  --bs-focus-ring-color: rgba(var(--color-focus-rgb), 0.35);
+  --bs-focus-ring-width: var(--color-focus-width);
+}
+
+/* La guía de estilos exige que los títulos principales lleven el azul
+   institucional. Bootstrap los deja heredar el color del cuerpo. */
+h1,
+h2 {
+  color: var(--color-encabezado);
+}
+
+/* --- 2. Componentes ----------------------------------------------------- */
+
+.btn {
+  --bs-btn-border-radius: var(--radio-borde);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-primary-contrast);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-primary-contrast);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: var(--color-primary-contrast);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+  --bs-btn-disabled-color: var(--color-primary-contrast);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+  --bs-btn-focus-shadow-rgb: var(--color-focus-rgb);
+}
+
+.btn-secondary {
+  --bs-btn-color: var(--color-secondary-contrast);
+  --bs-btn-bg: var(--color-secondary);
+  --bs-btn-border-color: var(--color-secondary);
+  --bs-btn-hover-color: var(--color-secondary-contrast);
+  --bs-btn-hover-bg: var(--color-secondary-hover);
+  --bs-btn-hover-border-color: var(--color-secondary-hover);
+  --bs-btn-active-color: var(--color-secondary-contrast);
+  --bs-btn-active-bg: var(--color-secondary-hover);
+  --bs-btn-active-border-color: var(--color-secondary-hover);
+  --bs-btn-disabled-color: var(--color-secondary-contrast);
+  --bs-btn-disabled-bg: var(--color-secondary);
+  --bs-btn-disabled-border-color: var(--color-secondary);
+  --bs-btn-focus-shadow-rgb: var(--color-focus-rgb);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-primary-contrast);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-color: var(--color-primary-contrast);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
+  --bs-btn-disabled-color: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
+  --bs-btn-focus-shadow-rgb: var(--color-focus-rgb);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-secondary);
+  --bs-btn-border-color: var(--color-secondary);
+  --bs-btn-hover-color: var(--color-secondary-contrast);
+  --bs-btn-hover-bg: var(--color-secondary);
+  --bs-btn-hover-border-color: var(--color-secondary);
+  --bs-btn-active-color: var(--color-secondary-contrast);
+  --bs-btn-active-bg: var(--color-secondary);
+  --bs-btn-active-border-color: var(--color-secondary);
+  --bs-btn-disabled-color: var(--color-secondary);
+  --bs-btn-disabled-border-color: var(--color-secondary);
+  --bs-btn-focus-shadow-rgb: var(--color-focus-rgb);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  --bs-btn-hover-color: var(--color-primary-contrast);
+}
+
+.btn-outline-secondary:hover {
+  --bs-btn-hover-color: var(--color-secondary-contrast);
+}
+
+.btn-danger {
+  --bs-btn-color: var(--color-primary-contrast);
+  --bs-btn-bg: var(--color-danger);
+  --bs-btn-border-color: var(--color-danger);
+  --bs-btn-hover-color: var(--color-primary-contrast);
+  --bs-btn-hover-bg: var(--color-danger-hover);
+  --bs-btn-hover-border-color: var(--color-danger-hover);
+  --bs-btn-active-color: var(--color-primary-contrast);
+  --bs-btn-active-bg: var(--color-danger-hover);
+  --bs-btn-active-border-color: var(--color-danger-hover);
+  --bs-btn-focus-shadow-rgb: var(--color-focus-rgb);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--color-danger);
+  --bs-btn-border-color: var(--color-danger);
+  --bs-btn-hover-color: var(--color-primary-contrast);
+  --bs-btn-hover-bg: var(--color-danger);
+  --bs-btn-hover-border-color: var(--color-danger);
+  --bs-btn-active-color: var(--color-primary-contrast);
+  --bs-btn-active-bg: var(--color-danger-hover);
+  --bs-btn-active-border-color: var(--color-danger-hover);
+  --bs-btn-disabled-color: var(--color-danger);
+  --bs-btn-disabled-border-color: var(--color-danger);
+  --bs-btn-focus-shadow-rgb: var(--color-focus-rgb);
+}
+
+.alert-danger {
+  --bs-alert-color: var(--color-text);
+  --bs-alert-bg: var(--color-surface-alt);
+  --bs-alert-border-color: var(--color-danger);
+}
+
+/* Controles de formulario: borde visible (3:1) y foco contrastado. */
+.form-control,
+.form-select {
+  border-color: var(--color-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 var(--color-focus-width) rgba(var(--color-focus-rgb), 0.35);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-check-input {
+  border-color: var(--color-border);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 var(--color-focus-width) rgba(var(--color-focus-rgb), 0.35);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--color-border-suave);
+  --bs-nav-tabs-link-active-color: var(--color-primary);
+  --bs-nav-tabs-link-active-bg: var(--color-surface);
+  --bs-nav-tabs-link-active-border-color: var(--color-border-suave);
+}
+
+.nav-tabs .nav-link {
+  color: var(--color-text-muted);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.nav-pills .nav-link {
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+.nav-pills .nav-link:hover {
+  color: var(--color-primary-hover);
+  background-color: rgba(var(--color-primary-rgb), 0.08);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .nav-link.show,
+.nav-pills .show > .nav-link.active {
+  color: var(--color-primary-contrast);
+  background-color: var(--color-primary);
+}
+
+.modal-content {
+  border-color: var(--color-border-suave);
+}
+
+.alert-info {
+  --bs-alert-color: var(--color-text);
+  --bs-alert-bg: var(--color-surface-alt);
+  --bs-alert-border-color: var(--color-border-suave);
+}
+
+.badge.text-bg-secondary {
+  background-color: var(--color-secondary) !important;
+}
+
+.table {
+  --bs-table-border-color: var(--color-border-suave);
+  --bs-table-striped-bg: var(--color-surface-alt);
+  --bs-table-striped-color: var(--color-text);
+}
+
+/* --- 3. Ancho fijo ----------------------------------------------------- */
+/* No hay diseño responsivo: las páginas usan un ancho fijo y cómodo de leer. */
+
+.envoltorio {
+  max-width: var(--ancho-maximo);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* --- 4. Badges de estado del formulario --------------------------------- */
+/* El estado nunca se comunica solo con color: siempre lleva ícono y texto. */
+
+.estado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  padding: 0.35em 0.65em;
+}
+
+.estado-borrador {
+  background-color: var(--estado-borrador);
+  color: var(--estado-contrast);
+}
+
+.estado-revision {
+  background-color: var(--estado-revision);
+  color: var(--estado-contrast);
+}
+
+.estado-subsanar {
+  background-color: var(--estado-subsanar);
+  color: var(--estado-contrast);
+}
+
+.estado-aceptado {
+  background-color: var(--estado-aceptado);
+  color: var(--estado-contrast);
+}
+
+.estado-finalizado {
+  background-color: var(--estado-finalizado);
+  color: var(--estado-contrast);
+}
+
+/* Campo con observación del Colaborador: además del borde, el texto de ayuda
+   lleva ícono y la explicación escrita, para no comunicarlo solo con color. */
+.campo-observado {
+  border: 2px solid var(--estado-subsanar);
+  background-color: var(--color-surface);
+}
+
+/* --- 5. Accesibilidad --------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1080;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Los badges de estado no deben perder el anillo de foco al recibirlo. */
+.estado-badge:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* El <kbd> de Bootstrap usa un gris que no viene de la paleta. */
+kbd {
+  color: var(--color-text);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border-suave);
+}
+
+.pie-sistema {
+  color: var(--color-text-muted);
+  font-size: var(--tamano-texto-minimo);
+}
+
+.caption-accesible {
+  caption-side: top;
+  color: var(--color-text-muted);
+  font-size: var(--tamano-texto-minimo);
+}
+
+/* Respeta la preferencia de reducir el movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .form-control,
+  .form-select,
+  .form-check-input {
+    border-color: var(--color-text);
+  }
+}

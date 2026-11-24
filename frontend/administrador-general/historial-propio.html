@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial propio | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Administrador General</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Administrador General">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link" href="reportes-consolidados.html">Reportes consolidados</a></li>
+          <li class="nav-item"><a class="nav-link" href="formularios-censales.html">Formularios censales</a></li>
+          <li class="nav-item"><a class="nav-link" href="censos.html">Censos</a></li>
+          <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel" aria-labelledby="titulo-historial">
+      <h1 class="panel-titulo" id="titulo-historial">Historial propio</h1>
+      <p class="panel-apoyo mb-4">
+        El acceso est&aacute; restringido a los datos del propio usuario, sin edici&oacute;n ni eliminaci&oacute;n.
+      </p>
+
+      <h2 class="panel-seccion">Filtros</h2>
+      <form>
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="desde" class="form-label">Desde</label>
+            <input type="date" class="form-control" id="desde" value="2026-08-01">
+          </div>
+          <div class="col-md-4">
+            <label for="hasta" class="form-label">Hasta</label>
+            <input type="date" class="form-control" id="hasta" value="2026-09-20">
+          </div>
+          <div class="col-md-4">
+            <label for="accion" class="form-label">Acci&oacute;n</label>
+            <select class="form-select" id="accion">
+              <option>Todas las acciones</option>
+              <option>Env&iacute;o final</option>
+              <option>Guardado</option>
+              <option>Inicio de sesi&oacute;n</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary mt-3">Filtrar</button>
+      </form>
+
+      <h2 class="panel-seccion">Actividades</h2>
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Actividades realizadas por el usuario, de la m&aacute;s reciente a la m&aacute;s antigua.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Acci&oacute;n</th>
+            <th scope="col">Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">18/09/2026 09:12</th>
+            <td>Envi&oacute; el formulario FOL-2026-001</td>
+            <td>Censo de Matr&iacute;cula 2026</td>
+          </tr>
+          <tr>
+            <th scope="row">15/09/2026 08:30</th>
+            <td>Envi&oacute; el formulario FOL-2026-002</td>
+            <td>Censo de Dotaci&oacute;n de Personal 2026</td>
+          </tr>
+          <tr>
+            <th scope="row">02/09/2026 16:05</th>
+            <td>Guard&oacute; el formulario FOL-2026-003</td>
+            <td>Borrador guardado autom&aacute;ticamente</td>
+          </tr>
+          <tr>
+            <th scope="row">28/08/2026 10:41</th>
+            <td>Inici&oacute; sesi&oacute;n</td>
+            <td>Acceso desde navegador institucional</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">
+      Ministerio de Educaci&oacute;n P&uacute;blica — SICEN
+    </p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

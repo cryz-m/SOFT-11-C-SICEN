@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expediente del centro | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Encargado</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Encargado">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="expediente-centro.html">Expediente del centro</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel">
+      <h1 class="panel-titulo">Expediente del centro</h1>
+      <p class="panel-apoyo mb-4">Solo se muestran los censos habilitados para la oferta del centro</p>
+
+      <h2 class="panel-seccion">Datos del centro</h2>
+      <div class="tarjeta">
+        <h3 class="tarjeta-titulo-destacado">Centro Educativo Escuela Central</h3>
+        <div class="row g-3 mt-1">
+          <div class="col-sm-6 col-md-3">
+            <p class="panel-apoyo mb-1">Código</p>
+            <p class="mb-0">10101</p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <p class="panel-apoyo mb-1">Oferta</p>
+            <p class="mb-0">Jornadas: mañana y tarde</p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <p class="panel-apoyo mb-1">Circuito</p>
+            <p class="mb-0">Circuito 01 - San José</p>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <p class="panel-apoyo mb-1">Encargado</p>
+            <p class="mb-0">María Solís</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="panel-seccion">Censos habilitados</h2>
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Censos habilitados para el centro, con su fecha de cierre, estado y cantidad de formularios.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Censo</th>
+            <th scope="col">Cierra</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Formularios</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" id="censo-2026-01">CEN-2026-01</th>
+            <td>Censo de Matrícula 2026</td>
+            <td>30/10/2026</td>
+            <td>
+              <span class="badge estado-badge estado-aceptado">
+                <i class="bi bi-unlock" aria-hidden="true"></i> Abierto
+              </span>
+            </td>
+            <td>2</td>
+            <td>
+              <a class="btn btn-outline-primary btn-sm" href="detalle-censo.html" aria-label="Abrir CEN-2026-01">Abrir</a>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" id="censo-2026-02">CEN-2026-02</th>
+            <td>Censo de Dotación de Personal 2026</td>
+            <td>15/11/2026</td>
+            <td>
+              <span class="badge estado-badge estado-aceptado">
+                <i class="bi bi-unlock" aria-hidden="true"></i> Abierto
+              </span>
+            </td>
+            <td>2</td>
+            <td>
+              <a class="btn btn-outline-primary btn-sm" href="detalle-censo.html" aria-label="Abrir CEN-2026-02">Abrir</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tarjeta mt-4">
+        <h3 class="tarjeta-titulo">Cuando no hay censos disponibles</h3>
+        <p class="mb-2">
+          <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+          Los censos que no aplican a la oferta del centro no aparecen en esta lista.
+        </p>
+        <p class="panel-apoyo mb-0">
+          Si no hay censos habilitados, se muestra un mensaje en lugar de la tabla.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+</body>
+</html>

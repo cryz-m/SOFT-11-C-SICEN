@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <p class="mb-0">
+        <a class="fw-semibold text-decoration-none" href="landing.html">SICEN</a>
+        <span class="panel-apoyo">Sistema de Información Censal Educativa</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel">
+      <div aria-live="polite">
+      <!-- Estado 1: verificando credenciales -->
+      <div id="verificando">
+        <h1 class="panel-titulo" tabindex="-1" data-foco>
+          <i class="bi bi-arrow-repeat icono-girando me-2" aria-hidden="true"></i>Verificando credenciales
+        </h1>
+        <p class="panel-apoyo mb-0">
+          Un momento, por favor. Estamos validando tu acceso.
+        </p>
+      </div>
+
+      <!-- Estado 2: correo institucional detectado, redirige solo -->
+      <div id="redirigiendo" class="d-none">
+        <h1 class="panel-titulo" tabindex="-1" data-foco>Bienvenido</h1>
+        <p class="mb-1">
+          <i class="bi bi-check-circle-fill icono-exito me-2" aria-hidden="true"></i>
+          Credenciales verificadas. Perfil detectado: <strong>Administrador General</strong>.
+        </p>
+        <p class="panel-apoyo mb-2">
+          Redirigiendo a tu espacio de trabajo en unos segundos. Si no te redirige,
+          <a href="administrador-general/reportes-consolidados.html">ir a mi espacio de trabajo ahora</a>.
+        </p>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="cancelar-redireccion">
+          Cancelar redirección
+        </button>
+      </div>
+
+      <!-- Estado 3: no se pudo determinar el perfil, el usuario elige -->
+      <div id="seleccionar-perfil" class="d-none">
+        <h1 class="panel-titulo" tabindex="-1" data-foco>Selecciona tu perfil</h1>
+        <p class="panel-apoyo mb-4">
+          No pudimos determinar tu perfil con el correo indicado. Elige con cuál
+          deseas continuar.
+        </p>
+        <div class="rejilla-cinco">
+          <div class="tarjeta ancho-completo">
+            <i class="bi bi-gear tarjeta-icono" aria-hidden="true"></i>
+            <h3 class="tarjeta-titulo-destacado">Administrador General</h3>
+            <p class="mb-3">Configura el sistema, los censos y los usuarios.</p>
+            <a class="btn btn-primary px-4" href="administrador-general/reportes-consolidados.html">Entrar</a>
+          </div>
+          <div class="tarjeta">
+            <i class="bi bi-clipboard-check tarjeta-icono" aria-hidden="true"></i>
+            <h3 class="tarjeta-titulo">Colaborador de Seguimiento</h3>
+            <p class="mb-3">Revisa y valida los formularios de sus centros asignados.</p>
+            <a class="btn btn-outline-primary px-4" href="colaborador-seguimiento/centros-asignados.html">Entrar</a>
+          </div>
+          <div class="tarjeta">
+            <i class="bi bi-person-workspace tarjeta-icono" aria-hidden="true"></i>
+            <h3 class="tarjeta-titulo">Encargado</h3>
+            <p class="mb-3">Llena y envía los formularios de su centro.</p>
+            <a class="btn btn-outline-primary px-4" href="encargado/expediente-centro.html">Entrar</a>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">
+      <a href="landing.html">Volver a SICEN</a> — Ministerio de Educación Pública.
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var DOMINIO_INSTITUCIONAL = "@mep.go.cr";
+      var ESPERA_MS = 1800;
+
+      var vistaVerificando = document.getElementById("verificando");
+      var vistaRedirigiendo = document.getElementById("redirigiendo");
+      var vistaSeleccion = document.getElementById("seleccionar-perfil");
+
+      var params = new URLSearchParams(window.location.search);
+      var correo = (params.get("correo") || "").trim().toLowerCase();
+
+      // Mueve el foco al título de la vista activa para que lectores de
+      // pantalla anuncien el cambio de contexto.
+      function enfocarTitulo(vista) {
+        var titulo = vista.querySelector("[data-foco]");
+        if (titulo) { titulo.focus(); }
+      }
+
+      var temporizador = null;
+
+      if (correo.endsWith(DOMINIO_INSTITUCIONAL)) {
+        // Perfil determinado por el dominio institucional: redirige solo.
+        vistaVerificando.classList.add("d-none");
+        vistaRedirigiendo.classList.remove("d-none");
+        enfocarTitulo(vistaRedirigiendo);
+        temporizador = window.setTimeout(function () {
+          window.location.replace("administrador-general/reportes-consolidados.html");
+        }, ESPERA_MS);
+        document.getElementById("cancelar-redireccion").addEventListener("click", function () {
+          if (temporizador) { window.clearTimeout(temporizador); }
+          this.classList.add("d-none");
+          this.blur();
+        });
+      } else {
+        // Sin dominio reconocible: el usuario escoge su perfil.
+        vistaVerificando.classList.add("d-none");
+        vistaSeleccion.classList.remove("d-none");
+        enfocarTitulo(vistaSeleccion);
+      }
+    })();
+  </script>
+</body>
+</html>
