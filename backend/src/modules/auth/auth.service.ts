@@ -1,26 +1,85 @@
-import { Injectable } from '@nestjs/common';
-import { CreateAuthDto } from './dto/create-auth.dto';
-import { UpdateAuthDto } from './dto/update-auth.dto';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import * as bcrypt from 'bcrypt';
+
+import { Usuario, UsuarioDocument } from '../usuarios/schemas/usuario.schema';
+import { LoginDto } from './dto/login.dto';
 
 @Injectable()
 export class AuthService {
-  create(createAuthDto: CreateAuthDto) {
-    return 'This action adds a new auth';
+  constructor(
+    @InjectModel(Usuario.name)
+    private readonly usuario_model: Model<UsuarioDocument>,
+  ) {}
+
+  async login(dto: LoginDto) {
+    if (!dto.correo || !dto.password) {
+      throw new UnauthorizedException('Credenciales inválidas');
+    }
+
+    const correo = dto.correo.toLowerCase().trim();
+    const usuario = await this.usuario_model
+      .findOne({ correo })
+      .select('+password_hash');
+
+    if (!usuario || usuario.estado !== 'ACTIVO') {
+      throw new UnauthorizedException('Credenciales inválidas');
+    }
+
+    if (
+      usuario.rol === 'ADMINISTRADOR_GENERAL' &&
+      !correo.endsWith('@mep.go.cr')
+    ) {
+      throw new UnauthorizedException(
+        'El Administrador General requiere correo @mep.go.cr',
+      );
+    }
+
+    const valido = await bcrypt.compare(dto.password, usuario.password_hash);
+    if (!valido) {
+      throw new UnauthorizedException('Credenciales inválidas');
+    }
+
+    usuario.ultimo_acceso_en = new Date();
+    await usuario.save();
+
+    return this.sanitizar(usuario);
   }
 
-  findAll() {
-    return `This action returns all auth`;
+  async logout(usuario_id?: string) {
+    if (usuario_id) {
+      await this.usuario_model.findByIdAndUpdate(usuario_id, {
+        ultimo_acceso_en: new Date(),
+      });
+    }
+
+    return { mensaje: 'Sesión cerrada' };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
+  async me(usuario_id: string) {
+    if (!usuario_id) {
+      throw new UnauthorizedException('Usuario no indicado');
+    }
+
+    const usuario = await this.usuario_model
+      .findById(usuario_id)
+      .select('-password_hash');
+
+    if (!usuario) {
+      throw new NotFoundException('Usuario no encontrado');
+    }
+
+    return usuario;
   }
 
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
+  private sanitizar(usuario: UsuarioDocument) {
+    const datos = usuario.toObject();
+    delete (datos as { password_hash?: string }).password_hash;
+    return datos;
   }
 }
