@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/censos';
+const API_URL = '/api/v1/censos';
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,13 +19,24 @@ async function cargarCensos() {
     selectEstado.innerHTML = '';
 
     censos.forEach((censo) => {
-      
+      const id = censo._id ?? censo.id;
+      const estado = String(censo.estado ?? '').toUpperCase();
+      const oferta = Array.isArray(censo.ofertas)
+        ? censo.ofertas.join(', ')
+        : (censo.oferta ?? '');
+      const apertura = String(
+        censo.fecha_apertura ?? censo.apertura ?? '',
+      ).slice(0, 10);
+      const cierre = String(
+        censo.fecha_cierre ?? censo.cierre ?? '',
+      ).slice(0, 10);
+
       let claseBadge = 'estado-aceptado';
       let icono = 'bi-unlock';
-      if (censo.estado === 'Pausado') {
+      if (estado === 'PAUSADO') {
         claseBadge = 'estado-pendiente';
         icono = 'bi-pause-circle';
-      } else if (censo.estado === 'Cerrado') {
+      } else if (estado === 'CERRADO') {
         claseBadge = 'estado-finalizado';
         icono = 'bi-lock';
       }
@@ -34,19 +45,19 @@ async function cargarCensos() {
         <tr>
           <th scope="row">${censo.codigo}</th>
           <td>${censo.nombre}</td>
-          <td>${censo.oferta}</td>
-          <td>${censo.apertura}</td>
-          <td>${censo.cierre}</td>
+          <td>${oferta}</td>
+          <td>${apertura}</td>
+          <td>${cierre}</td>
           <td>
             <span class="badge estado-badge ${claseBadge}">
-              <i class="bi ${icono}" aria-hidden="true"></i> ${censo.estado}
+              <i class="bi ${icono}" aria-hidden="true"></i> ${estado}
             </span>
           </td>
         </tr>
       `;
 
       selectEstado.innerHTML += `
-        <option value="${censo.id}">${censo.codigo} · ${censo.nombre} (${censo.estado})</option>
+        <option value="${id}">${censo.codigo} · ${censo.nombre} (${estado})</option>
       `;
     });
   } catch (error) {
@@ -78,9 +89,9 @@ function configurarEventos() {
     }
   })
 
-  document.querySelector('#modal-abrir-censo .btn-primary').addEventListener('click', () => actualizarEstado('Abierto', 'modal-abrir-censo'));
-  document.querySelector('#modal-pausar-censo .btn-primary').addEventListener('click', () => actualizarEstado('Pausado', 'modal-pausar-censo'));
-  document.querySelector('#modal-cerrar-censo .btn-danger').addEventListener('click', () => actualizarEstado('Cerrado', 'modal-cerrar-censo'));
+  document.querySelector('#modal-abrir-censo .btn-primary').addEventListener('click', () => actualizarEstado('ABIERTO', 'modal-abrir-censo'));
+  document.querySelector('#modal-pausar-censo .btn-primary').addEventListener('click', () => actualizarEstado('PAUSADO', 'modal-pausar-censo'));
+  document.querySelector('#modal-cerrar-censo .btn-danger').addEventListener('click', () => actualizarEstado('CERRADO', 'modal-cerrar-censo'));
 }
 
 

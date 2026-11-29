@@ -1,4 +1,4 @@
-const API_RESPUESTAS = 'http://localhost:3000/respuestas';
+const API_RESPUESTAS = '/api/v1/respuestas';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarRespuestas();
@@ -27,26 +27,37 @@ async function cargarRespuestas() {
     }
 
     lista.forEach((item) => {
+      const id = item._id ?? item.id;
+      const estado = String(item.estado ?? '').toUpperCase();
+      const codigo = item.codigo ?? item.codigoPresupuestario ?? '';
+      const centro =
+        item.centro_snapshot?.nombre ?? item.centroEducativo ?? '';
+      const formulario =
+        item.formulario_snapshot?.nombre ?? item.formulario ?? '';
+      const fecha = String(
+        item.enviado_en ?? item.fechaEnvio ?? '',
+      ).slice(0, 10);
+
       let claseBadge = 'estado-pendiente';
-      if (item.estado === 'Aceptado') claseBadge = 'estado-aceptado';
-      if (item.estado === 'Subsanar') claseBadge = 'estado-subsanar';
-      if (item.estado === 'Finalizado') claseBadge = 'estado-finalizado';
+      if (estado === 'ACEPTADO') claseBadge = 'estado-aceptado';
+      if (estado === 'SUBSANAR') claseBadge = 'estado-subsanar';
+      if (estado === 'FINALIZADO') claseBadge = 'estado-finalizado';
 
       tbody.innerHTML += `
         <tr>
-          <th scope="row">${item.codigoPresupuestario}</th>
-          <td>${item.centroEducativo}</td>
-          <td>${item.formulario}</td>
-          <td>${item.fechaEnvio}</td>
+          <th scope="row">${codigo}</th>
+          <td>${centro}</td>
+          <td>${formulario}</td>
+          <td>${fecha}</td>
           <td>
-            <span class="badge estado-badge ${claseBadge}">${item.estado}</span>
+            <span class="badge estado-badge ${claseBadge}">${estado}</span>
           </td>
           <td>
             <div class="d-flex gap-2">
-              <button type="button" class="btn btn-sm btn-outline-success" onclick="revisarRespuesta('${item.id}', 'Aceptado')">
+              <button type="button" class="btn btn-sm btn-outline-success" onclick="revisarRespuesta('${id}', 'ACEPTADO')">
                 Aceptar
               </button>
-              <button type="button" class="btn btn-sm btn-outline-warning" onclick="solicitarSubsanacion('${item.id}')">
+              <button type="button" class="btn btn-sm btn-outline-warning" onclick="solicitarSubsanacion('${id}')">
                 Subsanar
               </button>
             </div>
@@ -79,7 +90,7 @@ async function revisarRespuesta(id, nuevoEstado, observacion = '') {
 function solicitarSubsanacion(id) {
   const observacion = prompt('Escribe la observación de corrección para el Encargado:');
   if (observacion !== null && observacion.trim() !== '') {
-    revisarRespuesta(id, 'Subsanar', observacion.trim());
+    revisarRespuesta(id, 'SUBSANAR', observacion.trim());
   }
 }
 
