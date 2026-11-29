@@ -1,0 +1,34 @@
+export const ROL_USUARIO = [
+  'ADMINISTRADOR_GENERAL',
+  'COLABORADOR_SEGUIMIENTO',
+  'ENCARGADO',
+];
+
+export const ESTADO_USUARIO = ['ACTIVO', 'INACTIVO'];
+
+export const ESTADO_CENSO = ['ABIERTO', 'PAUSADO', 'CERRADO'];
+
+export const ESTADO_FORMULARIO = [
+  'BORRADOR',
+  'EN_REVISION',
+  'SUBSANAR',
+  'ACEPTADO',
+  'FINALIZADO',
+];
+
+export const ESTADO_RESPUESTA = ESTADO_FORMULARIO;
+
+export const TIPO_PREGUNTA = ['UNICA', 'MULTIPLE', 'DESCRIPCION'];
+
+export const TIPO_DATO = ['TEXTO', 'NUMERO'];
+
+export const ESTADO_OBSERVACION = ['PENDIENTE', 'CORREGIDA'];
+
+export const ENTIDAD_EVENTO = [
+  'USUARIO',
+  'CENTRO',
+  'CENSO',
+  'FORMULARIO',
+  'RESPUESTA',
+  'SESION',
+];

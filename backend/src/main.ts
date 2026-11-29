@@ -8,6 +8,8 @@ async function bootstrap() {
   setServers(['1.1.1.1', '8.8.8.8']);
  
   const app = await NestFactory.create(AppModule);
+
+  app.setGlobalPrefix('api/v1');
  
   // Permite la comunicación entre dominios diferentes
   app.enableCors();
@@ -23,7 +25,7 @@ async function bootstrap() {
  
   const port = process.env.PORT ?? 3000;
   await app.listen(port);
-  console.log('Servidor corriendo en http://localhost:' + port);
+  console.log('Servidor corriendo en http://localhost:' + port + '/api/v1');
 }
- 
-bootstrap();
+
+void bootstrap();

@@ -1,10 +1,17 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+
+import { AuthModule } from './modules/auth/auth.module';
+import { CatalogosModule } from './modules/catalogos/catalogos.module';
 import { CensosModule } from './modules/censos/censos.module';
-import { ConfigModule, ConfigService }from '@nestjs/config'
-import { MongooseModule }from '@nestjs/mongoose'
+import { CentrosModule } from './modules/centros/centros.module';
+import { FormulariosModule } from './modules/formularios/formularios.module';
 import { HistorialModule } from './modules/historial/historial.module';
+import { PublicoModule } from './modules/publico/publico.module';
 import { ReportesModule } from './modules/reportes/reportes.module';
 import { RespuestasModule } from './modules/respuestas/respuestas.module';
+import { UsuariosModule } from './modules/usuarios/usuarios.module';
 
 
 
@@ -22,10 +29,16 @@ import { RespuestasModule } from './modules/respuestas/respuestas.module';
     }),
   
     // aquí van los Modulos Ej: AuthModule
-    CensosModule, HistorialModule, ReportesModule, RespuestasModule
-
-
-
+    AuthModule,
+    UsuariosModule,
+    CentrosModule,
+    FormulariosModule,
+    CatalogosModule,
+    PublicoModule,
+    CensosModule,
+    HistorialModule,
+    ReportesModule,
+    RespuestasModule,
   ]
 })
 export class AppModule {}
