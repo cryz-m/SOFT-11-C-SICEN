@@ -1,4 +1,4 @@
-const API_HISTORIAL = 'http://localhost:3000/historial';
+const API_HISTORIAL = '/api/v1/historial';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarHistorial();
@@ -33,13 +33,22 @@ async function cargarHistorial(usuarioFiltro = '') {
     }
 
     registros.forEach((item) => {
+      const fecha = String(item.fecha ?? item.creado_en ?? '').slice(0, 19);
+      const usuario = item.usuario ?? item.actor_nombre ?? '';
+      const rol = item.rol ?? item.actor_rol ?? '';
+      const accion = item.accion ?? item.tipo ?? '';
+      const detalle =
+        typeof item.detalle === 'string'
+          ? item.detalle
+          : JSON.stringify(item.detalle ?? '');
+
       tbody.innerHTML += `
         <tr>
-          <td>${item.fecha}</td>
-          <td>${item.usuario}</td>
-          <td>${item.rol}</td>
-          <td><span class="badge text-bg-secondary">${item.accion}</span></td>
-          <td>${item.detalle}</td>
+          <td>${fecha}</td>
+          <td>${usuario}</td>
+          <td>${rol}</td>
+          <td><span class="badge text-bg-secondary">${accion}</span></td>
+          <td>${detalle}</td>
         </tr>
       `;
     });

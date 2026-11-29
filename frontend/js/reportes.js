@@ -1,4 +1,4 @@
-const API_REPORTES = 'http://localhost:3000/reportes';
+const API_REPORTES = '/api/v1/reportes';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarReportes();
@@ -31,22 +31,33 @@ async function cargarReportes(censo = '', oferta = '') {
     }
 
     reportes.forEach((rep) => {
-      const colorBarra = rep.porcentajeAvance === 100 ? 'bg-success' : 'bg-primary';
+      const codigo = rep.codigoCenso ?? rep.codigo_censo ?? rep.codigo ?? '';
+      const nombre = rep.nombreCenso ?? rep.nombre_censo ?? rep.nombre ?? '';
+      const centros =
+        rep.centrosAsignados ?? rep.centros_asignados ?? rep.total_centros ?? 0;
+      const completados = rep.completados ?? rep.aceptados ?? 0;
+      const subsanar = rep.enSubsanar ?? rep.en_subsanar ?? rep.subsanar ?? 0;
+      const pendientes = rep.pendientes ?? 0;
+      const avanceNumero = Number(
+        rep.porcentajeAvance ?? rep.porcentaje_avance ?? rep.avance ?? 0,
+      );
+      const avance = Number.isFinite(avanceNumero) ? avanceNumero : 0;
+      const colorBarra = avance === 100 ? 'bg-success' : 'bg-primary';
 
       tbody.innerHTML += `
         <tr>
-          <th scope="row">${rep.codigoCenso}</th>
-          <td>${rep.nombreCenso}</td>
-          <td>${rep.centrosAsignados}</td>
-          <td><span class="badge estado-badge estado-aceptado">${rep.completados}</span></td>
-          <td><span class="badge estado-badge estado-pendiente">${rep.enSubsanar}</span></td>
-          <td>${rep.pendientes}</td>
+          <th scope="row">${codigo}</th>
+          <td>${nombre}</td>
+          <td>${centros}</td>
+          <td><span class="badge estado-badge estado-aceptado">${completados}</span></td>
+          <td><span class="badge estado-badge estado-pendiente">${subsanar}</span></td>
+          <td>${pendientes}</td>
           <td>
             <div class="d-flex align-items-center gap-2">
-              <div class="progress flex-grow-1" style="height: 8px;" role="progressbar" aria-valuenow="${rep.porcentajeAvance}" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar ${colorBarra}" style="width: ${rep.porcentajeAvance}%"></div>
+              <div class="progress flex-grow-1" style="height: 8px;" role="progressbar" aria-valuenow="${avance}" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar ${colorBarra}" style="width: ${avance}%"></div>
               </div>
-              <span class="small fw-semibold">${rep.porcentajeAvance}%</span>
+              <span class="small fw-semibold">${avance}%</span>
             </div>
           </td>
         </tr>
