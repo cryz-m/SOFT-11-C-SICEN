@@ -39,15 +39,15 @@
 
     <section class="panel">
       <h1 class="panel-titulo">Detalle del censo</h1>
-      <p class="panel-apoyo mb-4">Censo de Matrícula 2026 · CEN-2026-01</p>
+      <p class="panel-apoyo mb-4" id="censo-titulo">Censo de Matrícula 2026 · CEN-2026-01</p>
 
       <h2 class="panel-seccion">Datos del censo</h2>
       <div class="rejilla-cinco">
         <div class="tarjeta ancho-completo">
           <i class="bi bi-calendar-check tarjeta-icono" aria-hidden="true"></i>
-          <h3 class="tarjeta-titulo-destacado">Todos los niveles</h3>
-          <p class="mb-2">Apertura: 15/01/2026 · Cierre: 30/10/2026</p>
-          <span class="badge estado-badge estado-aceptado">
+          <h3 class="tarjeta-titulo-destacado" id="censo-oferta">Todos los niveles</h3>
+          <p class="mb-2" id="censo-fechas">Apertura: 15/01/2026 · Cierre: 30/10/2026</p>
+          <span class="badge estado-badge estado-aceptado" id="censo-estado">
             <i class="bi bi-unlock" aria-hidden="true"></i> Abierto
           </span>
         </div>
@@ -68,7 +68,7 @@
             <th scope="col">Acciones</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="tabla-formularios-censo">
           <tr>
             <th scope="row" id="fol-2026-001">FOL-2026-001</th>
             <td>Matrícula 2026</td>
@@ -115,5 +115,6 @@
   <footer class="envoltorio pb-4">
     <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
   </footer>
+  <script src="../js/detalle-censo.js"></script>
 </body>
 </html>
