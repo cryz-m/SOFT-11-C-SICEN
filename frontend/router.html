@@ -93,44 +93,23 @@
   <script>
     (function () {
       "use strict";
-      var DOMINIO_INSTITUCIONAL = "@mep.go.cr";
-      var ESPERA_MS = 1800;
 
-      var vistaVerificando = document.getElementById("verificando");
-      var vistaRedirigiendo = document.getElementById("redirigiendo");
-      var vistaSeleccion = document.getElementById("seleccionar-perfil");
+      var RUTAS = {
+        ADMINISTRADOR_GENERAL: "administrador-general/reportes-consolidados.html",
+        COLABORADOR_SEGUIMIENTO: "colaborador-seguimiento/centros-asignados.html",
+        ENCARGADO: "encargado/expediente-centro.html"
+      };
 
-      var params = new URLSearchParams(window.location.search);
-      var correo = (params.get("correo") || "").trim().toLowerCase();
+      var usuario = null;
 
-      // Mueve el foco al título de la vista activa para que lectores de
-      // pantalla anuncien el cambio de contexto.
-      function enfocarTitulo(vista) {
-        var titulo = vista.querySelector("[data-foco]");
-        if (titulo) { titulo.focus(); }
+      try {
+        usuario = JSON.parse(sessionStorage.getItem("sicen_usuario"));
+      } catch (error) {
+        usuario = null;
       }
 
-      var temporizador = null;
-
-      if (correo.endsWith(DOMINIO_INSTITUCIONAL)) {
-        // Perfil determinado por el dominio institucional: redirige solo.
-        vistaVerificando.classList.add("d-none");
-        vistaRedirigiendo.classList.remove("d-none");
-        enfocarTitulo(vistaRedirigiendo);
-        temporizador = window.setTimeout(function () {
-          window.location.replace("administrador-general/reportes-consolidados.html");
-        }, ESPERA_MS);
-        document.getElementById("cancelar-redireccion").addEventListener("click", function () {
-          if (temporizador) { window.clearTimeout(temporizador); }
-          this.classList.add("d-none");
-          this.blur();
-        });
-      } else {
-        // Sin dominio reconocible: el usuario escoge su perfil.
-        vistaVerificando.classList.add("d-none");
-        vistaSeleccion.classList.remove("d-none");
-        enfocarTitulo(vistaSeleccion);
-      }
+      var ruta = usuario ? RUTAS[usuario.rol] : null;
+      window.location.replace(ruta || "login.html");
     })();
   </script>
 </body>
