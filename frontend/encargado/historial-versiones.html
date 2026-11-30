@@ -41,7 +41,7 @@
 
     <section class="panel">
       <h1 class="panel-titulo">Historial de versiones del formulario</h1>
-      <p class="panel-apoyo mb-4">Dotación de Personal 2026 · FOL-2026-002</p>
+      <p class="panel-apoyo mb-4" id="versiones-titulo">Dotación de Personal 2026 · FOL-2026-002</p>
 
       <table class="table table-striped align-middle">
         <caption class="caption-accesible">
@@ -57,7 +57,7 @@
             <th scope="col">Acciones</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="tabla-versiones">
           <tr>
             <th scope="row" id="version-v1">v1</th>
             <td>15/09/2026 08:30</td>
@@ -89,6 +89,8 @@
         </tbody>
       </table>
 
+      <div id="detalle-version" class="alert alert-info d-none mt-3" role="status"></div>
+
       <div class="tarjeta mt-4">
         <h2 class="tarjeta-titulo">
           <i class="bi bi-journal-text me-2" aria-hidden="true"></i>Registro auditable
@@ -104,5 +106,6 @@
   <footer class="envoltorio pb-4">
     <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
   </footer>
+  <script src="../js/historial-versiones.js"></script>
 </body>
 </html>
