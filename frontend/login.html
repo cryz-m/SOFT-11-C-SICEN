@@ -27,8 +27,9 @@
       <h1 class="panel-titulo" id="titulo-login">Iniciar sesión</h1>
 
       <h2 class="panel-seccion">Credenciales</h2>
+      <div id="error-login" class="alert alert-danger d-none" role="alert"></div>
       <p class="panel-apoyo mb-2">Los campos marcados con <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
-      <form action="router.html" method="get">
+      <form id="form-login" method="post">
         <div class="mb-3">
           <label for="correo" class="form-label">Correo electrónico <span aria-hidden="true">*</span></label>
           <input type="email" class="form-control" id="correo" name="correo" required aria-required="true" autocomplete="email" aria-describedby="ayuda-correo">
@@ -52,5 +53,6 @@
       <a href="landing.html">Volver a SICEN</a> — Ministerio de Educación Pública.
      </p>
   </footer>
+  <script type="module" src="js/login.js"></script>
 </body>
 </html>
