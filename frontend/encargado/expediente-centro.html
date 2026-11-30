@@ -39,23 +39,23 @@
 
       <h2 class="panel-seccion">Datos del centro</h2>
       <div class="tarjeta">
-        <h3 class="tarjeta-titulo-destacado">Centro Educativo Escuela Central</h3>
+        <h3 class="tarjeta-titulo-destacado" id="centro-nombre">Centro Educativo Escuela Central</h3>
         <div class="row g-3 mt-1">
           <div class="col-sm-6 col-md-3">
             <p class="panel-apoyo mb-1">Código</p>
-            <p class="mb-0">10101</p>
+            <p class="mb-0" id="centro-codigo">10101</p>
           </div>
           <div class="col-sm-6 col-md-3">
             <p class="panel-apoyo mb-1">Oferta</p>
-            <p class="mb-0">Jornadas: mañana y tarde</p>
+            <p class="mb-0" id="centro-oferta">Jornadas: mañana y tarde</p>
           </div>
           <div class="col-sm-6 col-md-3">
             <p class="panel-apoyo mb-1">Circuito</p>
-            <p class="mb-0">Circuito 01 - San José</p>
+            <p class="mb-0" id="centro-region">Circuito 01 - San José</p>
           </div>
           <div class="col-sm-6 col-md-3">
             <p class="panel-apoyo mb-1">Encargado</p>
-            <p class="mb-0">María Solís</p>
+            <p class="mb-0" id="centro-encargado">María Solís</p>
           </div>
         </div>
       </div>
@@ -75,7 +75,7 @@
             <th scope="col">Acciones</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="tabla-censos-encargado">
           <tr>
             <th scope="row" id="censo-2026-01">CEN-2026-01</th>
             <td>Censo de Matrícula 2026</td>
@@ -123,5 +123,6 @@
   <footer class="envoltorio pb-4">
     <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
   </footer>
+  <script src="../js/expediente-centro.js"></script>
 </body>
 </html>
