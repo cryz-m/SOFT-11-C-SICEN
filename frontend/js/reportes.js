@@ -2,7 +2,7 @@ const API_REPORTES = '/api/v1/reportes';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarReportes();
-  configurarFiltrosYExportacion();
+  configurarFiltros();
 });
 async function cargarReportes(censo = '', oferta = '') {
   try {
@@ -69,9 +69,9 @@ async function cargarReportes(censo = '', oferta = '') {
 }
 
 
-function configurarFiltrosYExportacion() {
-  
+function configurarFiltros() {
   const selects = document.querySelectorAll('select');
+
   selects.forEach((select) => {
     select.addEventListener('change', () => {
       const texto = select.value.toLowerCase();
@@ -86,31 +86,4 @@ function configurarFiltrosYExportacion() {
       });
     });
   });
-
-  const btnExportar = Array.from(document.querySelectorAll('button')).find((btn) =>
-    btn.textContent.toLowerCase().includes('exportar') || btn.textContent.toLowerCase().includes('descargar')
-  );
-
-  if (btnExportar) {
-    btnExportar.addEventListener('click', exportarTablaACSV);
-  }
-}
-
-function exportarTablaACSV() {
-  const filas = document.querySelectorAll('table tr');
-  const csv = [];
-
-  filas.forEach((fila) => {
-    if (fila.style.display === 'none') return;
-    const columnas = Array.from(fila.querySelectorAll('th, td')).map((col) =>
-      `"${col.textContent.trim().replace(/\s+/g, ' ')}"`
-    );
-    csv.push(columnas.join(','));
-  })
-
-  const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const enlace = document.createElement('a');
-  enlace.href = URL.createObjectURL(blob);
-  enlace.download = 'reporte_consolidado_sicen.csv';
-  enlace.click();
 }
