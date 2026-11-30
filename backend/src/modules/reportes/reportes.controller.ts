@@ -18,6 +18,22 @@ export class ReportesController {
     return this.reportesService.obtenerResumen();
   }
 
+  @Get('seguimiento')
+  obtenerSeguimiento(
+    @Query('censo') censo?: string,
+    @Query('centro') centro?: string,
+  ) {
+    return this.reportesService.obtenerSeguimiento(censo, centro);
+  }
+
+  @Get('cortes')
+  obtenerCortes(
+    @Query('fecha') fecha?: string,
+    @Query('centro') centro?: string,
+  ) {
+    return this.reportesService.obtenerCortes(fecha, centro);
+  }
+
   @Get('consolidado/ultimo-corte')
   obtenerUltimoCorte() {
     return this.reportesService.obtenerUltimoCorte();

@@ -53,6 +53,32 @@ export interface ConsolidadoReportes {
   };
 }
 
+export interface ReporteSeguimiento {
+  codigoCenso: string;
+  codigoCentro: string;
+  nombreCentro: string;
+  completados: number;
+  pendientes: number;
+  enSubsanar: number;
+  enProceso: number;
+  porcentajeAvance: number;
+}
+
+export interface ReporteCorte {
+  fecha: string;
+  codigoCentro: string;
+  nombreCentro: string;
+  matricula: number;
+}
+
+export interface RespuestaCortes {
+  fecha: string;
+  alcance: string;
+  cortes: ReporteCorte[];
+  totalMatricula: number;
+  mensaje?: string;
+}
+
 @Injectable()
 export class ReportesService {
   private reportes: ReporteCenso[] = [
@@ -128,6 +154,82 @@ export class ReportesService {
     },
   ];
 
+  private readonly seguimiento: ReporteSeguimiento[] = [
+    {
+      codigoCenso: 'CEN-2026-01',
+      codigoCentro: 'C-01',
+      nombreCentro: 'Escuela Central',
+      completados: 48,
+      pendientes: 0,
+      enSubsanar: 0,
+      enProceso: 2,
+      porcentajeAvance: 96,
+    },
+    {
+      codigoCenso: 'CEN-2026-01',
+      codigoCentro: 'C-02',
+      nombreCentro: 'Escuela de Tibás',
+      completados: 30,
+      pendientes: 12,
+      enSubsanar: 4,
+      enProceso: 4,
+      porcentajeAvance: 60,
+    },
+    {
+      codigoCenso: 'CEN-2026-02',
+      codigoCentro: 'C-01',
+      nombreCentro: 'Escuela Central',
+      completados: 20,
+      pendientes: 25,
+      enSubsanar: 5,
+      enProceso: 0,
+      porcentajeAvance: 40,
+    },
+    {
+      codigoCenso: 'CEN-2026-02',
+      codigoCentro: 'C-03',
+      nombreCentro: 'Liceo de Alajuela',
+      completados: 35,
+      pendientes: 10,
+      enSubsanar: 3,
+      enProceso: 2,
+      porcentajeAvance: 70,
+    },
+  ];
+
+  private readonly cortes: ReporteCorte[] = [
+    {
+      fecha: '2026-09-20',
+      codigoCentro: 'C-01',
+      nombreCentro: 'Escuela Central',
+      matricula: 520,
+    },
+    {
+      fecha: '2026-09-20',
+      codigoCentro: 'C-02',
+      nombreCentro: 'Escuela de Tibás',
+      matricula: 380,
+    },
+    {
+      fecha: '2026-09-20',
+      codigoCentro: 'C-03',
+      nombreCentro: 'Liceo de Alajuela',
+      matricula: 610,
+    },
+    {
+      fecha: '2026-06-30',
+      codigoCentro: 'C-01',
+      nombreCentro: 'Escuela Central',
+      matricula: 500,
+    },
+    {
+      fecha: '2026-06-30',
+      codigoCentro: 'C-02',
+      nombreCentro: 'Escuela de Tibás',
+      matricula: 370,
+    },
+  ];
+
   // Obtener todos los reportes (con filtro opcional por censo u oferta)
   obtenerReportes(censo?: string, oferta?: string): ReporteCenso[] {
     return this.reportes.filter((r) => {
@@ -150,6 +252,48 @@ export class ReportesService {
       totalSubsanar,
       totalPendientes,
     };
+  }
+
+  obtenerSeguimiento(censo?: string, centro?: string): ReporteSeguimiento[] {
+    return this.seguimiento.filter((reporte) => {
+      const coincideCenso = !censo || reporte.codigoCenso === censo;
+      const coincideCentro =
+        !centro ||
+        reporte.codigoCentro === centro ||
+        reporte.nombreCentro === centro;
+
+      return coincideCenso && coincideCentro;
+    });
+  }
+
+  obtenerCortes(fecha?: string, centro?: string): RespuestaCortes {
+    const fechaConsulta = fecha ?? this.fechaUltimoCorte;
+    const cortes = this.cortes.filter((corte) => {
+      const coincideFecha = corte.fecha === fechaConsulta;
+      const coincideCentro =
+        !centro ||
+        corte.codigoCentro === centro ||
+        corte.nombreCentro === centro;
+
+      return coincideFecha && coincideCentro;
+    });
+    const totalMatricula = cortes.reduce(
+      (acumulado, corte) => acumulado + corte.matricula,
+      0,
+    );
+    const respuesta: RespuestaCortes = {
+      fecha: fechaConsulta,
+      alcance: centro ?? 'Todos los centros',
+      cortes,
+      totalMatricula,
+    };
+
+    if (cortes.length === 0) {
+      respuesta.mensaje =
+        'No hay datos para la fecha y el centro seleccionados.';
+    }
+
+    return respuesta;
   }
 
   obtenerConsolidado(region?: string): ConsolidadoReportes {
