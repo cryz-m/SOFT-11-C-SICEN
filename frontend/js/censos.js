@@ -1,7 +1,27 @@
 const API_URL = '/api/v1/censos';
 
+function sesionActual() {
+  const datos = sessionStorage.getItem('sicen_usuario');
+
+  if (!datos) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(datos);
+  } catch {
+    return null;
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
+  const sesion = sesionActual();
+
+  if (!sesion || sesion.rol !== 'ADMINISTRADOR_GENERAL') {
+    window.location.replace('../login.html');
+    return;
+  }
+
   cargarCensos();
   configurarEventos();
 });

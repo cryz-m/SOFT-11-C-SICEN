@@ -1,4 +1,5 @@
 import { api } from './api.js';
+import { exigirSesion } from './auth.js';
 
 const formateadorNumero = new Intl.NumberFormat('es-CR');
 const formateadorPorcentaje = new Intl.NumberFormat('es-CR', {
@@ -140,5 +141,9 @@ async function cargar() {
   }
 }
 
-boton.addEventListener('click', cargar);
-cargar();
+const sesion = exigirSesion(['ADMINISTRADOR_GENERAL'], '../login.html');
+
+if (sesion) {
+  boton.addEventListener('click', cargar);
+  cargar();
+}

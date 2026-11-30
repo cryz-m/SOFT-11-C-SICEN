@@ -1,6 +1,13 @@
 const API_HISTORIAL = '/api/v1/historial/propio';
 
 document.addEventListener('DOMContentLoaded', () => {
+  const sesion = usuarioDeSesion();
+
+  if (!sesion || sesion.rol !== 'ADMINISTRADOR_GENERAL') {
+    window.location.replace('../login.html');
+    return;
+  }
+
   cargarHistorial();
   configurarFiltros();
 });
