@@ -24,7 +24,7 @@ formulario.addEventListener('submit', async (evento) => {
       String(datos.get('contrasena') ?? ''),
     );
 
-    window.location.href = RUTAS_POR_ROL[usuario.rol] ?? 'router.html';
+    window.location.href = RUTAS_POR_ROL[usuario.rol] ?? 'login.html';
   } catch (fallo) {
     error.textContent = fallo.message || 'No se pudo iniciar sesión';
     error.classList.remove('d-none');
