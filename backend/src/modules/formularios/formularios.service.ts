@@ -188,7 +188,7 @@ export class FormulariosService {
       nombre: dto.nombre.trim(),
       version: 1,
       estado: 'BORRADOR',
-      preguntas: original.preguntas.map((pregunta) => ({ ...pregunta })),
+      preguntas: [...original.preguntas],
       es_plantilla: dto.es_plantilla ?? false,
       plantilla_origen_id: original._id,
       creado_por: new Types.ObjectId(dto.creado_por),

@@ -5,8 +5,6 @@ import {
   IsIn,
   IsOptional,
   IsDateString,
-  IsNumber,
-  Min,
   ValidateNested,
   IsNotEmpty,
   Allow,

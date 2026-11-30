@@ -1,8 +1,7 @@
 // Esquema "Certificación": Define cómo se guarda el documento en MongoDB 
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose'; // Decoradores para definir el esquema (@Schema, @Prop) y SchemaFactory para convertir la clase en un esquema de Mongoose
-import { HydratedDocument, Mongoose, ObjectId } from 'mongoose';  // Tipo de TypeScript. Representa un documento ya leído de la BD
-import { Types } from 'mongoose';
-export type CensoDocument = Censos & Document;
+import { HydratedDocument, Types } from 'mongoose';
+export type CensoDocument = HydratedDocument<Censos>;
 export enum EstadoCenso {
   ABIERTO = 'ABIERTO',
   PAUSADO = 'PAUSADO',

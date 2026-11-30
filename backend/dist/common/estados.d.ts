@@ -1,9 +1,0 @@
-export declare const ROL_USUARIO: string[];
-export declare const ESTADO_USUARIO: string[];
-export declare const ESTADO_CENSO: string[];
-export declare const ESTADO_FORMULARIO: string[];
-export declare const ESTADO_RESPUESTA: string[];
-export declare const TIPO_PREGUNTA: string[];
-export declare const TIPO_DATO: string[];
-export declare const ESTADO_OBSERVACION: string[];
-export declare const ENTIDAD_EVENTO: string[];
