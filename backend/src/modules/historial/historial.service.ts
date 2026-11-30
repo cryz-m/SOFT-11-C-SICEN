@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 
 export interface RegistroHistorial {
   id: string;
@@ -7,6 +7,14 @@ export interface RegistroHistorial {
   rol: string;
   accion: string;
   detalle: string;
+  centro?: string;
+  censo?: string;
+}
+
+export interface FiltrosGestiones {
+  centro?: string;
+  censo?: string;
+  usuario?: string;
 }
 
 @Injectable()
@@ -19,6 +27,8 @@ export class HistorialService {
       rol: 'Administrador General',
       accion: 'Apertura de censo',
       detalle: 'Se abrió CEN-2026-01 · Censo de Matrícula 2026',
+      centro: 'C-01',
+      censo: 'CEN-2026-01',
     },
     {
       id: '2',
@@ -27,6 +37,8 @@ export class HistorialService {
       rol: 'Colaborador de Seguimiento',
       accion: 'Revisión de formulario',
       detalle: 'Formulario MOD-01 marcado como Aceptado',
+      centro: 'C-02',
+      censo: 'CEN-2026-01',
     },
   ];
 
@@ -36,6 +48,31 @@ export class HistorialService {
 
   obtenerPorUsuario(usuario: string): RegistroHistorial[] {
     return this.registros.filter((r) => r.usuario === usuario);
+  }
+
+  obtenerGestiones(filtros: FiltrosGestiones = {}): RegistroHistorial[] {
+    return this.registros
+      .filter((registro) => {
+        const coincideCentro =
+          !filtros.centro || registro.centro === filtros.centro;
+        const coincideCenso =
+          !filtros.censo || registro.censo === filtros.censo;
+        const coincideUsuario =
+          !filtros.usuario || registro.usuario === filtros.usuario;
+
+        return coincideCentro && coincideCenso && coincideUsuario;
+      })
+      .sort((a, b) => b.fecha.localeCompare(a.fecha));
+  }
+
+  obtenerPropio(usuario?: string): RegistroHistorial[] {
+    if (!usuario) {
+      throw new BadRequestException('usuario es obligatorio');
+    }
+
+    return this.obtenerPorUsuario(usuario).sort((a, b) =>
+      b.fecha.localeCompare(a.fecha),
+    );
   }
 
   registrar(datos: Omit<RegistroHistorial, 'id' | 'fecha'>): RegistroHistorial {
