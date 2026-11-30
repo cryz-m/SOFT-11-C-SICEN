@@ -1,4 +1,5 @@
 import { api } from './api.js';
+import { exigirSesion } from './auth.js';
 
 const ETIQUETAS_ROL = {
   ADMINISTRADOR_GENERAL: 'Administrador General',
@@ -370,4 +371,8 @@ async function iniciar() {
   }
 }
 
-iniciar();
+const sesion = exigirSesion(['ADMINISTRADOR_GENERAL'], '../login.html');
+
+if (sesion) {
+  iniciar();
+}

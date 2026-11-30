@@ -1,5 +1,5 @@
 import { api } from './api.js';
-import { usuarioActual } from './auth.js';
+import { exigirSesion } from './auth.js';
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -13,7 +13,10 @@ let formularios = [];
 let plantillas = [];
 let formularioEliminar = null;
 
-const usuario = usuarioActual();
+const usuario = exigirSesion(
+  ['ADMINISTRADOR_GENERAL'],
+  '../login.html',
+);
 const creadoPor = usuario?._id;
 
 const tbody = document.getElementById('tabla-formularios');
@@ -356,4 +359,6 @@ async function iniciar() {
   }
 }
 
-iniciar();
+if (usuario) {
+  iniciar();
+}
