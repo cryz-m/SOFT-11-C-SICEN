@@ -17,4 +17,19 @@ export class ReportesController {
   obtenerResumen() {
     return this.reportesService.obtenerResumen();
   }
+
+  @Get('consolidado/ultimo-corte')
+  obtenerUltimoCorte() {
+    return this.reportesService.obtenerUltimoCorte();
+  }
+
+  @Get('consolidado/filtros')
+  obtenerFiltrosConsolidado() {
+    return this.reportesService.obtenerFiltrosConsolidado();
+  }
+
+  @Get('consolidado')
+  obtenerConsolidado(@Query('region') region?: string) {
+    return this.reportesService.obtenerConsolidado(region);
+  }
 }

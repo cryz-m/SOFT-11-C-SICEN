@@ -12,6 +12,47 @@ export interface ReporteCenso {
   porcentajeAvance: number;
 }
 
+interface RegionBase {
+  region: string;
+  centros: number;
+  formulariosEsperados: number;
+  completados: number;
+  subsanar: number;
+  enProceso: number;
+}
+
+export interface RegionConsolidada {
+  region: string;
+  centros: number;
+  formulariosEsperados: number;
+  completados: number;
+  subsanar: number;
+  enProceso: number;
+  pendientes: number;
+  porcentajeAvance: number;
+}
+
+export interface ConsolidadoReportes {
+  fechaUltimoCorte: string;
+  indicadores: {
+    centrosRegistrados: number;
+    formulariosCompletados: number;
+    formulariosPendientes: number;
+    formulariosSubsanar: number;
+    formulariosEnProceso: number;
+  };
+  regiones: RegionConsolidada[];
+  total: {
+    centros: number;
+    formulariosEsperados: number;
+    completados: number;
+    subsanar: number;
+    enProceso: number;
+    pendientes: number;
+    porcentajeAvance: number;
+  };
+}
+
 @Injectable()
 export class ReportesService {
   private reportes: ReporteCenso[] = [
@@ -50,6 +91,43 @@ export class ReportesService {
     },
   ];
 
+  private readonly fechaUltimoCorte = '2026-09-20';
+
+  private readonly regionesBase: RegionBase[] = [
+    {
+      region: 'Región Central',
+      centros: 412,
+      formulariosEsperados: 1236,
+      completados: 942,
+      subsanar: 30,
+      enProceso: 12,
+    },
+    {
+      region: 'Región Norte',
+      centros: 287,
+      formulariosEsperados: 861,
+      completados: 521,
+      subsanar: 24,
+      enProceso: 10,
+    },
+    {
+      region: 'Región Sur',
+      centros: 344,
+      formulariosEsperados: 1032,
+      completados: 640,
+      subsanar: 18,
+      enProceso: 12,
+    },
+    {
+      region: 'Región Este y Caribe',
+      centros: 241,
+      formulariosEsperados: 723,
+      completados: 458,
+      subsanar: 12,
+      enProceso: 6,
+    },
+  ];
+
   // Obtener todos los reportes (con filtro opcional por censo u oferta)
   obtenerReportes(censo?: string, oferta?: string): ReporteCenso[] {
     return this.reportes.filter((r) => {
@@ -72,5 +150,96 @@ export class ReportesService {
       totalSubsanar,
       totalPendientes,
     };
+  }
+
+  obtenerConsolidado(region?: string): ConsolidadoReportes {
+    const bases = region
+      ? this.regionesBase.filter((base) => base.region === region)
+      : this.regionesBase;
+    const regiones = bases.map((base) => this.construirRegion(base));
+    const total = this.calcularTotal(regiones);
+
+    return {
+      fechaUltimoCorte: this.fechaUltimoCorte,
+      indicadores: {
+        centrosRegistrados: total.centros,
+        formulariosCompletados: total.completados,
+        formulariosPendientes: total.pendientes,
+        formulariosSubsanar: total.subsanar,
+        formulariosEnProceso: total.enProceso,
+      },
+      regiones,
+      total,
+    };
+  }
+
+  obtenerUltimoCorte() {
+    return { fechaUltimoCorte: this.fechaUltimoCorte };
+  }
+
+  obtenerFiltrosConsolidado() {
+    const circuitos: string[] = [];
+    const centros: string[] = [];
+
+    return {
+      regiones: this.regionesBase.map((base) => base.region),
+      circuitos,
+      centros,
+    };
+  }
+
+  private construirRegion(base: RegionBase): RegionConsolidada {
+    const pendientes =
+      base.formulariosEsperados -
+      base.completados -
+      base.subsanar -
+      base.enProceso;
+
+    return {
+      ...base,
+      pendientes,
+      porcentajeAvance: this.porcentaje(
+        base.completados,
+        base.formulariosEsperados,
+      ),
+    };
+  }
+
+  private calcularTotal(regiones: RegionConsolidada[]) {
+    const total = regiones.reduce(
+      (acumulado, region) => ({
+        centros: acumulado.centros + region.centros,
+        formulariosEsperados:
+          acumulado.formulariosEsperados + region.formulariosEsperados,
+        completados: acumulado.completados + region.completados,
+        subsanar: acumulado.subsanar + region.subsanar,
+        enProceso: acumulado.enProceso + region.enProceso,
+        pendientes: acumulado.pendientes + region.pendientes,
+      }),
+      {
+        centros: 0,
+        formulariosEsperados: 0,
+        completados: 0,
+        subsanar: 0,
+        enProceso: 0,
+        pendientes: 0,
+      },
+    );
+
+    return {
+      ...total,
+      porcentajeAvance: this.porcentaje(
+        total.completados,
+        total.formulariosEsperados,
+      ),
+    };
+  }
+
+  private porcentaje(completados: number, esperados: number) {
+    if (esperados === 0) {
+      return 0;
+    }
+
+    return Math.round((completados / esperados) * 1000) / 10;
   }
 }
