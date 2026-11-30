@@ -31,7 +31,7 @@
             <span class="badge text-bg-secondary">Administrador General</span>
           </p>
           <a class="panel-apoyo text-decoration-none" href="../login.html"
-            >Cerrar sesi&oacute;n</a
+            >Cerrar sesión</a
           >
         </div>
         <nav aria-label="Secciones del Administrador General">
@@ -67,163 +67,64 @@
 
     <main id="contenido" class="envoltorio py-4">
       <section class="panel" aria-labelledby="titulo-formularios">
-        <h1 class="panel-titulo" id="titulo-formularios">Formularios censales</h1>
+        <h1 class="panel-titulo" id="titulo-formularios">
+          Formularios censales
+        </h1>
+
+        <div id="mensaje-formularios" class="alert d-none" role="status"></div>
 
         <h2 class="panel-seccion">Crear formulario censal</h2>
         <p>
-          Se puede construir un formulario desde cero o a partir de una
-          plantilla existente.
+          Se puede construir un formulario desde cero o duplicar una plantilla
+          existente.
         </p>
         <p>
           <button
             type="button"
             class="btn btn-primary px-4"
+            id="btn-abrir-crear"
             data-bs-toggle="modal"
-            data-bs-target="#modal-desde-cero"
+            data-bs-target="#modal-crear"
           >
-            <i class="bi bi-file-earmark-plus me-2" aria-hidden="true"></i
-            >Construir desde cero
+            <i class="bi bi-file-earmark-plus me-2" aria-hidden="true"></i>
+            Construir desde cero
           </button>
           <button
             type="button"
             class="btn btn-outline-primary px-4"
+            id="btn-abrir-plantilla"
             data-bs-toggle="modal"
             data-bs-target="#modal-plantilla"
           >
-            <i class="bi bi-files me-2" aria-hidden="true"></i>Usar una
-            plantilla
+            <i class="bi bi-files me-2" aria-hidden="true"></i>Usar una plantilla
           </button>
         </p>
 
         <h2 class="panel-seccion">Formularios registrados</h2>
-        <table class="table table-striped align-middle">
-          <caption class="caption-accesible">
-            Formularios censales construidos, con su número de preguntas,
-            versión y uso.
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Código</th>
-              <th scope="col">Nombre</th>
-              <th scope="col">Preguntas</th>
-              <th scope="col">Versión</th>
-              <th scope="col">Actualizado</th>
-              <th scope="col">Uso en censo</th>
-              <th scope="col">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" id="form-mod-01">MOD-01</th>
-              <td>Matrícula</td>
-              <td>48</td>
-              <td>3</td>
-              <td>10/01/2026</td>
-              <td>Censo de Matrícula</td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-outline-primary btn-sm"
-                  aria-describedby="form-mod-01" data-bs-toggle="modal"
-                  data-bs-target="#modal-editar"
-                >
-                  Editar
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-outline-danger btn-sm"
-                  aria-describedby="form-mod-01" data-bs-toggle="modal"
-                  data-bs-target="#modal-eliminar"
-                >
-                  Eliminar
-                </button>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" id="form-mod-02">MOD-02</th>
-              <td>Dotación de Personal</td>
-              <td>32</td>
-              <td>2</td>
-              <td>20/01/2026</td>
-              <td>Censo de Dotación</td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-outline-primary btn-sm"
-                  aria-describedby="form-mod-02" data-bs-toggle="modal"
-                  data-bs-target="#modal-editar"
-                >
-                  Editar
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-outline-danger btn-sm"
-                  aria-describedby="form-mod-02" data-bs-toggle="modal"
-                  data-bs-target="#modal-eliminar"
-                >
-                  Eliminar
-                </button>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" id="form-mod-03">MOD-03</th>
-              <td>Infraestructura y Aulas</td>
-              <td>61</td>
-              <td>1</td>
-              <td>11/02/2025</td>
-              <td>Censo de Infraestructura</td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-outline-primary btn-sm"
-                  aria-describedby="form-mod-03" data-bs-toggle="modal"
-                  data-bs-target="#modal-editar"
-                >
-                  Editar
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-outline-danger btn-sm"
-                  aria-describedby="form-mod-03" data-bs-toggle="modal"
-                  data-bs-target="#modal-eliminar"
-                >
-                  Eliminar
-                </button>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row" id="form-mod-04">MOD-04</th>
-              <td>Programa de Almuerzo</td>
-              <td>14</td>
-              <td>4</td>
-              <td>05/03/2026</td>
-              <td>Censo de Dotación</td>
-              <td>
-                <button
-                  type="button"
-                  class="btn btn-outline-primary btn-sm"
-                  aria-describedby="form-mod-04" data-bs-toggle="modal"
-                  data-bs-target="#modal-editar"
-                >
-                  Editar
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-outline-danger btn-sm"
-                  aria-describedby="form-mod-04" data-bs-toggle="modal"
-                  data-bs-target="#modal-eliminar"
-                >
-                  Eliminar
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <caption class="caption-accesible">
+              Formularios censales con su número de preguntas, versión y estado.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Preguntas</th>
+                <th scope="col">Versión</th>
+                <th scope="col">Actualizado</th>
+                <th scope="col">Plantilla</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-formularios"></tbody>
+          </table>
+        </div>
 
         <h2 class="panel-seccion">Tipos de pregunta disponibles</h2>
         <p>
-          El editor ofrece tres tipos de pregunta, según lo definido en las
-          restricciones del proyecto.
+          El formulario usa los tres tipos definidos en las restricciones del
+          proyecto.
         </p>
         <div class="rejilla-cinco">
           <div class="tarjeta">
@@ -249,35 +150,21 @@
             </p>
           </div>
         </div>
-
-        <h2 class="panel-seccion">Apariencia y flujo de aprobación</h2>
-        <p>
-          Al editar un formulario se define la apariencia, se registran los
-          enunciados y se guarda la secuencia del flujo de aprobación.
-        </p>
-        <button
-          type="button"
-          class="btn btn-outline-primary"
-          data-bs-toggle="modal"
-          data-bs-target="#modal-configuracion"
-        >
-          Abrir configuración del formulario
-        </button>
       </section>
     </main>
 
     <div
       class="modal fade"
-      id="modal-desde-cero"
+      id="modal-crear"
       tabindex="-1"
-      aria-labelledby="titulo-desde-cero"
+      aria-labelledby="titulo-crear"
       aria-hidden="true"
     >
       <div class="modal-dialog">
-        <form class="modal-content">
+        <form class="modal-content" id="form-crear-formulario">
           <div class="modal-header">
-            <h2 class="modal-title h5" id="titulo-desde-cero">
-              Construir formulario censal desde cero
+            <h2 class="modal-title h5" id="titulo-crear">
+              Construir formulario censal
             </h2>
             <button
               type="button"
@@ -287,41 +174,43 @@
             ></button>
           </div>
           <div class="modal-body">
-            <p>
-              El formulario queda vacío y se arma pregunta por pregunta. Los
-              tres tipos de pregunta disponibles son selección única, selección
-              múltiple y descripción.
-            </p>
             <div class="mb-3">
-              <label for="nuevo-nombre" class="form-label"
+              <label for="crear-codigo" class="form-label">Código</label>
+              <input
+                type="text"
+                class="form-control"
+                id="crear-codigo"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="crear-nombre" class="form-label"
                 >Nombre del formulario</label
               >
               <input
                 type="text"
                 class="form-control"
-                id="nuevo-nombre"
-                value="Matrícula 2026"
+                id="crear-nombre"
+                required
               />
             </div>
             <div class="mb-3">
-              <label for="nuevo-oferta" class="form-label"
-                >Oferta educativa asociada</label
+              <label for="crear-pregunta" class="form-label"
+                >Primera pregunta</label
               >
-              <select class="form-select" id="nuevo-oferta">
-                <option>Todos los niveles</option>
-                <option>Preescolar y primaria</option>
-                <option>Secundaria</option>
-              </select>
+              <textarea class="form-control" id="crear-pregunta" rows="3" required>Identificación del centro educativo</textarea>
             </div>
-            <div>
-              <label for="nuevo-punto" class="form-label"
-                >Punto de partida</label
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="crear-es-plantilla"
+              />
+              <label class="form-check-label" for="crear-es-plantilla"
+                >Guardar como plantilla</label
               >
-              <select class="form-select" id="nuevo-punto">
-                <option>Sin preguntas</option>
-                <option>Con la sección de identificación del centro</option>
-              </select>
             </div>
+            <div id="mensaje-crear" class="alert d-none mt-3" role="status"></div>
           </div>
           <div class="modal-footer">
             <button
@@ -331,7 +220,7 @@
             >
               Cancelar
             </button>
-            <button type="button" class="btn btn-primary">Comenzar</button>
+            <button type="submit" class="btn btn-primary">Crear formulario</button>
           </div>
         </form>
       </div>
@@ -345,7 +234,7 @@
       aria-hidden="true"
     >
       <div class="modal-dialog">
-        <form class="modal-content">
+        <form class="modal-content" id="form-duplicar-formulario">
           <div class="modal-header">
             <h2 class="modal-title h5" id="titulo-plantilla">
               Crear desde una plantilla
@@ -358,30 +247,49 @@
             ></button>
           </div>
           <div class="modal-body">
-            <p>
-              Se copia el formulario y la versión elegida, con su estructura de
-              preguntas. La plantilla original no se modifica.
-            </p>
             <div class="mb-3">
-              <label for="plantilla" class="form-label">Plantilla</label>
-              <select class="form-select" id="plantilla">
-                <option>MOD-01 · Matrícula (versión 3)</option>
-                <option>MOD-02 · Dotación de Personal (versión 2)</option>
-                <option>MOD-03 · Infraestructura y Aulas (versión 1)</option>
-                <option>MOD-04 · Programa de Almuerzo (versión 4)</option>
-              </select>
+              <label for="duplicar-plantilla" class="form-label"
+                >Plantilla</label
+              >
+              <select class="form-select" id="duplicar-plantilla" required></select>
             </div>
-            <div>
-              <label for="plantilla-nombre" class="form-label"
+            <div class="mb-3">
+              <label for="duplicar-codigo" class="form-label"
+                >Código del formulario nuevo</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="duplicar-codigo"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="duplicar-nombre" class="form-label"
                 >Nombre del formulario nuevo</label
               >
               <input
                 type="text"
                 class="form-control"
-                id="plantilla-nombre"
-                value="Copia de Matrícula 2026"
+                id="duplicar-nombre"
+                required
               />
             </div>
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="duplicar-es-plantilla"
+              />
+              <label class="form-check-label" for="duplicar-es-plantilla"
+                >Guardar como plantilla</label
+              >
+            </div>
+            <div
+              id="mensaje-duplicar"
+              class="alert d-none mt-3"
+              role="status"
+            ></div>
           </div>
           <div class="modal-footer">
             <button
@@ -391,7 +299,7 @@
             >
               Cancelar
             </button>
-            <button type="button" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary" id="btn-duplicar">
               Crear desde plantilla
             </button>
           </div>
@@ -407,7 +315,7 @@
       aria-hidden="true"
     >
       <div class="modal-dialog">
-        <form class="modal-content">
+        <form class="modal-content" id="form-editar-formulario">
           <div class="modal-header">
             <h2 class="modal-title h5" id="titulo-editar">
               Editar formulario censal
@@ -420,37 +328,45 @@
             ></button>
           </div>
           <div class="modal-body">
-            <p>
-              Abre el formulario censal seleccionado con su editor. En el
-              sistema, el nombre y la versión concretos dependen de la fila
-              desde la que se abra este diálogo.
-            </p>
             <div class="mb-3">
-              <label for="editar-nombre" class="form-label"
-                >Nombre del formulario</label
-              >
+              <label for="editar-codigo" class="form-label">Código</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editar-codigo"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editar-nombre" class="form-label">Nombre</label>
               <input
                 type="text"
                 class="form-control"
                 id="editar-nombre"
-                value="Matrícula"
+                required
               />
             </div>
-            <p class="fw-semibold mb-1">Secciones del editor</p>
-            <ul class="list-group mb-0">
-              <li class="list-group-item">
-                <i class="bi bi-ui-checks me-2" aria-hidden="true"></i>Preguntas
-                y tipos de pregunta
-              </li>
-              <li class="list-group-item">
-                <i class="bi bi-brush me-2" aria-hidden="true"></i>Apariencia y
-                enunciados
-              </li>
-              <li class="list-group-item">
-                <i class="bi bi-signpost-split me-2" aria-hidden="true"></i
-                >Flujo de aprobación
-              </li>
-            </ul>
+            <div class="mb-3">
+              <label for="editar-version" class="form-label">Versión</label>
+              <input
+                type="number"
+                class="form-control"
+                id="editar-version"
+                min="1"
+                required
+              />
+            </div>
+            <div>
+              <label for="editar-estado" class="form-label">Estado</label>
+              <select class="form-select" id="editar-estado">
+                <option value="BORRADOR">Borrador</option>
+                <option value="EN_REVISION">En revisión</option>
+                <option value="SUBSANAR">Subsanar</option>
+                <option value="ACEPTADO">Aceptado</option>
+                <option value="FINALIZADO">Finalizado</option>
+              </select>
+            </div>
+            <div id="mensaje-editar" class="alert d-none mt-3" role="status"></div>
           </div>
           <div class="modal-footer">
             <button
@@ -460,7 +376,7 @@
             >
               Cancelar
             </button>
-            <button type="button" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary">
               Guardar cambios
             </button>
           </div>
@@ -476,10 +392,10 @@
       aria-hidden="true"
     >
       <div class="modal-dialog">
-        <form class="modal-content">
+        <div class="modal-content">
           <div class="modal-header">
             <h2 class="modal-title h5" id="titulo-eliminar">
-              Eliminar formulario censal
+              Archivar formulario censal
             </h2>
             <button
               type="button"
@@ -495,13 +411,10 @@
                   class="bi bi-exclamation-triangle me-2"
                   aria-hidden="true"
                 ></i>
-                Se eliminará el formulario censal seleccionado y no se podrá
-                recuperar.
+                El formulario quedará archivado y no se borran las respuestas
+                existentes.
               </p>
-              <p class="mb-0">
-                Los censos que ya lo utilicen conservan las respuestas que los
-                centros enviaron.
-              </p>
+              <p class="mb-0" id="texto-eliminar"></p>
             </div>
           </div>
           <div class="modal-footer">
@@ -512,106 +425,11 @@
             >
               Cancelar
             </button>
-            <button type="button" class="btn btn-danger">
-              Eliminar formulario
+            <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar">
+              Archivar formulario
             </button>
           </div>
-        </form>
-      </div>
-    </div>
-
-    <div
-      class="modal fade"
-      id="modal-configuracion"
-      tabindex="-1"
-      aria-labelledby="titulo-configuracion"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog">
-        <form class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title h5" id="titulo-configuracion">
-              Apariencia y flujo de aprobación
-            </h2>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Cerrar"
-            ></button>
-          </div>
-          <div class="modal-body">
-            <p>
-              Al editar un formulario se define la apariencia, se registran los
-              enunciados y se guarda la secuencia del flujo de aprobación.
-            </p>
-            <div class="mb-3">
-              <label for="config-titulo" class="form-label"
-                >Título visible del formulario</label
-              >
-              <input
-                type="text"
-                class="form-control"
-                id="config-titulo"
-                value="Censo de Matrícula 2026"
-              />
-            </div>
-            <div class="mb-3">
-              <label for="config-enunciado" class="form-label"
-                >Enunciado introductorio</label
-              >
-              <textarea class="form-control" id="config-enunciado" rows="3">
-Diligencie los datos que solicita el MEP. Puede guardar y volver a completarlo más tarde.</textarea
-              >
-            </div>
-            <fieldset class="mb-3">
-              <legend class="form-label mb-1">Tipos de pregunta habilitados</legend>
-              <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="config-tipo-unica"
-                checked
-              />
-              <label class="form-check-label" for="config-tipo-unica"
-                >Selección única</label
-              >
-            </div>
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="config-tipo-multiple"
-                checked
-              />
-              <label class="form-check-label" for="config-tipo-multiple"
-                >Selección múltiple</label
-              >
-            </div>
-            <div class="form-check">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="config-tipo-descripcion"
-                checked
-              />
-              <label class="form-check-label" for="config-tipo-descripcion"
-                >Descripción</label
-              >
-            </div>
-            </fieldset>
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              data-bs-dismiss="modal"
-            >
-              Cancelar
-            </button>
-            <button type="button" class="btn btn-primary">Guardar</button>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
 
@@ -621,5 +439,6 @@ Diligencie los datos que solicita el MEP. Puede guardar y volver a completarlo m
       </p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/formularios.js"></script>
   </body>
 </html>
