@@ -5,5 +5,6 @@ import { CensosController } from './censos.controller';
 @Module({
   controllers: [CensosController],
   providers: [CensosService],
+  exports: [CensosService],
 })
 export class CensosModule {}

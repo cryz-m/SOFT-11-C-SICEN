@@ -6,6 +6,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { CatalogosModule } from './modules/catalogos/catalogos.module';
 import { CensosModule } from './modules/censos/censos.module';
 import { CentrosModule } from './modules/centros/centros.module';
+import { ConsultasModule } from './modules/consultas/consultas.module';
 import { FormulariosModule } from './modules/formularios/formularios.module';
 import { HistorialModule } from './modules/historial/historial.module';
 import { PublicoModule } from './modules/publico/publico.module';
@@ -32,6 +33,7 @@ import { UsuariosModule } from './modules/usuarios/usuarios.module';
     AuthModule,
     UsuariosModule,
     CentrosModule,
+    ConsultasModule,
     FormulariosModule,
     CatalogosModule,
     PublicoModule,
