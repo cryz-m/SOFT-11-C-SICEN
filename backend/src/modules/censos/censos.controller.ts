@@ -15,8 +15,28 @@ export class CensosController {
     return this.censosService.crear(cuerpo);
   }
 
-  @Patch(':id/estado')
-  cambiarEstado(@Param('id') id: string, @Body('estado') estado: 'Abierto' | 'Pausado' | 'Cerrado') {
-    return this.censosService.cambiarEstado(id, estado);
+  @Get(':id')
+  obtenerUno(@Param('id') id: string) {
+    return this.censosService.obtenerUno(id);
+  }
+
+  @Patch(':id')
+  actualizar(@Param('id') id: string, @Body() cuerpo: any) {
+    return this.censosService.actualizar(id, cuerpo);
+  }
+
+  @Post(':id/abrir')
+  abrir(@Param('id') id: string) {
+    return this.censosService.cambiarEstado(id, 'ABIERTO');
+  }
+
+  @Post(':id/pausar')
+  pausar(@Param('id') id: string) {
+    return this.censosService.cambiarEstado(id, 'PAUSADO');
+  }
+
+  @Post(':id/cerrar')
+  cerrar(@Param('id') id: string) {
+    return this.censosService.cambiarEstado(id, 'CERRADO');
   }
 }

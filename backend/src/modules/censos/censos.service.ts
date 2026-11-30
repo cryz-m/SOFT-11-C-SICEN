@@ -8,7 +8,7 @@ export interface Censo {
   formulario: string;
   apertura: string;
   cierre: string;
-  estado: 'Abierto' | 'Pausado' | 'Cerrado';
+  estado: 'ABIERTO' | 'PAUSADO' | 'CERRADO';
 }
 
 @Injectable()
@@ -23,7 +23,7 @@ export class CensosService {
       formulario: 'MOD-01 · Matrícula',
       apertura: '2026-01-15',
       cierre: '2026-10-30',
-      estado: 'Abierto',
+      estado: 'ABIERTO',
     },
     {
       id: '2',
@@ -33,7 +33,7 @@ export class CensosService {
       formulario: 'MOD-02 · Dotación de Personal',
       apertura: '2026-02-01',
       cierre: '2026-11-15',
-      estado: 'Abierto',
+      estado: 'ABIERTO',
     },
   ];
 
@@ -53,18 +53,53 @@ export class CensosService {
       formulario: datos.formulario,
       apertura: datos.apertura,
       cierre: datos.cierre,
-      estado: 'Abierto',
+      estado: 'ABIERTO',
     };
     this.censos.push(nuevoCenso);
     return nuevoCenso;
   }
 
   
-  cambiarEstado(id: string, nuevoEstado: 'Abierto' | 'Pausado' | 'Cerrado'): Censo {
+  obtenerUno(id: string): Censo {
     const censo = this.censos.find((c) => c.id === id);
+
     if (!censo) {
       throw new NotFoundException('Censo no encontrado');
     }
+
+    return censo;
+  }
+
+  actualizar(
+    id: string,
+    datos: Partial<Omit<Censo, 'id' | 'codigo' | 'estado'>>,
+  ): Censo {
+    const censo = this.obtenerUno(id);
+
+    if (datos.nombre !== undefined) {
+      censo.nombre = datos.nombre;
+    }
+    if (datos.oferta !== undefined) {
+      censo.oferta = datos.oferta;
+    }
+    if (datos.formulario !== undefined) {
+      censo.formulario = datos.formulario;
+    }
+    if (datos.apertura !== undefined) {
+      censo.apertura = datos.apertura;
+    }
+    if (datos.cierre !== undefined) {
+      censo.cierre = datos.cierre;
+    }
+
+    return censo;
+  }
+
+  cambiarEstado(
+    id: string,
+    nuevoEstado: 'ABIERTO' | 'PAUSADO' | 'CERRADO',
+  ): Censo {
+    const censo = this.obtenerUno(id);
     censo.estado = nuevoEstado;
     return censo;
   }

@@ -1,15 +1,6 @@
-import {
-  Body,
-  Controller,
-  Get,
-  Param,
-  Patch,
-  Post,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 
 import { CentrosService } from './centros.service';
-import { CreateCentroDto, UpdateCentroDto } from './dto/centro.dto';
 
 @Controller('centros')
 export class CentrosController {
@@ -24,11 +15,6 @@ export class CentrosController {
     return this.centros_service.findAll({ region, oferta, estado });
   }
 
-  @Post()
-  create(@Body() dto: CreateCentroDto) {
-    return this.centros_service.create(dto);
-  }
-
   @Get(':id/colaboradores')
   colaboradores(@Param('id') id: string) {
     return this.centros_service.colaboradores(id);
@@ -37,10 +23,5 @@ export class CentrosController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.centros_service.findOne(id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateCentroDto) {
-    return this.centros_service.update(id, dto);
   }
 }

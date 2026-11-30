@@ -1,4 +1,4 @@
-const API_HISTORIAL = '/api/v1/historial';
+const API_HISTORIAL = '/api/v1/historial/propio';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarHistorial();
@@ -6,18 +6,45 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-async function cargarHistorial(usuarioFiltro = '') {
-  try {
-    // Si hay un filtro de usuario, lo envía como query param (?usuario=...)
-    const url = usuarioFiltro
-      ? `${API_HISTORIAL}?usuario=${encodeURIComponent(usuarioFiltro)}`
-      : API_HISTORIAL;
+function usuarioDeSesion() {
+  const datos = sessionStorage.getItem('sicen_usuario');
 
+  if (!datos) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(datos);
+  } catch {
+    return null;
+  }
+}
+
+async function cargarHistorial(usuarioFiltro = '') {
+  const tbody = document.querySelector('table tbody');
+  if (!tbody) return;
+
+  const usuario = usuarioFiltro || usuarioDeSesion()?.correo || '';
+
+  if (!usuario) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" class="text-center text-muted py-3">
+          Inicia sesión para ver tu historial.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  try {
+    const url = `${API_HISTORIAL}?usuario=${encodeURIComponent(usuario)}`;
     const respuesta = await fetch(url);
     const registros = await respuesta.json();
 
-    const tbody = document.querySelector('table tbody');
-    if (!tbody) return;
+    if (!Array.isArray(registros)) {
+      throw new Error(registros.message ?? 'No se pudo cargar el historial');
+    }
 
     tbody.innerHTML = '';
 
@@ -69,18 +96,5 @@ function configurarFiltros() {
         fila.style.display = contenido.includes(texto) ? '' : 'none';
       });
     });
-  }
-}
-
-
-async function registrarEnHistorial(usuario, rol, accion, detalle) {
-  try {
-    await fetch(API_HISTORIAL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ usuario, rol, accion, detalle }),
-    });
-  } catch (error) {
-    console.error('Error al guardar en el historial:', error);
   }
 }

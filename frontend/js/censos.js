@@ -97,11 +97,18 @@ function configurarEventos() {
 
 async function actualizarEstado(nuevoEstado, idModal) {
   const idCenso = document.getElementById('censo-estado').value;
+  const accion = {
+    ABIERTO: 'abrir',
+    PAUSADO: 'pausar',
+    CERRADO: 'cerrar',
+  }[nuevoEstado];
 
-  const respuesta = await fetch(`${API_URL}/${idCenso}/estado`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ estado: nuevoEstado }),
+  if (!accion) {
+    return;
+  }
+
+  const respuesta = await fetch(`${API_URL}/${idCenso}/${accion}`, {
+    method: 'POST',
   });
 
   if (respuesta.ok) {

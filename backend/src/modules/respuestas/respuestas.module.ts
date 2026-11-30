@@ -1,9 +1,15 @@
 import { Module } from '@nestjs/common';
 import { RespuestasService } from './respuestas.service';
-import { RespuestasController } from './respuestas.controller';
+import {
+  ColaboradorFormulariosController,
+  EncargadoRespuestasController,
+} from './respuestas.controller';
 
 @Module({
-  controllers: [RespuestasController],
+  controllers: [
+    ColaboradorFormulariosController,
+    EncargadoRespuestasController,
+  ],
   providers: [RespuestasService],
 })
 export class RespuestasModule {}

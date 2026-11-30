@@ -1,8 +1,7 @@
-const API_RESPUESTAS = '/api/v1/respuestas';
+const API_RESPUESTAS = '/api/v1/colaborador/formularios-remitidos';
 
 document.addEventListener('DOMContentLoaded', () => {
   cargarRespuestas();
-  configurarFormularioEnvio();
 });
 
 async function cargarRespuestas() {
@@ -72,12 +71,29 @@ async function cargarRespuestas() {
 
 
 async function revisarRespuesta(id, nuevoEstado, observacion = '') {
+  const accion =
+    nuevoEstado === 'ACEPTADO'
+      ? 'aceptar'
+      : nuevoEstado === 'SUBSANAR'
+        ? 'devolver'
+        : '';
+
+  if (!accion) {
+    return;
+  }
+
+  const opciones = { method: 'POST' };
+
+  if (accion === 'devolver') {
+    opciones.headers = { 'Content-Type': 'application/json' };
+    opciones.body = JSON.stringify({ observacion });
+  }
+
   try {
-    const respuesta = await fetch(`${API_RESPUESTAS}/${id}/revision`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ estado: nuevoEstado, observacion }),
-    });
+    const respuesta = await fetch(
+      `${API_RESPUESTAS}/${id}/${accion}`,
+      opciones,
+    );
 
     if (respuesta.ok) {
       cargarRespuestas();
@@ -92,35 +108,4 @@ function solicitarSubsanacion(id) {
   if (observacion !== null && observacion.trim() !== '') {
     revisarRespuesta(id, 'SUBSANAR', observacion.trim());
   }
-}
-
-
-function configurarFormularioEnvio() {
-  const form = document.querySelector('form[data-tipo="envio-censo"]');
-  if (!form) return;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const formData = new FormData(form);
-    const datosFormulario = Object.fromEntries(formData.entries());
-
-    const payload = {
-      codigoCenso: datosFormulario.codigoCenso || 'CEN-2026-01',
-      centroEducativo: datosFormulario.centroEducativo || 'Centro Educativo MEP',
-      codigoPresupuestario: datosFormulario.codigoPresupuestario || '0000',
-      formulario: datosFormulario.formulario || 'MOD-01 · Matrícula',
-      datos: datosFormulario,
-    };
-
-    const respuesta = await fetch(API_RESPUESTAS, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (respuesta.ok) {
-      alert('Formulario remitido correctamente.');
-      form.reset();
-    }
-  });
 }
