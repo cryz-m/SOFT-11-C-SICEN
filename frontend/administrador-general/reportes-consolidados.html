@@ -37,7 +37,8 @@
   <main id="contenido" class="envoltorio py-4">
     <section class="panel" aria-labelledby="titulo-reportes">
       <h1 class="panel-titulo" id="titulo-reportes">Reportes consolidados</h1>
-      <p class="panel-apoyo mb-4">Fecha del último corte: 20/09/2026</p>
+      <div id="mensaje-reportes" class="alert d-none" role="status"></div>
+      <p class="panel-apoyo mb-4" id="fecha-ultimo-corte">Fecha del último corte: 20/09/2026</p>
       <p>
         Los totales coinciden con la suma de los registros de los centros y no incluyen
         duplicados.
@@ -48,27 +49,27 @@
         <div class="tarjeta ancho-completo">
           <i class="bi bi-building tarjeta-icono" aria-hidden="true"></i>
           <h3 class="tarjeta-titulo-destacado">Centros registrados</h3>
-          <p class="mb-0">1 284</p>
+          <p class="mb-0" id="kpi-centros">1 284</p>
         </div>
         <div class="tarjeta">
           <i class="bi bi-check-circle tarjeta-icono" aria-hidden="true"></i>
           <h3 class="tarjeta-titulo">Formularios completados</h3>
-          <p class="mb-0">942</p>
+          <p class="mb-0" id="kpi-completados">942</p>
         </div>
         <div class="tarjeta">
           <i class="bi bi-hourglass-split tarjeta-icono" aria-hidden="true"></i>
           <h3 class="tarjeta-titulo">Formularios pendientes</h3>
-          <p class="mb-0">218</p>
+          <p class="mb-0" id="kpi-pendientes">218</p>
         </div>
         <div class="tarjeta">
           <i class="bi bi-exclamation-triangle tarjeta-icono" aria-hidden="true"></i>
           <h3 class="tarjeta-titulo">Formularios para subsanar</h3>
-          <p class="mb-0">84</p>
+          <p class="mb-0" id="kpi-subsanar">84</p>
         </div>
         <div class="tarjeta">
           <i class="bi bi-pencil tarjeta-icono" aria-hidden="true"></i>
           <h3 class="tarjeta-titulo">Formularios en proceso</h3>
-          <p class="mb-0">40</p>
+          <p class="mb-0" id="kpi-en-proceso">40</p>
         </div>
       </div>
 
@@ -86,7 +87,7 @@
             <th scope="col">Avance</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="tabla-regiones">
           <tr>
             <th scope="row">Región Central</th>
             <td>412</td>
@@ -119,10 +120,10 @@
         <tfoot>
           <tr>
             <th scope="row">Total</th>
-            <td>1 284</td>
-            <td>3 852</td>
-            <td>2 561</td>
-            <td>66,5 %</td>
+            <td id="total-centros">1 284</td>
+            <td id="total-esperados">3 852</td>
+            <td id="total-completados">2 561</td>
+            <td id="total-avance">66,5 %</td>
           </tr>
         </tfoot>
       </table>
@@ -160,7 +161,7 @@
             </select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary mt-3">Aplicar filtros</button>
+        <button type="button" class="btn btn-primary mt-3" id="btn-aplicar-filtros">Aplicar filtros</button>
       </form>
     </section>
   </main>
@@ -169,5 +170,6 @@
     <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/reportes-consolidados.js"></script>
 </body>
 </html>
