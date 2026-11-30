@@ -94,7 +94,7 @@
       </table>
 
       <h2 class="panel-seccion">Configurar censo</h2>
-      <form>
+      <form novalidate>
         <div class="row g-3">
           <div class="col-md-6">
             <label for="censo-nombre" class="form-label">Nombre del censo</label>
@@ -135,7 +135,7 @@
         Al cerrar un censo, los formularios en Aceptado pasan a Finalizado y quedan bloqueados.
         Los estados posibles son Abierto, Pausado y Cerrado.
       </p>
-      <form>
+      <form novalidate>
         <div class="row g-3 align-items-end">
           <div class="col-md-8">
             <label for="censo-estado" class="form-label">Censo a controlar</label>
@@ -157,7 +157,7 @@
 
   <div class="modal fade" id="modal-guardar-censo" tabindex="-1" aria-labelledby="titulo-guardar-censo" aria-hidden="true">
     <div class="modal-dialog">
-      <form class="modal-content">
+      <form novalidate class="modal-content">
         <div class="modal-header">
           <h2 class="modal-title h5" id="titulo-guardar-censo">Guardar configuración del censo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -192,7 +192,7 @@
 
   <div class="modal fade" id="modal-abrir-censo" tabindex="-1" aria-labelledby="titulo-abrir-censo" aria-hidden="true">
     <div class="modal-dialog">
-      <form class="modal-content">
+      <form novalidate class="modal-content">
         <div class="modal-header">
           <h2 class="modal-title h5" id="titulo-abrir-censo">Abrir el censo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -213,7 +213,7 @@
 
   <div class="modal fade" id="modal-pausar-censo" tabindex="-1" aria-labelledby="titulo-pausar-censo" aria-hidden="true">
     <div class="modal-dialog">
-      <form class="modal-content">
+      <form novalidate class="modal-content">
         <div class="modal-header">
           <h2 class="modal-title h5" id="titulo-pausar-censo">Pausar el censo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -234,7 +234,7 @@
 
   <div class="modal fade" id="modal-cerrar-censo" tabindex="-1" aria-labelledby="titulo-cerrar-censo" aria-hidden="true">
     <div class="modal-dialog">
-      <form class="modal-content">
+      <form novalidate class="modal-content">
         <div class="modal-header">
           <h2 class="modal-title h5" id="titulo-cerrar-censo">Cerrar el censo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -266,6 +266,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <script src="../js/censos.js"></script>
+  <script src="../js/validacion.js"></script>
 </body>
 
 </html>

@@ -98,7 +98,7 @@
           Cada usuario recibe un rol. El Encargado requiere un centro; el
           Colaborador puede tener uno o varios.
         </p>
-        <form id="form-registrar-usuario">
+        <form novalidate id="form-registrar-usuario">
           <div class="row g-3">
             <div class="col-md-6">
               <label for="usuario-nombre" class="form-label"
@@ -184,7 +184,7 @@
       aria-hidden="true"
     >
       <div class="modal-dialog">
-        <form class="modal-content" id="form-editar-usuario">
+        <form novalidate class="modal-content" id="form-editar-usuario">
           <div class="modal-header">
             <h2 class="modal-title h5" id="titulo-editar">Editar usuario</h2>
             <button
@@ -317,5 +317,6 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="../js/usuarios.js"></script>
-  </body>
+    <script src="../js/validacion.js"></script>
+</body>
 </html>
