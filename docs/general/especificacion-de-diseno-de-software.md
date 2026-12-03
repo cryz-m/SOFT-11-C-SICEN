@@ -250,12 +250,11 @@ La estructura actual del frontend es la siguiente:
     frontend/
     ├── landing.html
     ├── login.html
-    ├── server.js
+    ├── router.html
     ├── administrador-general/
     ├── colaborador-seguimiento/
     ├── encargado/
-    ├── css/
-    └── js/
+    └── css/
 
 | Carpeta o archivo | Descripción |
 | :--- | :--- |
