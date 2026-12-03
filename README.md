@@ -68,27 +68,91 @@ Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por ca
 
 ## Ejecución local
 
-Backend:
+### Requisitos
+
+- Node.js LTS y npm.
+- Una base MongoDB accesible mediante `MONGODB_URI`.
+- Dos terminales: una para el backend y otra para el frontend.
+
+### 1. Configurar el backend
 
 ```bash
 cd backend
+cp .env.example .env
+```
+
+Editar `backend/.env` y definir la conexión real:
+
+```env
+MONGODB_URI=mongodb+srv://usuario:contrasena@cluster.mongodb.net/sicen
+PORT=3000
+CORS_ORIGIN=http://localhost:8080,http://127.0.0.1:8080
+```
+
+Instalar dependencias:
+
+```bash
 npm install
+```
+
+### 2. Levantar el backend
+
+Desde `backend/`:
+
+```bash
 npm run start:dev
 ```
 
-Frontend:
+El backend queda disponible en:
+
+```text
+http://localhost:3000/api/v1
+```
+
+Para ejecutarlo compilado:
+
+```bash
+npm run build
+npm run start:prod
+```
+
+### 3. Levantar el frontend
+
+Desde la raíz del repositorio, en otra terminal:
 
 ```bash
 node frontend/server.js
 ```
 
-Abrir:
+El frontend queda disponible en:
 
 ```text
 http://localhost:8080/
 ```
 
-La API se espera en `http://localhost:3000/api/v1`. El frontend no se sirve desde Nest; `frontend/js/config.js` resuelve la URL de la API según el entorno.
+El puerto se puede cambiar con `FRONTEND_PORT`:
+
+```bash
+FRONTEND_PORT=8081 node frontend/server.js
+```
+
+### 4. Abrir la aplicación
+
+```text
+http://localhost:8080/
+```
+
+El frontend es estático y no se sirve desde Nest. `frontend/js/config.js` apunta a `http://localhost:3000/api/v1` cuando se abre en local. El backend debe estar levantado antes de iniciar sesión.
+
+### Puertos
+
+| Servicio | Puerto por defecto | Variable |
+|---|---:|---|
+| Backend NestJS | `3000` | `PORT` |
+| Frontend estático | `8080` | `FRONTEND_PORT` |
+| MongoDB | Según Atlas | `MONGODB_URI` |
+
+Para detener los servidores, usar `Ctrl+C` en cada terminal.
 
 ### Datos de demostración
 
