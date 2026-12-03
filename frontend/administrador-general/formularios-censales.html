@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formularios censales | SICEN</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/estilos.css" />
+    <script src="../js/config.js"></script>
+</head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="bg-white border-bottom">
+      <div class="envoltorio py-3">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+        >
+          <p class="mb-0">
+            <a class="fw-semibold text-decoration-none" href="../landing.html"
+              >SICEN</a
+            >
+            <span class="badge text-bg-secondary">Administrador General</span>
+          </p>
+          <a
+            class="panel-apoyo text-decoration-none"
+            href="../login.html"
+            data-cerrar-sesion
+            >Cerrar sesión</a
+          >
+        </div>
+        <nav aria-label="Secciones del Administrador General">
+          <ul class="nav nav-pills gap-2">
+            <li class="nav-item">
+              <a class="nav-link" href="reportes-consolidados.html"
+                >Reportes consolidados</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="formularios-censales.html"
+                >Formularios censales</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="censos.html">Censos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="usuarios.html">Usuarios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="historial-propio.html"
+                >Historial propio</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="envoltorio py-4">
+      <section class="panel" aria-labelledby="titulo-formularios">
+        <h1 class="panel-titulo" id="titulo-formularios">
+          Formularios censales
+        </h1>
+
+        <div id="mensaje-formularios" class="alert d-none" role="status"></div>
+
+        <h2 class="panel-seccion">Crear formulario censal</h2>
+        <p>
+          Se puede construir un formulario desde cero o duplicar una plantilla
+          existente.
+        </p>
+        <p>
+          <button
+            type="button"
+            class="btn btn-primary px-4"
+            id="btn-abrir-crear"
+            data-bs-toggle="modal"
+            data-bs-target="#modal-crear"
+          >
+            <i class="bi bi-file-earmark-plus me-2" aria-hidden="true"></i>
+            Construir desde cero
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-primary px-4"
+            id="btn-abrir-plantilla"
+            data-bs-toggle="modal"
+            data-bs-target="#modal-plantilla"
+          >
+            <i class="bi bi-files me-2" aria-hidden="true"></i>Usar una plantilla
+          </button>
+        </p>
+
+        <h2 class="panel-seccion">Formularios registrados</h2>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <caption class="caption-accesible">
+              Formularios censales con su número de preguntas, versión y estado.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Preguntas</th>
+                <th scope="col">Versión</th>
+                <th scope="col">Actualizado</th>
+                <th scope="col">Plantilla</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-formularios">
+              <tr>
+                <td colspan="7" class="text-center text-muted py-3">
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  Cargando formularios...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="panel-seccion">Tipos de pregunta disponibles</h2>
+        <p>
+          El formulario usa los tres tipos definidos en las restricciones del
+          proyecto.
+        </p>
+        <div class="rejilla-cinco">
+          <div class="tarjeta">
+            <i class="bi bi-record-circle tarjeta-icono" aria-hidden="true"></i>
+            <h3 class="tarjeta-titulo">Selección única</h3>
+            <p class="mb-0 panel-apoyo">¿El centro cuenta con biblioteca?</p>
+          </div>
+          <div class="tarjeta">
+            <i class="bi bi-check2-square tarjeta-icono" aria-hidden="true"></i>
+            <h3 class="tarjeta-titulo">Selección múltiple</h3>
+            <p class="mb-0 panel-apoyo">
+              Seleccione las modalidades que imparte
+            </p>
+          </div>
+          <div class="tarjeta">
+            <i
+              class="bi bi-text-paragraph tarjeta-icono"
+              aria-hidden="true"
+            ></i>
+            <h3 class="tarjeta-titulo">Descripción</h3>
+            <p class="mb-0 panel-apoyo">
+              Describa la situación de uso del laboratorio
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      class="modal fade"
+      id="modal-crear"
+      tabindex="-1"
+      aria-labelledby="titulo-crear"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form novalidate class="modal-content" id="form-crear-formulario">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-crear">
+              Construir formulario censal
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="crear-codigo" class="form-label">Código</label>
+              <input
+                type="text"
+                class="form-control"
+                id="crear-codigo"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="crear-nombre" class="form-label"
+                >Nombre del formulario</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="crear-nombre"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="form-label mb-0">Preguntas</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  id="btn-agregar-pregunta-crear"
+                  data-no-validar
+                >
+                  Agregar pregunta
+                </button>
+              </div>
+              <div id="crear-preguntas"></div>
+            </div>
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="crear-es-plantilla"
+              />
+              <label class="form-check-label" for="crear-es-plantilla"
+                >Guardar como plantilla</label
+              >
+            </div>
+            <div id="mensaje-crear" class="alert d-none mt-3" role="status"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">Crear formulario</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="modal-plantilla"
+      tabindex="-1"
+      aria-labelledby="titulo-plantilla"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form novalidate class="modal-content" id="form-duplicar-formulario">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-plantilla">
+              Crear desde una plantilla
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="duplicar-plantilla" class="form-label"
+                >Plantilla</label
+              >
+              <select class="form-select" id="duplicar-plantilla" required></select>
+            </div>
+            <div class="mb-3">
+              <label for="duplicar-codigo" class="form-label"
+                >Código del formulario nuevo</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="duplicar-codigo"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="duplicar-nombre" class="form-label"
+                >Nombre del formulario nuevo</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="duplicar-nombre"
+                required
+              />
+            </div>
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="duplicar-es-plantilla"
+              />
+              <label class="form-check-label" for="duplicar-es-plantilla"
+                >Guardar como plantilla</label
+              >
+            </div>
+            <div
+              id="mensaje-duplicar"
+              class="alert d-none mt-3"
+              role="status"
+            ></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary" id="btn-duplicar">
+              Crear desde plantilla
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="modal-editar"
+      tabindex="-1"
+      aria-labelledby="titulo-editar"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form novalidate class="modal-content" id="form-editar-formulario">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-editar">
+              Editar formulario censal
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="editar-codigo" class="form-label">Código</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editar-codigo"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editar-nombre" class="form-label">Nombre</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editar-nombre"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editar-version" class="form-label">Versión (automática)</label>
+              <input
+                type="number"
+                class="form-control"
+                id="editar-version"
+                min="1"
+                readonly
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editar-estado" class="form-label">Estado</label>
+              <select class="form-select" id="editar-estado">
+                <option value="BORRADOR">Borrador</option>
+                <option value="PUBLICADO">Publicado</option>
+                <option value="ARCHIVADO">Archivado</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="form-label mb-0">Preguntas</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  id="btn-agregar-pregunta-editar"
+                  data-no-validar
+                >
+                  Agregar pregunta
+                </button>
+              </div>
+              <div id="editar-preguntas"></div>
+            </div>
+            <div id="mensaje-editar" class="alert d-none mt-3" role="status"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="modal-eliminar"
+      tabindex="-1"
+      aria-labelledby="titulo-eliminar"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="titulo-eliminar">
+              Archivar formulario censal
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="alert alert-danger" role="alert">
+              <p class="mb-1">
+                <i
+                  class="bi bi-exclamation-triangle me-2"
+                  aria-hidden="true"
+                ></i>
+                El formulario quedará archivado y no se borran las respuestas
+                existentes.
+              </p>
+              <p class="mb-0" id="texto-eliminar"></p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="button" class="btn btn-danger" id="btn-confirmar-eliminar">
+              Archivar formulario
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="envoltorio pb-4">
+      <p class="panel-apoyo mb-0">
+        Ministerio de Educación Pública — SICEN
+      </p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/formularios.js"></script>
+    <script src="../js/cerrar-sesion.js"></script>
+    <script src="../js/validacion.js"></script>
+</body>
+</html>

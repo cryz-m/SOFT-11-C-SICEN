@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario censal | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/guard.js"></script>
+  <script src="../js/config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Encargado</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Encargado">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link" href="expediente-centro.html">Expediente del centro</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <nav aria-label="Ruta de navegación" class="panel-apoyo mb-3">
+      <a href="expediente-centro.html">Expediente del centro</a> /
+      <a href="detalle-censo.html">Detalle del censo</a> /
+      <span aria-current="page">Formulario censal</span>
+    </nav>
+
+    <section class="panel">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="panel-titulo" id="formulario-titulo">Cargando formulario...</h1>
+          <p class="panel-apoyo mb-0" id="formulario-subtitulo">—</p>
+        </div>
+        <span class="badge estado-badge estado-borrador" id="formulario-estado">
+          Cargando...
+        </span>
+      </div>
+
+      <h2 class="panel-seccion">Observaciones del Colaborador de Seguimiento</h2>
+      <div class="tarjeta">
+        <ul class="mb-0" id="observaciones-formulario"></ul>
+      </div>
+      <p class="panel-apoyo mt-3">
+        Las preguntas se cargan desde la estructura del formulario. Al reenviar se registra
+        una nueva versión y el formulario pasa a En revisión; la versión anterior se conserva.
+      </p>
+
+      <h2 class="panel-seccion">Preguntas del formulario</h2>
+      <form novalidate id="form-censal">
+        <div id="preguntas-formulario">
+          <p class="text-muted">
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Cargando preguntas...
+          </p>
+        </div>
+
+        <div class="mt-4" role="group" aria-label="Acciones del formulario">
+          <button type="button" class="btn btn-primary" id="btn-guardar">
+            <i class="bi bi-save me-2" aria-hidden="true"></i>Guardar
+          </button>
+          <button type="button" class="btn btn-primary d-none" id="btn-enviar">
+            <i class="bi bi-send me-2" aria-hidden="true"></i>Enviar formulario
+          </button>
+          <button type="button" class="btn btn-outline-primary" id="btn-abrir-reenvio" data-bs-toggle="modal" data-bs-target="#modal-reenvio">
+            <i class="bi bi-send me-2" aria-hidden="true"></i>Reenviar formulario
+          </button>
+          <a class="btn btn-outline-secondary" href="historial-versiones.html">Ver historial de versiones</a>
+        </div>
+        <div id="mensaje-formulario" class="alert d-none mt-3" role="status"></div>
+        <p id="estado-guardado" class="panel-apoyo mt-2 mb-0" role="status" aria-live="polite"></p>
+        <p class="panel-apoyo mb-0">
+          Guardado automático activo. También puedes guardar con el botón o con
+          <kbd>Ctrl</kbd> + <kbd>G</kbd>. Cada cambio registra fecha y usuario.
+        </p>
+      </form>
+
+      <div class="tarjeta mt-4">
+        <h2 class="tarjeta-titulo">
+          <i class="bi bi-lock me-2" aria-hidden="true"></i>Cuándo el formulario queda en solo lectura
+        </h2>
+        <p class="mb-2">
+          Si el formulario está en Aceptado o Finalizado, pasa a solo lectura y no admite edición
+          ni envío.
+        </p>
+        <p class="panel-apoyo mb-0">
+          El envío final solo se habilita con el formulario completo, y no si el censo está
+          en estado Pausado o Cerrado.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modal-reenvio" tabindex="-1" aria-labelledby="titulo-modal-reenvio" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titulo-modal-reenvio">Confirmar reenvío</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Al reenviar el formulario se registra una nueva versión y su estado cambia a
+            <strong>En revisión</strong>. La versión anterior se conserva.
+          </p>
+          <p class="panel-apoyo mb-0">Los campos marcados con observación deben estar corregidos.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="btn-confirmar-reenvio">Reenviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/formulario-censal.js"></script>
+  <script src="../js/validacion.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
+</body>
+</html>

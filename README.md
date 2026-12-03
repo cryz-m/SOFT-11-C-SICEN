@@ -34,7 +34,7 @@ Los roles se nombran de forma canónica en toda la documentación. Los sinónimo
 
 ## Estructura de carpetas
 
-La estructura objetivo del repositorio integrado es la siguiente. Las vistas se desarrollan en la rama feature/frontend-estatico y el scaffold de NestJS en la rama feature/backend; al integrarse, el repositorio queda así:
+La estructura actual del repositorio integrado es la siguiente:
 
     .
     ├── backend
@@ -62,7 +62,44 @@ La estructura objetivo del repositorio integrado es la siguiente. Las vistas se 
     │       └── requerimientos-funcionales.md
     └── README.md
 
-Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por cada rol y 2 compartidas entre la página de bienvenida y el inicio de sesión.
+Abrir:
+
+```text
+http://localhost:8080/
+```
+
+La API se espera en `http://localhost:3000/api/v1`. El frontend no se sirve desde Nest; `frontend/js/config.js` resuelve la URL de la API según el entorno.
+
+### Datos de demostración
+
+Para cargar centros, usuarios, formularios, censos, respuestas y eventos de ejemplo:
+
+```bash
+cd backend
+npm run seed:demo
+```
+
+Si la base ya tiene datos, el script se detiene. Para reemplazar la demo:
+
+```bash
+npm run seed:demo -- --force
+```
+
+Todas las cuentas usan la contraseña `Demo1234`:
+
+| Rol | Correo |
+|---|---|
+| Administrador General | `admin.demo@mep.go.cr` |
+| Colaborador de Seguimiento | `colaborador.central@mep.go.cr` |
+| Colaborador de Seguimiento | `colaborador.norte@mep.go.cr` |
+| Encargado C-01 | `encargado.c01@mep.go.cr` |
+| Encargado C-02 | `encargado.c02@mep.go.cr` |
+| Encargado C-03 | `encargado.c03@mep.go.cr` |
+| Encargado C-04 | `encargado.c04@mep.go.cr` |
+| Encargado C-05 | `encargado.c05@mep.go.cr` |
+| Encargado C-06 | `encargado.c06@mep.go.cr` |
+
+La demo incluye 7 centros, 10 usuarios, 7 formularios, 4 censos, 22 respuestas en todos los estados y 90 eventos de historial.
 
 ---
 

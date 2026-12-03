@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularios remitidos | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/guard.js"></script>
+  <script src="../js/config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Colaborador de Seguimiento</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Colaborador de Seguimiento">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link" href="centros-asignados.html">Centros asignados</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="formularios-remitidos.html">Formularios remitidos</a></li>
+          <li class="nav-item"><a class="nav-link" href="reportes.html">Reportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-gestiones.html">Historial de gestiones</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel">
+      <h1 class="panel-titulo">Formularios remitidos</h1>
+
+      <h2 class="panel-seccion">Formularios de los centros asignados</h2>
+      <div id="mensaje-remitidos" class="alert d-none" role="status"></div>
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Formularios remitidos por los centros asignados, con su estado vigente.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Formulario</th>
+            <th scope="col">Censo</th>
+            <th scope="col">Centro</th>
+            <th scope="col">Enviado</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="6" class="text-center text-muted py-3">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Cargando formularios...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="panel-apoyo mt-4 mb-0">
+        Un formulario que ya está en Aceptado o Finalizado no admite estas acciones.
+      </p>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modal-devolver" tabindex="-1" aria-labelledby="titulo-modal-devolver" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titulo-modal-devolver">Devolver con observaciones</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="panel-apoyo" id="texto-devolver">Devolviendo el formulario seleccionado.</p>
+          <label for="observacion-pregunta" class="form-label">Campo observado</label>
+          <select class="form-select mb-3" id="observacion-pregunta">
+            <option value="general">Observación general</option>
+          </select>
+          <label for="observacion" class="form-label">Observación para el Encargado</label>
+          <textarea class="form-control" id="observacion" rows="4" aria-describedby="ayuda-observacion"></textarea>
+          <p id="ayuda-observacion" class="form-text">
+            El formulario pasará al estado Subsanar y quedará editable para el Encargado.
+          </p>
+          <p id="error-devolver" class="text-danger d-none mb-0" role="alert"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="btn-confirmar-devolver">Devolver formulario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-detalle-remitido" tabindex="-1" aria-labelledby="titulo-modal-detalle-remitido" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="titulo-modal-detalle-remitido">Detalle del formulario remitido</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="detalle-remitido">
+          <p class="panel-apoyo mb-0">Selecciona un formulario para ver su detalle.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
+  <script src="../js/respuestas.js"></script>
+</body>
+</html>

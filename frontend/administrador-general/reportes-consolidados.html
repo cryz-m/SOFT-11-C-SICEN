@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes consolidados | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Administrador General</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Administrador General">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="reportes-consolidados.html">Reportes consolidados</a></li>
+          <li class="nav-item"><a class="nav-link" href="formularios-censales.html">Formularios censales</a></li>
+          <li class="nav-item"><a class="nav-link" href="censos.html">Censos</a></li>
+          <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <section class="panel" aria-labelledby="titulo-reportes">
+      <h1 class="panel-titulo" id="titulo-reportes">Reportes consolidados</h1>
+      <div id="mensaje-reportes" class="alert d-none" role="status"></div>
+      <p class="panel-apoyo mb-4" id="fecha-ultimo-corte">Fecha del último corte: —</p>
+      <p>
+        Los totales coinciden con la suma de los registros de los centros y no incluyen
+        duplicados.
+      </p>
+
+      <h2 class="panel-seccion">Indicadores generales</h2>
+      <div class="rejilla-cinco">
+        <div class="tarjeta ancho-completo">
+          <i class="bi bi-building tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo-destacado">Centros registrados</h3>
+          <p class="mb-0" id="kpi-centros">—</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-check-circle tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios completados</h3>
+          <p class="mb-0" id="kpi-completados">—</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-hourglass-split tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios pendientes</h3>
+          <p class="mb-0" id="kpi-pendientes">—</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-exclamation-triangle tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios para subsanar</h3>
+          <p class="mb-0" id="kpi-subsanar">—</p>
+        </div>
+        <div class="tarjeta">
+          <i class="bi bi-pencil tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo">Formularios en proceso</h3>
+          <p class="mb-0" id="kpi-en-proceso">—</p>
+        </div>
+      </div>
+
+      <h2 class="panel-seccion">Visor consolidado</h2>
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Totales de formularios por región, circuito o centro educativo, con el avance del censo.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" id="th-nivel">Región</th>
+            <th scope="col">Centros</th>
+            <th scope="col">Esperados</th>
+            <th scope="col">Completados</th>
+            <th scope="col">Subsanar</th>
+            <th scope="col">En proceso</th>
+            <th scope="col">Pendientes</th>
+            <th scope="col">Avance</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-regiones">
+          <tr>
+            <td colspan="8" class="text-center text-muted py-3">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Cargando reportes...
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Total</th>
+            <td id="total-centros">—</td>
+            <td id="total-esperados">—</td>
+            <td id="total-completados">—</td>
+            <td id="total-subsanar">—</td>
+            <td id="total-en-proceso">—</td>
+            <td id="total-pendientes">—</td>
+            <td id="total-avance">—</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <h2 class="panel-seccion">Filtros del reporte</h2>
+      <form novalidate>
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="filtro-nivel" class="form-label">Agrupar por</label>
+            <select class="form-select" id="filtro-nivel">
+              <option value="regiones" selected>Región</option>
+              <option value="circuitos">Circuito</option>
+              <option value="centros">Centro educativo</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="filtro-region" class="form-label">Región</label>
+            <select class="form-select" id="filtro-region">
+              <option disabled selected>Cargando regiones...</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary mt-3" id="btn-aplicar-filtros">Aplicar filtros</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/reportes-consolidados.js"></script>
+  <script src="../js/validacion.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
+</body>
+</html>

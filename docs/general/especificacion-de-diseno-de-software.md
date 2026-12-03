@@ -8,7 +8,7 @@
 
 El sistema SICEN tiene como propósito centralizar y automatizar el levantamiento, registro, seguimiento y validación de la información estadística de los centros educativos públicos y privados del Ministerio de Educación Pública, sustituyendo los registros manuales actuales. El sistema permitirá:
 
-- Configurar, versionar y publicar formularios censales desde cero o a partir de plantillas preexistentes, con los tipos de pregunta de selección única, selección múltiple y descripción, con apariencia personalizable y con una secuencia de aprobación definida.
+- Configurar, versionar y publicar formularios censales desde cero o a partir de plantillas preexistentes, con los tipos de pregunta de selección única, selección múltiple y descripción, configuración de enunciados, reglas de validación por pregunta, versiones y estado de publicación.
 - Registrar usuarios, asignarles su rol de Administrador General, Colaborador de Seguimiento o Encargado, y asignarles el circuito o la dirección regional que seguirán, de modo que solo vean y gestionen los centros educativos de su perfil.
 - Parametrizar censos asociando formularios a ofertas educativas y estableciendo las fechas de apertura y cierre, con control manual del estado del censo.
 - Diligenciar, guardar y remitir el formulario censal a través de los estados Borrador, En revisión, Subsanar, Aceptado y Finalizado, con guardado automático, recuperación de la última versión e historial auditable.
@@ -245,7 +245,7 @@ Según el diagrama, las ofertas se almacenan como arreglos de cadenas dentro de 
 
 #### Frontend
 
-La rama feature/frontend-estatico contiene las vistas estáticas. La estructura es la siguiente:
+La estructura actual del frontend es la siguiente:
 
     frontend/
     ├── landing.html
@@ -259,16 +259,17 @@ La rama feature/frontend-estatico contiene las vistas estáticas. La estructura 
 | Carpeta o archivo | Descripción |
 | :--- | :--- |
 | landing.html | Página pública de bienvenida, sin autenticación. |
-| login.html | Formulario de inicio de sesión. |
-| router.html | Punto de navegación posterior al inicio de sesión según el rol. |
+| login.html | Formulario de inicio de sesión; redirige según el rol del usuario. |
+| server.js | Servidor estático de desarrollo para el frontend, independiente de Nest. |
 | administrador-general/ | Vistas de formularios, censos, usuarios, reportes e historial propio. |
 | colaborador-seguimiento/ | Vistas de centros asignados, formularios remitidos, reportes e historial. |
 | encargado/ | Vistas del expediente del centro, detalle del censo, formulario censal, historial de versiones e historial propio. |
 | css/ | Tokens de diseño, estilos base y estilos de los componentes. |
+| js/ | Cliente de API, sesión, guardas de rol y validación de formularios. |
 
 #### Backend
 
-La rama feature/backend contiene actualmente el scaffold de NestJS. La estructura objetivo para la implementación es la siguiente:
+El backend implementado en NestJS tiene la siguiente estructura objetivo:
 
     backend/
     ├── src/

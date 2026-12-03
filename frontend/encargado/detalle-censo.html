@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del censo | SICEN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/guard.js"></script>
+  <script src="../js/config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="bg-white border-bottom">
+    <div class="envoltorio py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <p class="mb-0">
+          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
+          <span class="badge text-bg-secondary">Encargado</span>
+        </p>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
+      </div>
+      <nav aria-label="Secciones del Encargado">
+        <ul class="nav nav-pills gap-2">
+          <li class="nav-item"><a class="nav-link" href="expediente-centro.html">Expediente del centro</a></li>
+          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="envoltorio py-4">
+    <nav aria-label="Ruta de navegación" class="panel-apoyo mb-3">
+      <a href="expediente-centro.html">Expediente del centro</a> / <span aria-current="page">Detalle del censo</span>
+    </nav>
+
+    <section class="panel">
+      <h1 class="panel-titulo">Detalle del censo</h1>
+      <p class="panel-apoyo mb-4" id="censo-titulo">Cargando censo...</p>
+
+      <h2 class="panel-seccion">Datos del censo</h2>
+      <div class="rejilla-cinco">
+        <div class="tarjeta ancho-completo">
+          <i class="bi bi-calendar-check tarjeta-icono" aria-hidden="true"></i>
+          <h3 class="tarjeta-titulo-destacado" id="censo-oferta">—</h3>
+          <p class="mb-2" id="censo-fechas">Cargando fechas...</p>
+          <span class="badge estado-badge estado-borrador" id="censo-estado">
+            Cargando...
+          </span>
+        </div>
+      </div>
+
+      <h2 class="panel-seccion">Formularios del censo</h2>
+      <table class="table table-striped align-middle">
+        <caption class="caption-accesible">
+          Formularios del censo de matrícula y su estado actual. Solo los que están en Borrador
+          o Subsanar se pueden seguir editando.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Formulario</th>
+            <th scope="col">Versión</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-formularios-censo">
+          <tr>
+            <td colspan="5" class="text-center text-muted py-3">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Cargando formularios...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tarjeta mt-4">
+        <h3 class="tarjeta-titulo">
+          <i class="bi bi-lock me-2" aria-hidden="true"></i>Formularios en solo lectura
+        </h3>
+        <p class="mb-0">
+          Un formulario en Aceptado o Finalizado se muestra en solo lectura y no admite edición
+          ni envío.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="envoltorio pb-4">
+    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+  </footer>
+  <script src="../js/detalle-censo.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
+</body>
+</html>
