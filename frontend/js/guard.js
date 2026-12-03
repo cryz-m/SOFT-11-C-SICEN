@@ -1,5 +1,6 @@
 (function () {
   const datos = sessionStorage.getItem('sicen_usuario');
+  const token = sessionStorage.getItem('sicen_token');
   let usuario = null;
 
   if (datos) {
@@ -25,7 +26,7 @@
     return;
   }
 
-  if (!usuario || usuario.rol !== requerido) {
+  if (!usuario || !token || usuario.rol !== requerido) {
     window.location.replace('../login.html');
   }
 })();

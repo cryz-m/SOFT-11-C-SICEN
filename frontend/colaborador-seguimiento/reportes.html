@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/estilos.css">
   <script src="../js/guard.js"></script>
+  <script src="../js/config.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -21,7 +22,7 @@
           <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
           <span class="badge text-bg-secondary">Colaborador de Seguimiento</span>
         </p>
-        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
       </div>
       <nav aria-label="Secciones del Colaborador de Seguimiento">
         <ul class="nav nav-pills gap-2">
@@ -81,36 +82,10 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Centro Educativo Escuela Central</th>
-                <td>4</td>
-                <td>3</td>
-                <td>1</td>
-                <td>0</td>
-                <td>0</td>
-              </tr>
-              <tr>
-                <th scope="row">Centro Educativo Escuela de Santa Ana</th>
-                <td>3</td>
-                <td>2</td>
-                <td>0</td>
-                <td>1</td>
-                <td>0</td>
-              </tr>
-              <tr>
-                <th scope="row">Centro Educativo Escuela de Alajuelita</th>
-                <td>5</td>
-                <td>5</td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-              </tr>
-              <tr>
-                <th scope="row">Centro Educativo Escuela de Tibás</th>
-                <td>2</td>
-                <td>0</td>
-                <td>1</td>
-                <td>0</td>
-                <td>1</td>
+                <td colspan="6" class="text-center text-muted py-3">
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  Cargando reportes...
+                </td>
               </tr>
             </tbody>
           </table>
@@ -119,23 +94,17 @@
         <div class="tab-pane fade" id="panel-corte" role="tabpanel"
              aria-labelledby="pestana-corte" tabindex="0">
           <h2 class="panel-seccion">Corte de matrícula</h2>
-          <p id="corte-resumen">
-            Fecha de referencia 15/09/2026 · alcance: Circuito 01 - San José
-          </p>
+          <p id="corte-resumen">Cargando corte...</p>
           <form novalidate>
             <div class="row g-3 align-items-end">
               <div class="col-md-4">
                 <label for="corte-fecha" class="form-label">Fecha de referencia</label>
-                <input type="date" class="form-control" id="corte-fecha" value="2026-09-15">
+                <input type="date" class="form-control" id="corte-fecha">
               </div>
               <div class="col-md-4">
                 <label for="corte-centro" class="form-label">Centro</label>
                 <select class="form-select" id="corte-centro">
-                  <option>Todos los centros asignados</option>
-                  <option>Centro Educativo Escuela Central</option>
-                  <option>Centro Educativo Escuela de Santa Ana</option>
-                  <option>Centro Educativo Escuela de Alajuelita</option>
-                  <option>Centro Educativo Escuela de Tibás</option>
+                  <option disabled selected>Cargando centros...</option>
                 </select>
               </div>
               <div class="col-md-4">
@@ -154,26 +123,16 @@
             </thead>
             <tbody id="tabla-cortes">
               <tr>
-                <th scope="row">Centro Educativo Escuela Central</th>
-                <td>1 215</td>
-              </tr>
-              <tr>
-                <th scope="row">Centro Educativo Escuela de Santa Ana</th>
-                <td>868</td>
-              </tr>
-              <tr>
-                <th scope="row">Centro Educativo Escuela de Alajuelita</th>
-                <td>1 340</td>
-              </tr>
-              <tr>
-                <th scope="row">Centro Educativo Escuela de Tibás</th>
-                <td>795</td>
+                <td colspan="2" class="text-center text-muted py-3">
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  Cargando corte...
+                </td>
               </tr>
             </tbody>
             <tfoot>
               <tr>
                 <th scope="row">Total</th>
-                <td id="total-corte">4 218</td>
+                <td id="total-corte">—</td>
               </tr>
             </tfoot>
           </table>
@@ -190,19 +149,16 @@
                 <select class="form-select" id="filtro-reporte">
                   <option>Reporte de seguimiento</option>
                   <option>Corte de matrícula</option>
-                  <option>Inventario de formularios</option>
                 </select>
               </div>
               <div class="col-md-4">
                 <label for="filtro-centro" class="form-label">Centro</label>
                 <select class="form-select" id="filtro-centro">
-                  <option>Todos los centros asignados</option>
-                  <option>Centro Educativo Escuela Central</option>
-                  <option>Centro Educativo Escuela de Santa Ana</option>
+                  <option disabled selected>Cargando centros...</option>
                 </select>
               </div>
               <div class="col-md-4">
-                <button type="button" class="btn btn-primary w-100">
+                <button type="button" class="btn btn-primary w-100" id="btn-visualizar">
                   <i class="bi bi-eye me-2" aria-hidden="true"></i>Visualizar
                 </button>
               </div>
@@ -221,6 +177,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/reportes.js"></script>
   <script src="../js/validacion.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
 </body>
 </html>

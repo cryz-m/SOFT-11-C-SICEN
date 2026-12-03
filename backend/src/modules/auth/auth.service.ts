@@ -5,16 +5,26 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { randomUUID } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 
+import { HistorialService } from '../historial/historial.service';
 import { Usuario, UsuarioDocument } from '../usuarios/schemas/usuario.schema';
 import { LoginDto } from './dto/login.dto';
 
 @Injectable()
 export class AuthService {
+  private readonly sesiones = new Map<
+    string,
+    { usuario_id: string; expira_en: number }
+  >();
+
+  private readonly duracion_sesion_ms = 8 * 60 * 60 * 1000;
+
   constructor(
     @InjectModel(Usuario.name)
     private readonly usuario_model: Model<UsuarioDocument>,
+    private readonly historial_service: HistorialService,
   ) {}
 
   async login(dto: LoginDto) {
@@ -48,17 +58,52 @@ export class AuthService {
     usuario.ultimo_acceso_en = new Date();
     await usuario.save();
 
-    return this.sanitizar(usuario);
+    const token = randomUUID();
+    this.sesiones.set(token, {
+      usuario_id: usuario._id.toString(),
+      expira_en: Date.now() + this.duracion_sesion_ms,
+    });
+
+    await this.historial_service.registrar({
+      actor_id: usuario._id.toString(),
+      actor_nombre: usuario.nombre,
+      accion: 'INICIAR_SESION',
+      entidad: 'SESION',
+      entidad_id: usuario._id.toString(),
+      detalle: { correo: usuario.correo },
+    });
+
+    return { token, usuario: this.sanitizar(usuario) };
   }
 
-  async logout(usuario_id?: string) {
-    if (usuario_id) {
-      await this.usuario_model.findByIdAndUpdate(usuario_id, {
-        ultimo_acceso_en: new Date(),
-      });
+  logout(token?: string) {
+    if (token) {
+      this.sesiones.delete(token);
     }
 
     return { mensaje: 'Sesión cerrada' };
+  }
+
+  async usuarioPorToken(token: string) {
+    const sesion = this.sesiones.get(token);
+
+    if (!sesion) {
+      return null;
+    }
+
+    if (Date.now() > sesion.expira_en) {
+      this.sesiones.delete(token);
+      return null;
+    }
+
+    const usuario = await this.usuario_model.findById(sesion.usuario_id);
+
+    if (!usuario || usuario.estado !== 'ACTIVO') {
+      this.sesiones.delete(token);
+      return null;
+    }
+
+    return usuario;
   }
 
   async me(usuario_id: string) {

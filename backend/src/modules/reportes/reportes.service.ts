@@ -1,57 +1,10 @@
 import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
 
-export interface ReporteCenso {
-  id: string;
-  codigoCenso: string;
-  nombreCenso: string;
-  oferta: string;
-  centrosAsignados: number;
-  completados: number;
-  enSubsanar: number;
-  pendientes: number;
-  porcentajeAvance: number;
-}
-
-interface RegionBase {
-  region: string;
-  centros: number;
-  formulariosEsperados: number;
-  completados: number;
-  subsanar: number;
-  enProceso: number;
-}
-
-export interface RegionConsolidada {
-  region: string;
-  centros: number;
-  formulariosEsperados: number;
-  completados: number;
-  subsanar: number;
-  enProceso: number;
-  pendientes: number;
-  porcentajeAvance: number;
-}
-
-export interface ConsolidadoReportes {
-  fechaUltimoCorte: string;
-  indicadores: {
-    centrosRegistrados: number;
-    formulariosCompletados: number;
-    formulariosPendientes: number;
-    formulariosSubsanar: number;
-    formulariosEnProceso: number;
-  };
-  regiones: RegionConsolidada[];
-  total: {
-    centros: number;
-    formulariosEsperados: number;
-    completados: number;
-    subsanar: number;
-    enProceso: number;
-    pendientes: number;
-    porcentajeAvance: number;
-  };
-}
+import { Centro } from '../centros/schemas/centro.schema';
+import { Censos } from '../censos/schemas/censos.schemas';
+import { Respuesta } from '../respuestas/schemas/respuestas.schemas';
 
 export interface ReporteSeguimiento {
   codigoCenso: string;
@@ -79,232 +32,215 @@ export interface RespuestaCortes {
   mensaje?: string;
 }
 
+export interface GrupoConsolidado {
+  nombre: string;
+  centros: number;
+  formulariosEsperados: number;
+  completados: number;
+  subsanar: number;
+  enProceso: number;
+  pendientes: number;
+  porcentajeAvance: number;
+}
+
+export interface ConsolidadoReportes {
+  fechaUltimoCorte: string;
+  indicadores: {
+    centrosRegistrados: number;
+    formulariosCompletados: number;
+    formulariosPendientes: number;
+    formulariosSubsanar: number;
+    formulariosEnProceso: number;
+  };
+  regiones: GrupoConsolidado[];
+  circuitos: GrupoConsolidado[];
+  centros: GrupoConsolidado[];
+  total: {
+    centros: number;
+    formulariosEsperados: number;
+    completados: number;
+    subsanar: number;
+    enProceso: number;
+    pendientes: number;
+    porcentajeAvance: number;
+  };
+}
+
 @Injectable()
 export class ReportesService {
-  private reportes: ReporteCenso[] = [
-    {
-      id: '1',
-      codigoCenso: 'CEN-2026-01',
-      nombreCenso: 'Censo de Matrícula 2026',
-      oferta: 'Todos los niveles',
-      centrosAsignados: 120,
-      completados: 96,
-      enSubsanar: 9,
-      pendientes: 15,
-      porcentajeAvance: 80,
-    },
-    {
-      id: '2',
-      codigoCenso: 'CEN-2026-02',
-      nombreCenso: 'Censo de Dotación de Personal 2026',
-      oferta: 'Todos los niveles',
-      centrosAsignados: 120,
-      completados: 60,
-      enSubsanar: 12,
-      pendientes: 48,
-      porcentajeAvance: 50,
-    },
-    {
-      id: '3',
-      codigoCenso: 'CEN-2025-04',
-      nombreCenso: 'Censo de Infraestructura 2025',
-      oferta: 'Todos los niveles',
-      centrosAsignados: 115,
-      completados: 115,
-      enSubsanar: 0,
-      pendientes: 0,
-      porcentajeAvance: 100,
-    },
-  ];
+  constructor(
+    @InjectModel(Censos.name)
+    private readonly censo_model: Model<Censos>,
+    @InjectModel(Centro.name)
+    private readonly centro_model: Model<Centro>,
+    @InjectModel(Respuesta.name)
+    private readonly respuesta_model: Model<Respuesta>,
+  ) {}
 
-  private readonly fechaUltimoCorte = '2026-09-20';
+  async obtenerSeguimiento(
+    censoFiltro?: string,
+    centroFiltro?: string,
+    centrosPermitidos?: string[],
+  ): Promise<ReporteSeguimiento[]> {
+    const censos = await this.cargarCensos(censoFiltro);
+    const centros = await this.cargarCentros(centroFiltro, centrosPermitidos);
 
-  private readonly regionesBase: RegionBase[] = [
-    {
-      region: 'Región Central',
-      centros: 412,
-      formulariosEsperados: 1236,
-      completados: 942,
-      subsanar: 30,
-      enProceso: 12,
-    },
-    {
-      region: 'Región Norte',
-      centros: 287,
-      formulariosEsperados: 861,
-      completados: 521,
-      subsanar: 24,
-      enProceso: 10,
-    },
-    {
-      region: 'Región Sur',
-      centros: 344,
-      formulariosEsperados: 1032,
-      completados: 640,
-      subsanar: 18,
-      enProceso: 12,
-    },
-    {
-      region: 'Región Este y Caribe',
-      centros: 241,
-      formulariosEsperados: 723,
-      completados: 458,
-      subsanar: 12,
-      enProceso: 6,
-    },
-  ];
+    if (censos.length === 0 || centros.length === 0) {
+      return [];
+    }
 
-  private readonly seguimiento: ReporteSeguimiento[] = [
-    {
-      codigoCenso: 'CEN-2026-01',
-      codigoCentro: 'C-01',
-      nombreCentro: 'Escuela Central',
-      completados: 48,
-      pendientes: 0,
-      enSubsanar: 0,
-      enProceso: 2,
-      porcentajeAvance: 96,
-    },
-    {
-      codigoCenso: 'CEN-2026-01',
-      codigoCentro: 'C-02',
-      nombreCentro: 'Escuela de Tibás',
-      completados: 30,
-      pendientes: 12,
-      enSubsanar: 4,
-      enProceso: 4,
-      porcentajeAvance: 60,
-    },
-    {
-      codigoCenso: 'CEN-2026-02',
-      codigoCentro: 'C-01',
-      nombreCentro: 'Escuela Central',
-      completados: 20,
-      pendientes: 25,
-      enSubsanar: 5,
-      enProceso: 0,
-      porcentajeAvance: 40,
-    },
-    {
-      codigoCenso: 'CEN-2026-02',
-      codigoCentro: 'C-03',
-      nombreCentro: 'Liceo de Alajuela',
-      completados: 35,
-      pendientes: 10,
-      enSubsanar: 3,
-      enProceso: 2,
-      porcentajeAvance: 70,
-    },
-  ];
+    const respuestas = await this.respuesta_model
+      .find({
+        censo_id: { $in: censos.map((censo) => censo._id) },
+        centro_id: { $in: centros.map((centro) => centro._id) },
+      })
+      .lean();
 
-  private readonly cortes: ReporteCorte[] = [
-    {
-      fecha: '2026-09-20',
-      codigoCentro: 'C-01',
-      nombreCentro: 'Escuela Central',
-      matricula: 520,
-    },
-    {
-      fecha: '2026-09-20',
-      codigoCentro: 'C-02',
-      nombreCentro: 'Escuela de Tibás',
-      matricula: 380,
-    },
-    {
-      fecha: '2026-09-20',
-      codigoCentro: 'C-03',
-      nombreCentro: 'Liceo de Alajuela',
-      matricula: 610,
-    },
-    {
-      fecha: '2026-06-30',
-      codigoCentro: 'C-01',
-      nombreCentro: 'Escuela Central',
-      matricula: 500,
-    },
-    {
-      fecha: '2026-06-30',
-      codigoCentro: 'C-02',
-      nombreCentro: 'Escuela de Tibás',
-      matricula: 370,
-    },
-  ];
+    const resultados: ReporteSeguimiento[] = [];
 
-  // Obtener todos los reportes (con filtro opcional por censo u oferta)
-  obtenerReportes(censo?: string, oferta?: string): ReporteCenso[] {
-    return this.reportes.filter((r) => {
-      const coincideCenso = !censo || r.codigoCenso === censo;
-      const coincideOferta = !oferta || r.oferta === oferta;
-      return coincideCenso && coincideOferta;
-    });
+    for (const censo of censos) {
+      for (const centro of centros) {
+        if (!this.aplicaCenso(censo, centro)) {
+          continue;
+        }
+
+        const esperados = (censo.formulario_ids ?? []).length;
+        const propias = respuestas.filter(
+          (respuesta) =>
+            String(respuesta.censo_id) === String(censo._id) &&
+            String(respuesta.centro_id) === String(centro._id),
+        );
+        const completados = propias.filter((respuesta) =>
+          ['ACEPTADO', 'FINALIZADO'].includes(respuesta.estado),
+        ).length;
+        const enSubsanar = propias.filter(
+          (respuesta) => respuesta.estado === 'SUBSANAR',
+        ).length;
+        const enProceso = propias.filter(
+          (respuesta) => respuesta.estado === 'EN_REVISION',
+        ).length;
+        const pendientes =
+          propias.filter((respuesta) => respuesta.estado === 'BORRADOR')
+            .length + Math.max(0, esperados - propias.length);
+
+        resultados.push({
+          codigoCenso: censo.codigo,
+          codigoCentro: centro.codigo,
+          nombreCentro: centro.nombre,
+          completados,
+          pendientes,
+          enSubsanar,
+          enProceso,
+          porcentajeAvance: this.porcentaje(completados, esperados),
+        });
+      }
+    }
+
+    return resultados.sort(
+      (a, b) =>
+        a.codigoCenso.localeCompare(b.codigoCenso) ||
+        a.nombreCentro.localeCompare(b.nombreCentro, 'es'),
+    );
   }
 
-  // Obtener resumen general de totales (para tarjetas KPI si la pantalla las tiene)
-  obtenerResumen() {
-    const totalCentros = this.reportes.reduce((acc, r) => acc + r.centrosAsignados, 0);
-    const totalCompletados = this.reportes.reduce((acc, r) => acc + r.completados, 0);
-    const totalSubsanar = this.reportes.reduce((acc, r) => acc + r.enSubsanar, 0);
-    const totalPendientes = this.reportes.reduce((acc, r) => acc + r.pendientes, 0);
+  async obtenerCortes(
+    fecha?: string,
+    centroFiltro?: string,
+    centrosPermitidos?: string[],
+  ): Promise<RespuestaCortes> {
+    const centros = await this.cargarCentros(
+      centroFiltro,
+      centrosPermitidos,
+    );
+    const fechaConsulta =
+      fecha || (await this.obtenerUltimoCorte()).fechaUltimoCorte;
 
-    return {
-      totalCentros,
-      totalCompletados,
-      totalSubsanar,
-      totalPendientes,
-    };
-  }
+    if (centros.length === 0) {
+      return {
+        fecha: fechaConsulta,
+        alcance: centroFiltro || 'Todos los centros',
+        cortes: [],
+        totalMatricula: 0,
+        mensaje: 'No hay centros disponibles para el corte.',
+      };
+    }
 
-  obtenerSeguimiento(censo?: string, centro?: string): ReporteSeguimiento[] {
-    return this.seguimiento.filter((reporte) => {
-      const coincideCenso = !censo || reporte.codigoCenso === censo;
-      const coincideCentro =
-        !centro ||
-        reporte.codigoCentro === centro ||
-        reporte.nombreCentro === centro;
+    const respuestas = await this.respuesta_model
+      .find({ centro_id: { $in: centros.map((centro) => centro._id) } })
+      .lean();
+    const cortes: ReporteCorte[] = [];
 
-      return coincideCenso && coincideCentro;
-    });
-  }
+    for (const centro of centros) {
+      const matricula = respuestas
+        .filter(
+          (respuesta) =>
+            String(respuesta.centro_id) === String(centro._id) &&
+            this.respuestaEnFecha(respuesta, fechaConsulta),
+        )
+        .reduce(
+          (total, respuesta) =>
+            total + this.matriculaDeRespuesta(respuesta),
+          0,
+        );
 
-  obtenerCortes(fecha?: string, centro?: string): RespuestaCortes {
-    const fechaConsulta = fecha ?? this.fechaUltimoCorte;
-    const cortes = this.cortes.filter((corte) => {
-      const coincideFecha = corte.fecha === fechaConsulta;
-      const coincideCentro =
-        !centro ||
-        corte.codigoCentro === centro ||
-        corte.nombreCentro === centro;
+      if (matricula > 0) {
+        cortes.push({
+          fecha: fechaConsulta,
+          codigoCentro: centro.codigo,
+          nombreCentro: centro.nombre,
+          matricula,
+        });
+      }
+    }
 
-      return coincideFecha && coincideCentro;
-    });
     const totalMatricula = cortes.reduce(
-      (acumulado, corte) => acumulado + corte.matricula,
+      (total, corte) => total + corte.matricula,
       0,
     );
     const respuesta: RespuestaCortes = {
       fecha: fechaConsulta,
-      alcance: centro ?? 'Todos los centros',
+      alcance: centroFiltro || 'Todos los centros',
       cortes,
       totalMatricula,
     };
 
     if (cortes.length === 0) {
       respuesta.mensaje =
-        'No hay datos para la fecha y el centro seleccionados.';
+        'No hay datos de matrícula para la fecha y el centro seleccionados.';
     }
 
     return respuesta;
   }
 
-  obtenerConsolidado(region?: string): ConsolidadoReportes {
-    const bases = region
-      ? this.regionesBase.filter((base) => base.region === region)
-      : this.regionesBase;
-    const regiones = bases.map((base) => this.construirRegion(base));
-    const total = this.calcularTotal(regiones);
+  async obtenerConsolidado(region?: string): Promise<ConsolidadoReportes> {
+    const centros = await this.centro_model
+      .find({ estado: 'ACTIVO', ...(region ? { region } : {}) })
+      .lean();
+    const censos = await this.censo_model.find({}).lean();
+    const respuestas = await this.respuesta_model
+      .find(
+        centros.length
+          ? { centro_id: { $in: centros.map((centro) => centro._id) } }
+          : { _id: { $in: [] } },
+      )
+      .lean();
+    const fechaUltimoCorte = await this.fechaUltimoCorte();
+    const regiones = this.agrupar(centros, censos, respuestas, (centro) =>
+      centro.region,
+    );
+    const circuitos = this.agrupar(centros, censos, respuestas, (centro) =>
+      centro.circuito,
+    );
+    const centrosAgrupados = this.agrupar(
+      centros,
+      censos,
+      respuestas,
+      (centro) => `${centro.codigo} · ${centro.nombre}`,
+    );
+    const total = this.sumarGrupos(regiones);
 
     return {
-      fechaUltimoCorte: this.fechaUltimoCorte,
+      fechaUltimoCorte,
       indicadores: {
         centrosRegistrados: total.centros,
         formulariosCompletados: total.completados,
@@ -313,52 +249,88 @@ export class ReportesService {
         formulariosEnProceso: total.enProceso,
       },
       regiones,
-      total,
-    };
-  }
-
-  obtenerUltimoCorte() {
-    return { fechaUltimoCorte: this.fechaUltimoCorte };
-  }
-
-  obtenerFiltrosConsolidado() {
-    const circuitos: string[] = [];
-    const centros: string[] = [];
-
-    return {
-      regiones: this.regionesBase.map((base) => base.region),
       circuitos,
-      centros,
+      centros: centrosAgrupados,
+      total: {
+        ...total,
+        porcentajeAvance: this.porcentaje(
+          total.completados,
+          total.formulariosEsperados,
+        ),
+      },
     };
   }
 
-  private construirRegion(base: RegionBase): RegionConsolidada {
-    const pendientes =
-      base.formulariosEsperados -
-      base.completados -
-      base.subsanar -
-      base.enProceso;
+  private agrupar(
+    centros: Array<Centro & { _id: unknown }>,
+    censos: Array<Censos & { _id: unknown }>,
+    respuestas: any[],
+    clave: (centro: Centro) => string,
+  ): GrupoConsolidado[] {
+    const grupos = new Map<string, GrupoConsolidado>();
 
-    return {
-      ...base,
-      pendientes,
-      porcentajeAvance: this.porcentaje(
-        base.completados,
-        base.formulariosEsperados,
-      ),
-    };
+    for (const centro of centros) {
+      const nombre = clave(centro) || 'Sin asignar';
+      const actual = grupos.get(nombre) ?? {
+        nombre,
+        centros: 0,
+        formulariosEsperados: 0,
+        completados: 0,
+        subsanar: 0,
+        enProceso: 0,
+        pendientes: 0,
+        porcentajeAvance: 0,
+      };
+      actual.centros += 1;
+
+      for (const censo of censos) {
+        if (!this.aplicaCenso(censo, centro)) {
+          continue;
+        }
+
+        const esperados = (censo.formulario_ids ?? []).length;
+        actual.formulariosEsperados += esperados;
+        const propias = respuestas.filter(
+          (respuesta) =>
+            String(respuesta.censo_id) === String(censo._id) &&
+            String(respuesta.centro_id) === String(centro._id),
+        );
+        actual.completados += propias.filter((respuesta) =>
+          ['ACEPTADO', 'FINALIZADO'].includes(respuesta.estado),
+        ).length;
+        actual.subsanar += propias.filter(
+          (respuesta) => respuesta.estado === 'SUBSANAR',
+        ).length;
+        actual.enProceso += propias.filter(
+          (respuesta) => respuesta.estado === 'EN_REVISION',
+        ).length;
+        actual.pendientes +=
+          propias.filter((respuesta) => respuesta.estado === 'BORRADOR')
+            .length + Math.max(0, esperados - propias.length);
+      }
+
+      actual.porcentajeAvance = this.porcentaje(
+        actual.completados,
+        actual.formulariosEsperados,
+      );
+      grupos.set(nombre, actual);
+    }
+
+    return [...grupos.values()].sort((a, b) =>
+      a.nombre.localeCompare(b.nombre, 'es'),
+    );
   }
 
-  private calcularTotal(regiones: RegionConsolidada[]) {
-    const total = regiones.reduce(
-      (acumulado, region) => ({
-        centros: acumulado.centros + region.centros,
+  private sumarGrupos(grupos: GrupoConsolidado[]) {
+    return grupos.reduce(
+      (acumulado, actual) => ({
+        centros: acumulado.centros + actual.centros,
         formulariosEsperados:
-          acumulado.formulariosEsperados + region.formulariosEsperados,
-        completados: acumulado.completados + region.completados,
-        subsanar: acumulado.subsanar + region.subsanar,
-        enProceso: acumulado.enProceso + region.enProceso,
-        pendientes: acumulado.pendientes + region.pendientes,
+          acumulado.formulariosEsperados + actual.formulariosEsperados,
+        completados: acumulado.completados + actual.completados,
+        subsanar: acumulado.subsanar + actual.subsanar,
+        enProceso: acumulado.enProceso + actual.enProceso,
+        pendientes: acumulado.pendientes + actual.pendientes,
       }),
       {
         centros: 0,
@@ -369,14 +341,127 @@ export class ReportesService {
         pendientes: 0,
       },
     );
+  }
+
+  async obtenerUltimoCorte() {
+    return { fechaUltimoCorte: await this.fechaUltimoCorte() };
+  }
+
+  async obtenerFiltrosConsolidado() {
+    const centros = await this.centro_model.find({}).lean();
+    const unicos = (valores: Array<string | undefined>) =>
+      [...new Set(valores.filter(Boolean) as string[])].sort((a, b) =>
+        a.localeCompare(b, 'es'),
+      );
 
     return {
-      ...total,
-      porcentajeAvance: this.porcentaje(
-        total.completados,
-        total.formulariosEsperados,
-      ),
+      regiones: unicos(centros.map((centro) => centro.region)),
+      circuitos: unicos(centros.map((centro) => centro.circuito)),
+      centros: unicos(centros.map((centro) => centro.nombre)),
     };
+  }
+
+  private async cargarCensos(filtro?: string) {
+    if (!filtro) {
+      return this.censo_model.find({}).lean();
+    }
+
+    const opciones: Record<string, unknown>[] = [{ codigo: filtro }];
+
+    if (Types.ObjectId.isValid(filtro)) {
+      opciones.push({ _id: new Types.ObjectId(filtro) });
+    }
+
+    return this.censo_model.find({ $or: opciones }).lean();
+  }
+
+  private async cargarCentros(
+    filtro?: string,
+    permitidos?: string[],
+  ) {
+    const centros = await this.centro_model.find({}).lean();
+
+    return centros.filter((centro) => {
+      if (centro.estado !== 'ACTIVO') {
+        return false;
+      }
+
+      const coincideFiltro =
+        !filtro ||
+        centro.codigo === filtro ||
+        centro.nombre === filtro;
+      const coincidePermiso =
+        !permitidos ||
+        permitidos.includes(centro.codigo) ||
+        permitidos.includes(centro.nombre);
+
+      return coincideFiltro && coincidePermiso;
+    });
+  }
+
+  private aplicaCenso(censo: Censos, centro: { ofertas?: string[] }) {
+    return (censo.ofertas ?? []).some((oferta) =>
+      (centro.ofertas ?? []).includes(oferta),
+    );
+  }
+
+  private respuestaEnFecha(respuesta: any, fecha: string) {
+    const valor = respuesta.revisado_en ?? respuesta.enviado_en;
+
+    if (!valor || !fecha) {
+      return Boolean(valor);
+    }
+
+    return new Date(valor) <= new Date(`${fecha}T23:59:59.999Z`);
+  }
+
+  private matriculaDeRespuesta(respuesta: any) {
+    const preguntas = Array.isArray(
+      respuesta.formulario_snapshot?.preguntas,
+    )
+      ? respuesta.formulario_snapshot.preguntas
+      : [];
+    const enunciados = new Map<string, string>(
+      preguntas.map((pregunta: any) => [
+        String(pregunta.id ?? ''),
+        String(pregunta.enunciado ?? ''),
+      ]),
+    );
+
+    for (const item of respuesta.respuestas ?? []) {
+      const id = String(item.pregunta_id ?? '');
+      const texto = `${id} ${enunciados.get(id) ?? ''}`.toLowerCase();
+
+      if (!/(matr[ií]cula|estudiante|alumno)/.test(texto)) {
+        continue;
+      }
+
+      const numero = Number(item.valor);
+
+      if (Number.isFinite(numero)) {
+        return numero;
+      }
+    }
+
+    return 0;
+  }
+
+  private async fechaUltimoCorte() {
+    const respuesta = await this.respuesta_model
+      .findOne({
+        $or: [
+          { revisado_en: { $exists: true, $ne: null } },
+          { enviado_en: { $exists: true, $ne: null } },
+        ],
+      })
+      .sort({ revisado_en: -1, enviado_en: -1 })
+      .lean();
+
+    const fecha = respuesta?.revisado_en ?? respuesta?.enviado_en;
+
+    return fecha
+      ? new Date(fecha).toISOString().slice(0, 10)
+      : '';
   }
 
   private porcentaje(completados: number, esperados: number) {

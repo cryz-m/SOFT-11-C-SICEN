@@ -1,6 +1,7 @@
-const API_CENSOS = '/api/v1/encargado/censos';
-const API_RESPUESTAS = '/api/v1/colaborador/formularios-remitidos';
-const API_VERSIONES = '/api/v1/encargado/respuestas';
+const API_CENSOS = apiUrl('/encargado/censos');
+const API_RESPUESTAS = apiUrl('/encargado/respuestas');
+const API_VERSIONES = apiUrl('/encargado/respuestas');
+const API_CENTRO = apiUrl('/centros');
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -27,13 +28,94 @@ function escapar(valor) {
 }
 
 async function obtenerJson(url) {
-  const respuesta = await fetch(url);
+  const respuesta = await apiFetch(url);
 
   if (!respuesta.ok) {
     throw new Error('No se pudieron cargar las versiones');
   }
 
   return respuesta.json();
+}
+
+function usuarioDeSesion() {
+  const datos = sessionStorage.getItem('sicen_usuario');
+
+  if (!datos) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(datos);
+  } catch {
+    return null;
+  }
+}
+
+async function obtenerCentroSesion() {
+  const usuario = usuarioDeSesion();
+
+  if (!usuario?.centro_id) {
+    return null;
+  }
+
+  try {
+    return await obtenerJson(
+      `${API_CENTRO}/${encodeURIComponent(usuario.centro_id)}`,
+    );
+  } catch {
+    return null;
+  }
+}
+
+function normalizar(valor) {
+  return String(valor ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+}
+
+function esCentroDeRespuesta(respuesta, centro) {
+  const idCentro = String(centro._id ?? centro.id ?? '');
+  const idsRespuesta = [
+    respuesta.centro_id,
+    respuesta.centroId,
+    respuesta.centro_snapshot?._id,
+    respuesta.centro_snapshot?.id,
+  ]
+    .filter(Boolean)
+    .map(String);
+
+  if (idCentro && idsRespuesta.includes(idCentro)) {
+    return true;
+  }
+
+  const nombre = normalizar(centro.nombre);
+  const codigo = normalizar(centro.codigo);
+
+  if (!nombre && !codigo) {
+    return false;
+  }
+
+  const candidatos = [
+    respuesta.centro_snapshot?.nombre,
+    respuesta.centroEducativo,
+    respuesta.nombreCentro,
+  ]
+    .map(normalizar)
+    .filter(Boolean);
+
+  const coincideNombre =
+    Boolean(nombre) &&
+    candidatos.some(
+      (candidato) =>
+        candidato === nombre ||
+        candidato.includes(nombre) ||
+        nombre.includes(candidato),
+    );
+  const coincideCodigo = Boolean(codigo) && candidatos.includes(codigo);
+
+  return coincideNombre || coincideCodigo;
 }
 
 function formatearFecha(valor) {
@@ -93,7 +175,7 @@ function renderVersiones(versiones) {
               ${escapar(estado)}
             </span>
           </td>
-          <td>—</td>
+          <td>${escapar(version.autor || '—')}</td>
           <td>${escapar(version.observacion || '—')}</td>
           <td>
             <button
@@ -110,6 +192,15 @@ function renderVersiones(versiones) {
     .join('');
 }
 
+function formatearValor(valor) {
+  if (Array.isArray(valor)) {
+    return valor.length ? valor.join(', ') : '—';
+  }
+
+  const texto = String(valor ?? '').trim();
+  return texto || '—';
+}
+
 async function verVersion(numero) {
   if (!respuestaId) {
     return;
@@ -119,10 +210,52 @@ async function verVersion(numero) {
     const version = await obtenerJson(
       `${API_VERSIONES}/${respuestaId}/versiones/${numero}`,
     );
+    const preguntas = Array.isArray(version.preguntas)
+      ? version.preguntas
+      : [];
+    const respuestas = new Map(
+      (version.respuestas ?? []).map((item) => [
+        String(item.pregunta_id),
+        item.valor,
+      ]),
+    );
+    const filas = preguntas
+      .map(
+        (pregunta) => `
+          <tr>
+            <th scope="row">${escapar(pregunta.enunciado)}</th>
+            <td>${escapar(
+              formatearValor(respuestas.get(String(pregunta.id))),
+            )}</td>
+          </tr>
+        `,
+      )
+      .join('');
 
-    detalle.textContent = `Versión v${version.numero}: ${version.estado} · ${formatearFecha(
-      version.fecha,
-    )} · ${version.observacion || 'Sin comentario'}`;
+    detalle.innerHTML = `
+      <h3 class="tarjeta-titulo">Versión v${escapar(version.numero)}</h3>
+      <p class="panel-apoyo">
+        ${escapar(version.estado)} · ${escapar(formatearFecha(version.fecha))}
+        · ${escapar(version.autor || 'Sin autor')}
+        · ${escapar(version.observacion || 'Sin comentario')}
+      </p>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Pregunta</th>
+              <th scope="col">Respuesta</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              filas ||
+              '<tr><td colspan="2" class="text-center text-muted py-3">La versión no tiene respuestas registradas.</td></tr>'
+            }
+          </tbody>
+        </table>
+      </div>
+    `;
     detalle.classList.remove('d-none');
   } catch (error) {
     detalle.textContent = error.message;
@@ -141,8 +274,17 @@ async function cargar() {
       `${API_CENSOS}/${encodeURIComponent(censoId)}`,
     );
     const respuestas = await obtenerJson(API_RESPUESTAS);
+    const centro = await obtenerCentroSesion();
+
+    if (!centro) {
+      mensaje('No se pudo identificar tu centro.');
+      return;
+    }
+
     const respuesta = respuestas.find(
-      (item) => item.codigoCenso === censo.codigo,
+      (item) =>
+        item.codigoCenso === censo.codigo &&
+        esCentroDeRespuesta(item, centro),
     );
 
     if (!respuesta) {
@@ -165,6 +307,7 @@ async function cargar() {
 
     renderVersiones(versiones);
   } catch (error) {
+    titulo.textContent = 'Historial de versiones no disponible';
     mensaje(escapar(error.message));
   }
 }

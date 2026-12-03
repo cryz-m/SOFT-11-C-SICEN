@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/estilos.css">
   <script src="../js/guard.js"></script>
+  <script src="../js/config.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -21,7 +22,7 @@
           <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
           <span class="badge text-bg-secondary">Encargado</span>
         </p>
-        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
       </div>
       <nav aria-label="Secciones del Encargado">
         <ul class="nav nav-pills gap-2">
@@ -39,16 +40,16 @@
 
     <section class="panel">
       <h1 class="panel-titulo">Detalle del censo</h1>
-      <p class="panel-apoyo mb-4" id="censo-titulo">Censo de Matrícula 2026 · CEN-2026-01</p>
+      <p class="panel-apoyo mb-4" id="censo-titulo">Cargando censo...</p>
 
       <h2 class="panel-seccion">Datos del censo</h2>
       <div class="rejilla-cinco">
         <div class="tarjeta ancho-completo">
           <i class="bi bi-calendar-check tarjeta-icono" aria-hidden="true"></i>
-          <h3 class="tarjeta-titulo-destacado" id="censo-oferta">Todos los niveles</h3>
-          <p class="mb-2" id="censo-fechas">Apertura: 15/01/2026 · Cierre: 30/10/2026</p>
-          <span class="badge estado-badge estado-aceptado" id="censo-estado">
-            <i class="bi bi-unlock" aria-hidden="true"></i> Abierto
+          <h3 class="tarjeta-titulo-destacado" id="censo-oferta">—</h3>
+          <p class="mb-2" id="censo-fechas">Cargando fechas...</p>
+          <span class="badge estado-badge estado-borrador" id="censo-estado">
+            Cargando...
           </span>
         </div>
       </div>
@@ -70,31 +71,9 @@
         </thead>
         <tbody id="tabla-formularios-censo">
           <tr>
-            <th scope="row" id="fol-2026-001">FOL-2026-001</th>
-            <td>Matrícula 2026</td>
-            <td>2</td>
-            <td>
-              <span class="badge estado-badge estado-revision">
-                <i class="bi bi-hourglass-split" aria-hidden="true"></i> En revisión
-              </span>
-            </td>
-            <td>
-              <a class="btn btn-outline-secondary btn-sm" href="formulario-censal.html" aria-label="Ver FOL-2026-001">Ver</a>
-              <a class="btn btn-outline-secondary btn-sm" href="historial-versiones.html" aria-label="Versiones de FOL-2026-001">Versiones</a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row" id="fol-2026-003">FOL-2026-003</th>
-            <td>Aulas y laboratorios 2026</td>
-            <td>1</td>
-            <td>
-              <span class="badge estado-badge estado-borrador">
-                <i class="bi bi-pencil" aria-hidden="true"></i> Borrador
-              </span>
-            </td>
-            <td>
-              <a class="btn btn-primary btn-sm" href="formulario-censal.html" aria-label="Continuar FOL-2026-003">Continuar</a>
-              <a class="btn btn-outline-secondary btn-sm" href="historial-versiones.html" aria-label="Versiones de FOL-2026-003">Versiones</a>
+            <td colspan="5" class="text-center text-muted py-3">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Cargando formularios...
             </td>
           </tr>
         </tbody>
@@ -116,5 +95,6 @@
     <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
   </footer>
   <script src="../js/detalle-censo.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
 </body>
 </html>

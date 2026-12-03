@@ -8,7 +8,13 @@ export const ESTADO_USUARIO = ['ACTIVO', 'INACTIVO'];
 
 export const ESTADO_CENSO = ['ABIERTO', 'PAUSADO', 'CERRADO'];
 
-export const ESTADO_FORMULARIO = [
+export const ESTADO_FORMULARIO_CENSAL = [
+  'BORRADOR',
+  'PUBLICADO',
+  'ARCHIVADO',
+];
+
+export const ESTADO_RESPUESTA = [
   'BORRADOR',
   'EN_REVISION',
   'SUBSANAR',
@@ -16,11 +22,7 @@ export const ESTADO_FORMULARIO = [
   'FINALIZADO',
 ];
 
-export const ESTADO_RESPUESTA = ESTADO_FORMULARIO;
-
 export const TIPO_PREGUNTA = ['UNICA', 'MULTIPLE', 'DESCRIPCION'];
-
-export const TIPO_DATO = ['TEXTO', 'NUMERO'];
 
 export const ESTADO_OBSERVACION = ['PENDIENTE', 'CORREGIDA'];
 

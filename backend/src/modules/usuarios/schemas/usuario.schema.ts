@@ -44,11 +44,10 @@ export class Usuario {
   centro_id?: Types.ObjectId;
 
   @Prop({
-    type: [Types.ObjectId],
-    ref: 'Centro',
+    type: [String],
     default: [],
   })
-  centro_ids?: Types.ObjectId[];
+  circuito_ids?: string[];
 
   @Prop()
   ultimo_acceso_en?: Date;

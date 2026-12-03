@@ -1,4 +1,4 @@
-const API_CENSO = '/api/v1/encargado/censos';
+const API_CENSO = apiUrl('/encargado/censos');
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -25,7 +25,7 @@ function escapar(valor) {
 }
 
 async function obtenerJson(url) {
-  const respuesta = await fetch(url);
+  const respuesta = await apiFetch(url);
 
   if (!respuesta.ok) {
     throw new Error('No se pudo cargar el censo');
@@ -42,72 +42,84 @@ function formatearFecha(valor) {
     : '—';
 }
 
-function badgeEstado(estado) {
+function badgeCenso(estado) {
   if (estado === 'ABIERTO') {
     return { clase: 'estado-aceptado', icono: 'bi-unlock' };
   }
-
   if (estado === 'PAUSADO') {
     return { clase: 'estado-pendiente', icono: 'bi-pause-circle' };
   }
-
   if (estado === 'CERRADO') {
     return { clase: 'estado-finalizado', icono: 'bi-lock' };
   }
+  return { clase: 'estado-borrador', icono: 'bi-pencil' };
+}
 
+function badgeFormulario(estado) {
+  if (estado === 'PUBLICADO') {
+    return { clase: 'estado-aceptado', icono: 'bi-check-circle' };
+  }
+  if (estado === 'ARCHIVADO') {
+    return { clase: 'estado-finalizado', icono: 'bi-lock' };
+  }
   return { clase: 'estado-borrador', icono: 'bi-pencil' };
 }
 
 function mensaje(texto) {
   tbody.innerHTML = `
     <tr>
-      <td colspan="5" class="text-center text-muted py-3">${texto}</td>
+      <td colspan="5" class="text-center text-muted py-3">
+        ${escapar(texto)}
+      </td>
     </tr>
   `;
 }
 
-function renderFormulario(censo) {
-  const formulario = String(censo.formulario ?? '').trim();
+function renderFormularios(censo) {
+  const formularios = Array.isArray(censo.formularios)
+    ? censo.formularios
+    : [];
+  const id = censo._id ?? censo.id;
 
-  if (!formulario) {
+  if (formularios.length === 0) {
     mensaje('Este censo no tiene formularios asociados.');
     return;
   }
 
-  const partes = formulario.split('·');
-  const codigo = partes[0]?.trim() || '—';
-  const nombre = partes.slice(1).join('·').trim() || formulario;
-  const estado = String(censo.estado ?? '').toUpperCase();
-  const badge = badgeEstado(estado);
-  const id = censo.id ?? censo._id;
+  tbody.innerHTML = formularios
+    .map((formulario) => {
+      const estado = String(formulario.estado ?? '').toUpperCase();
+      const badge = badgeFormulario(estado);
 
-  tbody.innerHTML = `
-    <tr>
-      <th scope="row">${escapar(codigo)}</th>
-      <td>${escapar(nombre)}</td>
-      <td>1</td>
-      <td>
-        <span class="badge estado-badge ${badge.clase}">
-          <i class="bi ${badge.icono}" aria-hidden="true"></i>
-          ${escapar(estado)}
-        </span>
-      </td>
-      <td>
-        <a
-          class="btn btn-outline-secondary btn-sm"
-          href="formulario-censal.html?censo=${encodeURIComponent(id)}"
-        >
-          Ver
-        </a>
-        <a
-          class="btn btn-outline-secondary btn-sm"
-          href="historial-versiones.html?censo=${encodeURIComponent(id)}"
-        >
-          Versiones
-        </a>
-      </td>
-    </tr>
-  `;
+      return `
+        <tr>
+          <th scope="row">${escapar(formulario.codigo)}</th>
+          <td>${escapar(formulario.nombre)}</td>
+          <td>${escapar(formulario.version ?? 1)}</td>
+          <td>
+            <span class="badge estado-badge ${badge.clase}">
+              <i class="bi ${badge.icono}" aria-hidden="true"></i>
+              ${escapar(estado)}
+            </span>
+          </td>
+          <td>
+            <a
+              class="btn btn-outline-secondary btn-sm"
+              href="formulario-censal.html?censo=${encodeURIComponent(id)}"
+            >
+              Ver
+            </a>
+            <a
+              class="btn btn-outline-secondary btn-sm"
+              href="historial-versiones.html?censo=${encodeURIComponent(id)}"
+            >
+              Versiones
+            </a>
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
 }
 
 async function cargar() {
@@ -125,21 +137,31 @@ async function cargar() {
     const censo = await obtenerJson(
       `${API_CENSO}/${encodeURIComponent(censoId)}`,
     );
+    const ofertas = Array.isArray(censo.ofertas)
+      ? censo.ofertas.join(', ')
+      : (censo.oferta ?? '—');
 
     titulo.textContent = `${censo.nombre ?? 'Censo'} · ${censo.codigo ?? ''}`;
-    oferta.textContent = censo.oferta ?? '—';
+    oferta.textContent = ofertas;
     fechas.textContent = `Apertura: ${formatearFecha(
-      censo.apertura,
-    )} · Cierre: ${formatearFecha(censo.cierre)}`;
+      censo.fecha_apertura ?? censo.apertura,
+    )} · Cierre: ${formatearFecha(
+      censo.fecha_cierre ?? censo.cierre,
+    )}`;
 
     const estado = String(censo.estado ?? '').toUpperCase();
-    const badge = badgeEstado(estado);
+    const badge = badgeCenso(estado);
     estadoElemento.className = `badge estado-badge ${badge.clase}`;
     estadoElemento.innerHTML = `<i class="bi ${badge.icono}" aria-hidden="true"></i> ${escapar(estado)}`;
 
-    renderFormulario(censo);
+    renderFormularios(censo);
   } catch (error) {
-    mensaje(escapar(error.message));
+    titulo.textContent = 'Detalle del censo';
+    oferta.textContent = '—';
+    fechas.textContent = error.message;
+    estadoElemento.className = 'badge estado-badge estado-borrador';
+    estadoElemento.textContent = 'Sin censo';
+    mensaje(error.message);
   }
 }
 

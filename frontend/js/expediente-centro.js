@@ -1,5 +1,5 @@
-const API_CENSOS = '/api/v1/encargado/censos';
-const API_CENTRO = '/api/v1/centros';
+const API_CENSOS = apiUrl('/encargado/censos');
+const API_CENTRO = apiUrl('/centros');
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -38,7 +38,7 @@ function usuarioDeSesion() {
 }
 
 async function obtenerJson(url) {
-  const respuesta = await fetch(url);
+  const respuesta = await apiFetch(url);
 
   if (!respuesta.ok) {
     throw new Error('No se pudieron cargar los censos');
@@ -88,13 +88,17 @@ function renderCensos(censos) {
       const id = censo.id ?? censo._id;
       const estado = String(censo.estado ?? '').toUpperCase();
       const badge = badgeEstado(estado);
-      const formularios = censo.formulario ? 1 : 0;
+      const formularios = Array.isArray(censo.formulario_ids)
+        ? censo.formulario_ids.length
+        : censo.formulario
+          ? 1
+          : 0;
 
       return `
         <tr>
           <th scope="row">${escapar(censo.codigo)}</th>
           <td>${escapar(censo.nombre)}</td>
-          <td>${formatearFecha(censo.cierre)}</td>
+          <td>${formatearFecha(censo.fecha_cierre ?? censo.cierre)}</td>
           <td>
             <span class="badge estado-badge ${badge.clase}">
               <i class="bi ${badge.icono}" aria-hidden="true"></i>
@@ -152,7 +156,12 @@ async function cargar() {
       ofertaCentro.textContent = Array.isArray(centro.ofertas)
         ? centro.ofertas.join(', ')
         : '—';
-      regionCentro.textContent = centro.region ?? '—';
+      regionCentro.textContent = centro.circuito ?? '—';
+    } else {
+      nombreCentro.textContent = 'No se pudo cargar el centro';
+      codigoCentro.textContent = '—';
+      ofertaCentro.textContent = '—';
+      regionCentro.textContent = '—';
     }
 
     if (!Array.isArray(censos)) {
@@ -161,6 +170,10 @@ async function cargar() {
 
     renderCensos(censos);
   } catch (error) {
+    nombreCentro.textContent = 'No se pudo cargar el centro';
+    codigoCentro.textContent = '—';
+    ofertaCentro.textContent = '—';
+    regionCentro.textContent = '—';
     tbody.innerHTML = `
       <tr>
         <td colspan="6" class="text-center text-muted py-3">

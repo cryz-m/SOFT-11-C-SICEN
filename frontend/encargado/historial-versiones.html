@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/estilos.css">
   <script src="../js/guard.js"></script>
+  <script src="../js/config.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -21,7 +22,7 @@
           <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
           <span class="badge text-bg-secondary">Encargado</span>
         </p>
-        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
       </div>
       <nav aria-label="Secciones del Encargado">
         <ul class="nav nav-pills gap-2">
@@ -41,7 +42,7 @@
 
     <section class="panel">
       <h1 class="panel-titulo">Historial de versiones del formulario</h1>
-      <p class="panel-apoyo mb-4" id="versiones-titulo">Dotación de Personal 2026 · FOL-2026-002</p>
+      <p class="panel-apoyo mb-4" id="versiones-titulo">Cargando versiones...</p>
 
       <table class="table table-striped align-middle">
         <caption class="caption-accesible">
@@ -59,37 +60,15 @@
         </thead>
         <tbody id="tabla-versiones">
           <tr>
-            <th scope="row" id="version-v1">v1</th>
-            <td>15/09/2026 08:30</td>
-            <td>
-              <span class="badge estado-badge estado-subsanar">
-                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Subsanar
-              </span>
-            </td>
-            <td>María Solís</td>
-            <td>Envío inicial</td>
-            <td>
-              <button type="button" class="btn btn-outline-secondary btn-sm" aria-describedby="version-v1">Ver versión</button>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row" id="version-v0">v0</th>
-            <td>14/09/2026 17:02</td>
-            <td>
-              <span class="badge estado-badge estado-borrador">
-                <i class="bi bi-pencil" aria-hidden="true"></i> Borrador
-              </span>
-            </td>
-            <td>María Solís</td>
-            <td>Creación del formulario</td>
-            <td>
-              <button type="button" class="btn btn-outline-secondary btn-sm" aria-describedby="version-v0">Ver versión</button>
+            <td colspan="6" class="text-center text-muted py-3">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Cargando versiones...
             </td>
           </tr>
         </tbody>
       </table>
 
-      <div id="detalle-version" class="alert alert-info d-none mt-3" role="status"></div>
+      <div id="detalle-version" class="tarjeta d-none mt-3" role="region" aria-live="polite"></div>
 
       <div class="tarjeta mt-4">
         <h2 class="tarjeta-titulo">
@@ -107,5 +86,6 @@
     <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
   </footer>
   <script src="../js/historial-versiones.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
 </body>
 </html>

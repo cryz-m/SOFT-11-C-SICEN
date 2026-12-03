@@ -8,11 +8,13 @@ import {
   Query,
 } from '@nestjs/common';
 
+import { Roles } from '../../common/decorators/roles.decorator';
 import { UsuariosService } from './usuarios.service';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { AsignacionDto, EstadoUsuarioDto } from './dto/asignacion.dto';
 
+@Roles('ADMINISTRADOR_GENERAL')
 @Controller('usuarios')
 export class UsuariosController {
   constructor(private readonly usuarios_service: UsuariosService) {}

@@ -17,6 +17,7 @@ const REEMPLAZOS_HTML = {
 
 let usuarios = [];
 let centros = [];
+let circuitos = [];
 let usuarioEstado = null;
 
 const tbody = document.getElementById('tabla-usuarios');
@@ -54,43 +55,80 @@ function idDe(usuario) {
   return usuario._id ?? usuario.id;
 }
 
-function idsCentros(usuario) {
-  if (Array.isArray(usuario.centro_ids) && usuario.centro_ids.length > 0) {
-    return usuario.centro_ids.map(String);
+function idsAsignacion(usuario) {
+  if (usuario.rol === 'ENCARGADO') {
+    return usuario.centro_id ? [String(usuario.centro_id)] : [];
   }
 
-  return usuario.centro_id ? [String(usuario.centro_id)] : [];
+  if (usuario.rol === 'COLABORADOR_SEGUIMIENTO') {
+    return (usuario.circuito_ids ?? []).map(String);
+  }
+
+  return [];
 }
 
-function textoCentros(usuario) {
+function textoAsignacion(usuario) {
   if (usuario.rol === 'ADMINISTRADOR_GENERAL') {
     return 'Todos los circuitos';
   }
 
-  const ids = idsCentros(usuario);
-  const nombres = centros
-    .filter((centro) => ids.includes(String(centro._id ?? centro.id)))
-    .map((centro) => centro.nombre);
+  if (usuario.rol === 'ENCARGADO') {
+    const centro = centros.find(
+      (item) =>
+        String(item._id ?? item.id) === String(usuario.centro_id ?? ''),
+    );
 
-  return nombres.length > 0 ? nombres.join(', ') : 'Sin centro asignado';
+    return centro
+      ? `${centro.codigo} · ${centro.nombre}`
+      : 'Sin centro asignado';
+  }
+
+  const ids = idsAsignacion(usuario);
+  return ids.length > 0 ? ids.join(', ') : 'Sin circuitos asignados';
 }
 
-function llenarCentros(select) {
+function llenarAsignacion(select, rol, seleccionados = []) {
   select.innerHTML = '';
+  select.disabled = rol === 'ADMINISTRADOR_GENERAL';
 
-  if (centros.length === 0) {
-    const opcion = document.createElement('option');
-    opcion.textContent = 'No hay centros registrados';
-    opcion.disabled = true;
-    select.append(opcion);
+  if (rol === 'ADMINISTRADOR_GENERAL') {
     return;
   }
 
-  for (const centro of centros) {
-    const opcion = document.createElement('option');
-    opcion.value = String(centro._id ?? centro.id);
-    opcion.textContent = `${centro.codigo} · ${centro.nombre}`;
-    select.append(opcion);
+  if (rol === 'ENCARGADO') {
+    if (centros.length === 0) {
+      const opcion = document.createElement('option');
+      opcion.textContent = 'No hay centros registrados';
+      opcion.disabled = true;
+      select.append(opcion);
+      return;
+    }
+
+    for (const centro of centros) {
+      const opcion = document.createElement('option');
+      opcion.value = String(centro._id ?? centro.id);
+      opcion.textContent = `${centro.codigo} · ${centro.nombre}`;
+      select.append(opcion);
+    }
+  } else if (rol === 'COLABORADOR_SEGUIMIENTO') {
+    if (circuitos.length === 0) {
+      const opcion = document.createElement('option');
+      opcion.textContent = 'No hay circuitos registrados';
+      opcion.disabled = true;
+      select.append(opcion);
+      return;
+    }
+
+    for (const circuito of circuitos) {
+      const opcion = document.createElement('option');
+      opcion.value = circuito;
+      opcion.textContent = circuito;
+      select.append(opcion);
+    }
+  }
+
+  for (const opcion of select.options) {
+    opcion.selected = seleccionados.includes(opcion.value);
   }
 }
 
@@ -119,7 +157,7 @@ function render() {
           <th scope="row">${escapar(usuario.nombre)}</th>
           <td>${escapar(usuario.correo)}</td>
           <td>${escapar(rol)}</td>
-          <td>${escapar(textoCentros(usuario))}</td>
+          <td>${escapar(textoAsignacion(usuario))}</td>
           <td>
             <span class="badge estado-badge ${claseEstado}">
               ${escapar(estado)}
@@ -158,21 +196,21 @@ async function cargar() {
 
   usuarios = Array.isArray(listaUsuarios) ? listaUsuarios : [];
   centros = Array.isArray(listaCentros) ? listaCentros : [];
+  circuitos = [
+    ...new Set(
+      centros
+        .map((centro) => String(centro.circuito ?? '').trim())
+        .filter(Boolean),
+    ),
+  ].sort();
 
-  llenarCentros(selectCentros);
-  llenarCentros(selectCentrosEditar);
+  llenarAsignacion(selectCentros, selectRol.value);
+  llenarAsignacion(selectCentrosEditar, selectRolEditar.value);
   render();
 }
 
-function actualizarCentrosPorRol(selectRolActual, selectCentrosActual) {
-  const esAdmin = selectRolActual.value === 'ADMINISTRADOR_GENERAL';
-  selectCentrosActual.disabled = esAdmin;
-
-  if (esAdmin) {
-    for (const opcion of selectCentrosActual.options) {
-      opcion.selected = false;
-    }
-  }
+function actualizarAsignacionPorRol(selectRolActual, selectAsignacionActual) {
+  llenarAsignacion(selectAsignacionActual, selectRolActual.value);
 }
 
 function abrirEdicion(usuario) {
@@ -183,13 +221,11 @@ function abrirEdicion(usuario) {
     usuario.correo ?? '';
   document.getElementById('editar-usuario-password').value = '';
   selectRolEditar.value = usuario.rol;
-
-  const ids = idsCentros(usuario);
-  for (const opcion of selectCentrosEditar.options) {
-    opcion.selected = ids.includes(opcion.value);
-  }
-
-  actualizarCentrosPorRol(selectRolEditar, selectCentrosEditar);
+  llenarAsignacion(
+    selectCentrosEditar,
+    usuario.rol,
+    idsAsignacion(usuario),
+  );
   mostrar(mensajeEdicion, '');
   bootstrap.Modal.getOrCreateInstance(modalEditar).show();
 }
@@ -233,7 +269,7 @@ function centrosSeleccionados(select) {
   return Array.from(select.selectedOptions).map((opcion) => opcion.value);
 }
 
-function validarCentros(rol, seleccionados) {
+function validarAsignacion(rol, seleccionados) {
   if (rol === 'ENCARGADO' && seleccionados.length !== 1) {
     return 'El Encargado requiere exactamente un centro.';
   }
@@ -241,13 +277,13 @@ function validarCentros(rol, seleccionados) {
   return '';
 }
 
-function payloadCentros(rol, seleccionados) {
+function payloadAsignacion(rol, seleccionados) {
   if (rol === 'ENCARGADO') {
     return { centro_id: seleccionados[0] };
   }
 
   if (rol === 'COLABORADOR_SEGUIMIENTO') {
-    return { centro_ids: seleccionados };
+    return { circuito_ids: seleccionados };
   }
 
   return {};
@@ -261,7 +297,7 @@ async function registrarUsuario(evento) {
   const password = document.getElementById('usuario-password').value;
   const rol = selectRol.value;
   const seleccionados = centrosSeleccionados(selectCentros);
-  const errorCentros = validarCentros(rol, seleccionados);
+  const errorCentros = validarAsignacion(rol, seleccionados);
 
   if (errorCentros) {
     mostrar(mensajeRegistro, errorCentros, 'danger');
@@ -273,13 +309,13 @@ async function registrarUsuario(evento) {
     correo,
     password,
     rol,
-    ...payloadCentros(rol, seleccionados),
+    ...payloadAsignacion(rol, seleccionados),
   };
 
   try {
     await api.post('/usuarios', payload);
     formRegistrar.reset();
-    actualizarCentrosPorRol(selectRol, selectCentros);
+    actualizarAsignacionPorRol(selectRol, selectCentros);
     await cargar();
     mostrar(mensajeRegistro, 'Usuario registrado.', 'success');
   } catch (error) {
@@ -296,7 +332,7 @@ async function editarUsuario(evento) {
   const password = document.getElementById('editar-usuario-password').value;
   const rol = selectRolEditar.value;
   const seleccionados = centrosSeleccionados(selectCentrosEditar);
-  const errorCentros = validarCentros(rol, seleccionados);
+  const errorCentros = validarAsignacion(rol, seleccionados);
 
   if (errorCentros) {
     mostrar(mensajeEdicion, errorCentros, 'danger');
@@ -307,7 +343,7 @@ async function editarUsuario(evento) {
     nombre,
     correo,
     rol,
-    ...payloadCentros(rol, seleccionados),
+    ...payloadAsignacion(rol, seleccionados),
   };
 
   if (password) {
@@ -330,10 +366,10 @@ function configurarEventos() {
   btnEstado.addEventListener('click', confirmarEstado);
 
   selectRol.addEventListener('change', () =>
-    actualizarCentrosPorRol(selectRol, selectCentros),
+    actualizarAsignacionPorRol(selectRol, selectCentros),
   );
   selectRolEditar.addEventListener('change', () =>
-    actualizarCentrosPorRol(selectRolEditar, selectCentrosEditar),
+    actualizarAsignacionPorRol(selectRolEditar, selectCentrosEditar),
   );
 
   tbody.addEventListener('click', (evento) => {
@@ -367,6 +403,16 @@ async function iniciar() {
   try {
     await cargar();
   } catch (error) {
+    if (tbody) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" class="text-center text-muted py-3">
+            ${escapar(error.message)}
+          </td>
+        </tr>
+      `;
+    }
+
     mostrar(mensajeUsuarios, error.message, 'danger');
   }
 }

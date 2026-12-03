@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
-import { TIPO_DATO, TIPO_PREGUNTA } from '../../../common/estados';
+import { TIPO_PREGUNTA } from '../../../common/estados';
 
 @Schema({ _id: false })
 export class Validaciones {
@@ -18,9 +18,6 @@ export class Validaciones {
 
   @Prop()
   patron?: string;
-
-  @Prop({ type: String, enum: TIPO_DATO, default: 'TEXTO' })
-  tipo_dato?: string;
 }
 
 export const ValidacionesSchema = SchemaFactory.createForClass(Validaciones);
@@ -29,9 +26,6 @@ export const ValidacionesSchema = SchemaFactory.createForClass(Validaciones);
 export class Pregunta {
   @Prop({ required: true })
   id: string;
-
-  @Prop({ required: false })
-  codigo?: string;
 
   @Prop({ required: true, type: String, enum: TIPO_PREGUNTA })
   tipo: string;

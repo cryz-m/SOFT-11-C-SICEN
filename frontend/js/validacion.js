@@ -269,7 +269,7 @@
 
     return valido;
   }
-
+  // prevenir todos los default
   document.addEventListener(
     'submit',
     function (evento) {
@@ -300,7 +300,10 @@
         return;
       }
 
-      if (boton.hasAttribute('data-bs-dismiss')) {
+      if (
+        boton.hasAttribute('data-bs-dismiss') ||
+        boton.hasAttribute('data-no-validar')
+      ) {
         return;
       }
 

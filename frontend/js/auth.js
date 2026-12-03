@@ -1,9 +1,15 @@
 import { api } from './api.js';
 
 const CLAVE_SESION = 'sicen_usuario';
+const CLAVE_TOKEN = 'sicen_token';
 
 export async function iniciarSesion(correo, password) {
-  const usuario = await api.post('/auth/login', { correo, password });
+  const { token, usuario } = await api.post('/auth/login', {
+    correo,
+    password,
+  });
+
+  sessionStorage.setItem(CLAVE_TOKEN, token);
   sessionStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
   return usuario;
 }
@@ -26,7 +32,13 @@ export function usuarioActual() {
 export function exigirSesion(roles = [], loginUrl = '../login.html') {
   const usuario = usuarioActual();
 
-  if (!usuario || (roles.length > 0 && !roles.includes(usuario.rol))) {
+  const token = sessionStorage.getItem(CLAVE_TOKEN);
+
+  if (
+    !usuario ||
+    !token ||
+    (roles.length > 0 && !roles.includes(usuario.rol))
+  ) {
     window.location.replace(loginUrl);
     return null;
   }
@@ -35,15 +47,10 @@ export function exigirSesion(roles = [], loginUrl = '../login.html') {
 }
 
 export async function cerrarSesion(loginUrl = '../login.html') {
-  const usuario = usuarioActual();
-
   try {
-    if (usuario?._id) {
-      await api.post(
-        `/auth/logout?usuario_id=${encodeURIComponent(usuario._id)}`,
-      );
-    }
+    await api.post('/auth/logout');
   } finally {
+    sessionStorage.removeItem(CLAVE_TOKEN);
     sessionStorage.removeItem(CLAVE_SESION);
     window.location.replace(loginUrl);
   }

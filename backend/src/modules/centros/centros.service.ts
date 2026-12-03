@@ -49,8 +49,10 @@ export class CentrosService {
   }
 
   async create(dto: CreateCentroDto) {
-    if (!dto.codigo || !dto.nombre || !dto.region) {
-      throw new BadRequestException('codigo, nombre y region son obligatorios');
+    if (!dto.codigo || !dto.nombre || !dto.region || !dto.circuito) {
+      throw new BadRequestException(
+        'codigo, nombre, region y circuito son obligatorios',
+      );
     }
 
     const codigo = dto.codigo.toUpperCase().trim();
@@ -63,11 +65,20 @@ export class CentrosService {
       throw new BadRequestException('Estado inválido');
     }
 
+    const ofertas = this.normalizarOfertas(dto.ofertas);
+
+    if (ofertas.length === 0) {
+      throw new BadRequestException(
+        'El centro requiere al menos una oferta educativa',
+      );
+    }
+
     return this.centro_model.create({
       codigo,
       nombre: dto.nombre.trim(),
       region: dto.region.trim(),
-      ofertas: this.normalizarOfertas(dto.ofertas),
+      circuito: dto.circuito.trim(),
+      ofertas,
       estado: dto.estado ?? 'ACTIVO',
     });
   }
@@ -100,8 +111,20 @@ export class CentrosService {
       centro.region = dto.region.trim();
     }
 
+    if (dto.circuito !== undefined) {
+      centro.circuito = dto.circuito.trim();
+    }
+
     if (dto.ofertas !== undefined) {
-      centro.ofertas = this.normalizarOfertas(dto.ofertas);
+      const ofertas = this.normalizarOfertas(dto.ofertas);
+
+      if (ofertas.length === 0) {
+        throw new BadRequestException(
+          'El centro requiere al menos una oferta educativa',
+        );
+      }
+
+      centro.ofertas = ofertas;
     }
 
     if (dto.estado !== undefined) {
@@ -116,14 +139,12 @@ export class CentrosService {
   }
 
   async colaboradores(id: string) {
-    await this.findOne(id);
+    const centro = await this.findOne(id);
 
     return this.usuario_model
       .find({
-        $or: [
-          { centro_id: new Types.ObjectId(id) },
-          { centro_ids: new Types.ObjectId(id) },
-        ],
+        rol: 'COLABORADOR_SEGUIMIENTO',
+        circuito_ids: centro.circuito,
       })
       .select('-password_hash')
       .sort({ nombre: 1 })

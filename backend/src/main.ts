@@ -10,9 +10,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api/v1');
- 
-  // Permite la comunicación entre dominios diferentes
-  app.enableCors();
+
+  // Permite la comunicación entre el frontend y la API en orígenes distintos.
+  const origenes = process.env.CORS_ORIGIN?.split(',')
+    .map((origen) => origen.trim())
+    .filter(Boolean);
+
+  app.enableCors(origenes?.length ? { origin: origenes } : undefined);
  
   // Valida AUTOMÁTICAMENTE los datos que llegan, usando las reglas de los DTO.
   app.useGlobalPipes(

@@ -1,140 +1,157 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Centros asignados | SICEN</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/estilos.css">
-  <script src="../js/guard.js"></script>
-</head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Centros asignados | SICEN</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/estilos.css" />
+    <script src="../js/guard.js"></script>
+    <script src="../js/config.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header class="bg-white border-bottom">
-    <div class="envoltorio py-3">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <p class="mb-0">
-          <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
-          <span class="badge text-bg-secondary">Colaborador de Seguimiento</span>
-        </p>
-        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
-      </div>
-      <nav aria-label="Secciones del Colaborador de Seguimiento">
-        <ul class="nav nav-pills gap-2">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="centros-asignados.html">Centros asignados</a></li>
-          <li class="nav-item"><a class="nav-link" href="formularios-remitidos.html">Formularios remitidos</a></li>
-          <li class="nav-item"><a class="nav-link" href="reportes.html">Reportes</a></li>
-          <li class="nav-item"><a class="nav-link" href="historial-gestiones.html">Historial de gestiones</a></li>
-          <li class="nav-item"><a class="nav-link" href="historial-propio.html">Historial propio</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="contenido" class="envoltorio py-4">
-    <section class="panel">
-      <h1 class="panel-titulo">Centros asignados</h1>
-      <p class="panel-apoyo mb-4">Circuito 01 - San José</p>
-
-      <h2 class="panel-seccion">Filtros</h2>
-      <form novalidate>
-        <div class="row g-3 align-items-end">
-          <div class="col-md-4">
-            <label for="estado" class="form-label">Estado de los formularios</label>
-            <select class="form-select" id="estado">
-              <option>Todos los estados</option>
-              <option>Borrador</option>
-              <option>En revisión</option>
-              <option>Subsanar</option>
-              <option>Aceptado</option>
-              <option>Finalizado</option>
-            </select>
-          </div>
-          <div class="col-md-4">
-            <label for="busqueda" class="form-label">Buscar centro</label>
-            <input type="search" class="form-control" id="busqueda" placeholder="Código o nombre">
-          </div>
-          <div class="col-md-4">
-            <button type="button" class="btn btn-primary w-100" id="btn-filtrar">Filtrar</button>
-          </div>
+    <header class="bg-white border-bottom">
+      <div class="envoltorio py-3">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+        >
+          <p class="mb-0">
+            <a class="fw-semibold text-decoration-none" href="../landing.html"
+              >SICEN</a
+            >
+            <span class="badge text-bg-secondary"
+              >Colaborador de Seguimiento</span
+            >
+          </p>
+          <a
+            class="panel-apoyo text-decoration-none"
+            href="../login.html"
+            data-cerrar-sesion
+            >Cerrar sesi&oacute;n</a
+          >
         </div>
-      </form>
+        <nav aria-label="Secciones del Colaborador de Seguimiento">
+          <ul class="nav nav-pills gap-2">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="centros-asignados.html"
+                >Centros asignados</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="formularios-remitidos.html"
+                >Formularios remitidos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="reportes.html">Reportes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="historial-gestiones.html"
+                >Historial de gestiones</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="historial-propio.html"
+                >Historial propio</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-      <h2 class="panel-seccion">Lista de centros</h2>
-      <table class="table table-striped align-middle">
-        <caption class="caption-accesible">
-          Centros educativos del circuito asignado, con su estado actual y la cantidad de formularios pendientes.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Código</th>
-            <th scope="col">Centro educativo</th>
-            <th scope="col">Formularios</th>
-            <th scope="col">Pendientes</th>
-            <th scope="col">Estado</th>
-          </tr>
-        </thead>
-        <tbody id="tabla-centros">
-          <tr>
-            <th scope="row">10101</th>
-            <td>Centro Educativo Escuela Central</td>
-            <td>4</td>
-            <td>1</td>
-            <td>
-              <span class="badge estado-badge estado-revision">
-                <i class="bi bi-hourglass-split" aria-hidden="true"></i> En revisión
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">10102</th>
-            <td>Centro Educativo Escuela de Santa Ana</td>
-            <td>3</td>
-            <td>1</td>
-            <td>
-              <span class="badge estado-badge estado-subsanar">
-                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Subsanar
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">10105</th>
-            <td>Centro Educativo Escuela de Alajuelita</td>
-            <td>5</td>
-            <td>0</td>
-            <td>
-              <span class="badge estado-badge estado-aceptado">
-                <i class="bi bi-check-circle" aria-hidden="true"></i> Aceptado
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">10108</th>
-            <td>Centro Educativo Escuela de Tibás</td>
-            <td>2</td>
-            <td>2</td>
-            <td>
-              <span class="badge estado-badge estado-borrador">
-                <i class="bi bi-pencil" aria-hidden="true"></i> Borrador
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="panel-apoyo mb-0">
-        Si el Colaborador no tiene centros asignados, la lista se muestra vacía con un mensaje.
-      </p>
-    </section>
-  </main>
+    <main id="contenido" class="envoltorio py-4">
+      <section class="panel">
+        <h1 class="panel-titulo">Centros asignados</h1>
+        <p class="panel-apoyo mb-4" id="circuito-asignado">Cargando circuitos...</p>
 
-  <footer class="envoltorio pb-4">
-    <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
-  </footer>
-  <script src="../js/centros-asignados.js"></script>
-  <script src="../js/validacion.js"></script>
-</body>
+        <h2 class="panel-seccion">Filtros</h2>
+        <form novalidate>
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label for="estado" class="form-label"
+                >Estado de los formularios</label
+              >
+              <select class="form-select" id="estado">
+                <option>Todos los estados</option>
+                <option>Borrador</option>
+                <option>En revisión</option>
+                <option>Subsanar</option>
+                <option>Aceptado</option>
+                <option>Finalizado</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="busqueda" class="form-label">Buscar centro</label>
+              <input
+                type="search"
+                class="form-control"
+                id="busqueda"
+                placeholder="Código o nombre"
+              />
+            </div>
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                id="btn-filtrar"
+              >
+                Filtrar
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <h2 class="panel-seccion">Lista de centros</h2>
+        <table class="table table-striped align-middle">
+          <caption class="caption-accesible">
+            Centros educativos del circuito asignado, con su estado actual y la
+            cantidad de formularios pendientes.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Centro educativo</th>
+              <th scope="col">Formularios</th>
+              <th scope="col">Pendientes</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-centros">
+            <tr>
+              <td colspan="5" class="text-center text-muted py-3">
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                Cargando centros...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="panel-apoyo mb-0">
+          Si el Colaborador no tiene centros asignados, la lista se muestra
+          vacía con un mensaje.
+        </p>
+      </section>
+    </main>
+
+    <footer class="envoltorio pb-4">
+      <p class="panel-apoyo mb-0">Ministerio de Educación Pública — SICEN</p>
+    </footer>
+    <script src="../js/centros-asignados.js"></script>
+    <script src="../js/validacion.js"></script>
+    <script src="../js/cerrar-sesion.js"></script>
+  </body>
 </html>

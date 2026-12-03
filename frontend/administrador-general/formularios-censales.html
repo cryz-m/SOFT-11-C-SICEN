@@ -15,7 +15,8 @@
     <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/estilos.css" />
-  </head>
+    <script src="../js/config.js"></script>
+</head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -30,7 +31,10 @@
             >
             <span class="badge text-bg-secondary">Administrador General</span>
           </p>
-          <a class="panel-apoyo text-decoration-none" href="../login.html"
+          <a
+            class="panel-apoyo text-decoration-none"
+            href="../login.html"
+            data-cerrar-sesion
             >Cerrar sesión</a
           >
         </div>
@@ -117,7 +121,14 @@
                 <th scope="col">Acciones</th>
               </tr>
             </thead>
-            <tbody id="tabla-formularios"></tbody>
+            <tbody id="tabla-formularios">
+              <tr>
+                <td colspan="7" class="text-center text-muted py-3">
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  Cargando formularios...
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
 
@@ -195,10 +206,18 @@
               />
             </div>
             <div class="mb-3">
-              <label for="crear-pregunta" class="form-label"
-                >Primera pregunta</label
-              >
-              <textarea class="form-control" id="crear-pregunta" rows="3" required>Identificación del centro educativo</textarea>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="form-label mb-0">Preguntas</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  id="btn-agregar-pregunta-crear"
+                  data-no-validar
+                >
+                  Agregar pregunta
+                </button>
+              </div>
+              <div id="crear-preguntas"></div>
             </div>
             <div class="form-check">
               <input
@@ -347,24 +366,37 @@
               />
             </div>
             <div class="mb-3">
-              <label for="editar-version" class="form-label">Versión</label>
+              <label for="editar-version" class="form-label">Versión (automática)</label>
               <input
                 type="number"
                 class="form-control"
                 id="editar-version"
                 min="1"
+                readonly
                 required
               />
             </div>
-            <div>
+            <div class="mb-3">
               <label for="editar-estado" class="form-label">Estado</label>
               <select class="form-select" id="editar-estado">
                 <option value="BORRADOR">Borrador</option>
-                <option value="EN_REVISION">En revisión</option>
-                <option value="SUBSANAR">Subsanar</option>
-                <option value="ACEPTADO">Aceptado</option>
-                <option value="FINALIZADO">Finalizado</option>
+                <option value="PUBLICADO">Publicado</option>
+                <option value="ARCHIVADO">Archivado</option>
               </select>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="form-label mb-0">Preguntas</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-sm"
+                  id="btn-agregar-pregunta-editar"
+                  data-no-validar
+                >
+                  Agregar pregunta
+                </button>
+              </div>
+              <div id="editar-preguntas"></div>
             </div>
             <div id="mensaje-editar" class="alert d-none mt-3" role="status"></div>
           </div>
@@ -440,6 +472,7 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="../js/formularios.js"></script>
+    <script src="../js/cerrar-sesion.js"></script>
     <script src="../js/validacion.js"></script>
 </body>
 </html>

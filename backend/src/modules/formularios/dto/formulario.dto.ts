@@ -5,7 +5,6 @@ import {
   IsBoolean,
   IsIn,
   IsInt,
-  IsMongoId,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -16,8 +15,7 @@ import {
 } from 'class-validator';
 
 import {
-  ESTADO_FORMULARIO,
-  TIPO_DATO,
+  ESTADO_FORMULARIO_CENSAL,
   TIPO_PREGUNTA,
 } from '../../../common/estados';
 
@@ -41,20 +39,12 @@ export class ValidacionesDto {
   @IsOptional()
   @IsString()
   patron?: string;
-
-  @IsOptional()
-  @IsIn(TIPO_DATO)
-  tipo_dato?: string;
 }
 
 export class PreguntaDto {
   @IsString()
   @IsNotEmpty()
   id: string;
-
-  @IsOptional()
-  @IsString()
-  codigo?: string;
 
   @IsIn(TIPO_PREGUNTA)
   tipo: string;
@@ -92,12 +82,7 @@ export class CreateFormularioDto {
   nombre: string;
 
   @IsOptional()
-  @IsInt()
-  @Min(1)
-  version?: number;
-
-  @IsOptional()
-  @IsIn(ESTADO_FORMULARIO)
+  @IsIn(ESTADO_FORMULARIO_CENSAL)
   estado?: string;
 
   @IsArray()
@@ -110,8 +95,6 @@ export class CreateFormularioDto {
   @IsBoolean()
   es_plantilla?: boolean;
 
-  @IsMongoId()
-  creado_por: string;
 }
 
 export class UpdateFormularioDto {
@@ -126,12 +109,7 @@ export class UpdateFormularioDto {
   nombre?: string;
 
   @IsOptional()
-  @IsInt()
-  @Min(1)
-  version?: number;
-
-  @IsOptional()
-  @IsIn(ESTADO_FORMULARIO)
+  @IsIn(ESTADO_FORMULARIO_CENSAL)
   estado?: string;
 
   @IsOptional()
@@ -155,8 +133,6 @@ export class DuplicarFormularioDto {
   @Length(3, 150)
   nombre: string;
 
-  @IsMongoId()
-  creado_por: string;
 
   @IsOptional()
   @IsBoolean()

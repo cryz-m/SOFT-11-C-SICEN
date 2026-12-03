@@ -10,7 +10,12 @@ import { ESTADO_USUARIO } from '../../../common/estados';
   },
 })
 export class Centro {
-  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  @Prop({
+    required: true,
+    trim: true,
+    uppercase: true,
+    match: /^\S+$/,
+  })
   codigo: string;
 
   @Prop({ required: true, trim: true, minlength: 3, maxlength: 150 })
@@ -19,7 +24,18 @@ export class Centro {
   @Prop({ required: true, trim: true })
   region: string;
 
-  @Prop({ type: [String], default: [] })
+  @Prop({ required: true, trim: true })
+  circuito: string;
+
+  @Prop({
+    type: [String],
+    required: true,
+    validate: {
+      validator: (ofertas: string[]) =>
+        Array.isArray(ofertas) && ofertas.length > 0,
+      message: 'El centro requiere al menos una oferta educativa',
+    },
+  })
   ofertas: string[];
 
   @Prop({

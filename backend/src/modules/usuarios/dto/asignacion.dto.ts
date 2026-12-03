@@ -4,6 +4,7 @@ import {
   IsIn,
   IsMongoId,
   IsOptional,
+  IsString,
 } from 'class-validator';
 
 import { ESTADO_USUARIO } from '../../../common/estados';
@@ -16,8 +17,8 @@ export class AsignacionDto {
   @IsOptional()
   @IsArray()
   @ArrayUnique()
-  @IsMongoId({ each: true })
-  centro_ids?: string[];
+  @IsString({ each: true })
+  circuito_ids?: string[];
 }
 
 export class EstadoUsuarioDto {

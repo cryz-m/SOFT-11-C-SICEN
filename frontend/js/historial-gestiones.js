@@ -1,5 +1,5 @@
-const API_HISTORIAL = '/api/v1/historial/gestiones';
-const API_CENTROS = '/api/v1/colaborador/centros';
+const API_HISTORIAL = apiUrl('/historial/gestiones');
+const API_CENTROS = apiUrl('/colaborador/centros');
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -26,28 +26,36 @@ function escapar(valor) {
   );
 }
 
-function usuarioDeSesion() {
-  const datos = sessionStorage.getItem('sicen_usuario');
-
-  if (!datos) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(datos);
-  } catch {
-    return null;
-  }
-}
-
 async function obtenerJson(url) {
-  const respuesta = await fetch(url);
+  const respuesta = await apiFetch(url);
+  const datos = await respuesta.json().catch(() => null);
 
   if (!respuesta.ok) {
-    throw new Error('No se pudo cargar el historial');
+    throw new Error(datos?.message ?? 'No se pudo cargar el historial');
   }
 
-  return respuesta.json();
+  return datos;
+}
+
+
+function llenarAcciones() {
+  const acciones = [
+    ...new Set(registros.map((item) => item.accion).filter(Boolean)),
+  ].sort();
+
+  selectAccion.innerHTML = '';
+
+  const todas = document.createElement('option');
+  todas.value = '';
+  todas.textContent = 'Todas las acciones';
+  selectAccion.append(todas);
+
+  for (const accion of acciones) {
+    const opcion = document.createElement('option');
+    opcion.value = accion;
+    opcion.textContent = accion;
+    selectAccion.append(opcion);
+  }
 }
 
 function llenarUsuarios() {
@@ -82,6 +90,23 @@ function ajustarFechas() {
   hasta.value = fechas[fechas.length - 1];
 }
 
+function formatearFechaHora(valor) {
+  const fecha = new Date(valor);
+
+  if (Number.isNaN(fecha.getTime())) {
+    return '—';
+  }
+
+  return fecha.toLocaleString('es-CR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
+
 function render() {
   const usuario = selectUsuario.value;
   const accion = selectAccion.value.trim().toLowerCase();
@@ -113,7 +138,7 @@ function render() {
     .map(
       (item) => `
         <tr>
-          <th scope="row">${escapar(item.fecha)}</th>
+          <th scope="row">${escapar(formatearFechaHora(item.fecha))}</th>
           <td>${escapar(item.usuario)}</td>
           <td><span class="badge text-bg-secondary">${escapar(item.accion)}</span></td>
           <td>${escapar(centros.get(String(item.centro)) ?? item.centro ?? '—')}</td>
@@ -124,16 +149,10 @@ function render() {
 }
 
 async function cargar() {
-  const usuario = usuarioDeSesion();
-
   try {
     const [historial, listaCentros] = await Promise.all([
       obtenerJson(API_HISTORIAL),
-      usuario?._id
-        ? obtenerJson(
-            `${API_CENTROS}?usuario_id=${encodeURIComponent(usuario._id)}`,
-          ).catch(() => [])
-        : Promise.resolve([]),
+      obtenerJson(API_CENTROS).catch(() => []),
     ]);
 
     if (!Array.isArray(historial)) {
@@ -149,6 +168,7 @@ async function cargar() {
     );
 
     llenarUsuarios();
+    llenarAcciones();
     ajustarFechas();
     render();
   } catch (error) {

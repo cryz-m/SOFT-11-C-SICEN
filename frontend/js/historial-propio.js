@@ -1,4 +1,4 @@
-const API_HISTORIAL = '/api/v1/historial/propio';
+const API_HISTORIAL = apiUrl('/historial/propio');
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -38,7 +38,7 @@ function usuarioDeSesion() {
 }
 
 async function obtenerJson(url) {
-  const respuesta = await fetch(url);
+  const respuesta = await apiFetch(url);
 
   if (!respuesta.ok) {
     throw new Error('No se pudo cargar el historial');
@@ -81,6 +81,23 @@ function ajustarFechas() {
   hasta.value = fechas[fechas.length - 1];
 }
 
+function formatearFechaHora(valor) {
+  const fecha = new Date(valor);
+
+  if (Number.isNaN(fecha.getTime())) {
+    return '—';
+  }
+
+  return fecha.toLocaleString('es-CR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
+
 function render() {
   const accion = selectAccion.value.trim().toLowerCase();
   const visibles = registros.filter((item) => {
@@ -115,7 +132,7 @@ function render() {
 
       return `
         <tr>
-          <th scope="row">${escapar(item.fecha)}</th>
+          <th scope="row">${escapar(formatearFechaHora(item.fecha))}</th>
           <td>${escapar(item.accion)}</td>
           <td>${escapar(detalle)}</td>
         </tr>
@@ -139,9 +156,7 @@ async function cargar() {
   }
 
   try {
-    const historial = await obtenerJson(
-      `${API_HISTORIAL}?usuario=${encodeURIComponent(usuario.correo)}`,
-    );
+    const historial = await obtenerJson(API_HISTORIAL);
 
     if (!Array.isArray(historial)) {
       throw new Error('Respuesta inválida del servidor');

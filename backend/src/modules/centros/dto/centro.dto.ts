@@ -1,4 +1,5 @@
 import {
+  ArrayMinSize,
   ArrayUnique,
   IsArray,
   IsIn,
@@ -22,11 +23,15 @@ export class CreateCentroDto {
   @Length(1, 100)
   region: string;
 
-  @IsOptional()
+  @IsString()
+  @Length(1, 100)
+  circuito: string;
+
   @IsArray()
+  @ArrayMinSize(1)
   @ArrayUnique()
   @IsString({ each: true })
-  ofertas?: string[];
+  ofertas: string[];
 
   @IsOptional()
   @IsIn(ESTADO_USUARIO)
@@ -50,7 +55,13 @@ export class UpdateCentroDto {
   region?: string;
 
   @IsOptional()
+  @IsString()
+  @Length(1, 100)
+  circuito?: string;
+
+  @IsOptional()
   @IsArray()
+  @ArrayMinSize(1)
   @ArrayUnique()
   @IsString({ each: true })
   ofertas?: string[];

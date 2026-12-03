@@ -81,7 +81,10 @@ export class UsuariosService {
       }
     }
 
-    const centro_ids = await this.validarCentros(dto.centro_ids);
+    const circuito_ids =
+      dto.rol === 'COLABORADOR_SEGUIMIENTO'
+        ? this.normalizarCircuitos(dto.circuito_ids)
+        : [];
     const password_hash = await bcrypt.hash(dto.password, 10);
 
     const usuario = await this.usuario_model.create({
@@ -91,7 +94,7 @@ export class UsuariosService {
       rol: dto.rol,
       estado: 'ACTIVO',
       centro_id: dto.centro_id ? new Types.ObjectId(dto.centro_id) : undefined,
-      centro_ids,
+      circuito_ids,
     });
 
     if (dto.rol === 'ENCARGADO' && dto.centro_id) {
@@ -109,6 +112,14 @@ export class UsuariosService {
     const usuario = await this.usuario_model.findById(id);
     if (!usuario) {
       throw new NotFoundException('Usuario no encontrado');
+    }
+
+    const rolAnterior = usuario.rol;
+    const centroAnterior = usuario.centro_id?.toString();
+    const nuevoRol = dto.rol ?? usuario.rol;
+
+    if (!ROL_USUARIO.includes(nuevoRol)) {
+      throw new BadRequestException('Rol inválido');
     }
 
     if (dto.nombre !== undefined) {
@@ -131,13 +142,6 @@ export class UsuariosService {
       usuario.password_hash = await bcrypt.hash(dto.password, 10);
     }
 
-    if (dto.rol !== undefined) {
-      if (!ROL_USUARIO.includes(dto.rol)) {
-        throw new BadRequestException('Rol inválido');
-      }
-      usuario.rol = dto.rol;
-    }
-
     if (dto.estado !== undefined) {
       if (!ESTADO_USUARIO.includes(dto.estado)) {
         throw new BadRequestException('Estado inválido');
@@ -145,17 +149,78 @@ export class UsuariosService {
       usuario.estado = dto.estado;
     }
 
+    if (
+      nuevoRol === 'ADMINISTRADOR_GENERAL' &&
+      !usuario.correo.endsWith('@mep.go.cr')
+    ) {
+      throw new BadRequestException(
+        'El Administrador General requiere correo @mep.go.cr',
+      );
+    }
+
+    if (
+      nuevoRol === 'ADMINISTRADOR_GENERAL' &&
+      (dto.centro_id || (dto.circuito_ids && dto.circuito_ids.length > 0))
+    ) {
+      throw new BadRequestException(
+        'El Administrador General no tiene centro ni circuitos asignados',
+      );
+    }
+
+    let centroNuevo = centroAnterior;
+
+    if (nuevoRol === 'ENCARGADO') {
+      centroNuevo = dto.centro_id ?? centroAnterior;
+
+      if (!centroNuevo) {
+        throw new BadRequestException('El encargado requiere un centro');
+      }
+
+      const centro = await this.obtenerCentro(centroNuevo);
+      if (
+        centro.encargado_id &&
+        centro.encargado_id.toString() !== usuario._id.toString()
+      ) {
+        throw new ConflictException('El centro ya tiene un encargado');
+      }
+
+      usuario.centro_id = new Types.ObjectId(centroNuevo);
+      usuario.circuito_ids = [];
+    } else {
+      let circuitoIds: string[] = [];
+
+      if (nuevoRol === 'COLABORADOR_SEGUIMIENTO') {
+        if (dto.circuito_ids !== undefined) {
+          circuitoIds = this.normalizarCircuitos(dto.circuito_ids);
+        } else if (rolAnterior === 'COLABORADOR_SEGUIMIENTO') {
+          circuitoIds = this.normalizarCircuitos(usuario.circuito_ids);
+        }
+      }
+
+      usuario.circuito_ids = circuitoIds;
+      usuario.centro_id = undefined;
+      centroNuevo = undefined;
+    }
+
+    usuario.rol = nuevoRol;
     await usuario.save();
 
-    if (dto.centro_id !== undefined || dto.centro_ids !== undefined) {
-      return this.asignar(id, {
-        centro_id: dto.centro_id,
-        centro_ids: dto.centro_ids,
+    if (centroAnterior && centroAnterior !== centroNuevo) {
+      await this.centro_model.findByIdAndUpdate(centroAnterior, {
+        $unset: { encargado_id: 1 },
       });
     }
 
-    if (usuario.rol === 'ENCARGADO' && !usuario.centro_id) {
-      throw new BadRequestException('El encargado requiere un centro');
+    if (nuevoRol === 'ENCARGADO' && centroNuevo) {
+      if (usuario.estado === 'ACTIVO') {
+        await this.centro_model.findByIdAndUpdate(centroNuevo, {
+          encargado_id: usuario._id,
+        });
+      } else {
+        await this.centro_model.findByIdAndUpdate(centroNuevo, {
+          $unset: { encargado_id: 1 },
+        });
+      }
     }
 
     return this.sanitizar(usuario);
@@ -168,16 +233,42 @@ export class UsuariosService {
 
     this.validarId(id, 'usuario');
 
-    const usuario = await this.usuario_model
-      .findByIdAndUpdate(id, { estado }, { new: true })
-      .select('-password_hash')
-      .lean();
-
+    const usuario = await this.usuario_model.findById(id);
     if (!usuario) {
       throw new NotFoundException('Usuario no encontrado');
     }
 
-    return usuario;
+    if (
+      estado === 'ACTIVO' &&
+      usuario.rol === 'ENCARGADO' &&
+      usuario.centro_id
+    ) {
+      const centro = await this.obtenerCentro(usuario.centro_id.toString());
+
+      if (
+        centro.encargado_id &&
+        centro.encargado_id.toString() !== usuario._id.toString()
+      ) {
+        throw new ConflictException('El centro ya tiene un encargado');
+      }
+    }
+
+    usuario.estado = estado;
+    await usuario.save();
+
+    if (usuario.rol === 'ENCARGADO' && usuario.centro_id) {
+      if (estado === 'INACTIVO') {
+        await this.centro_model.findByIdAndUpdate(usuario.centro_id, {
+          $unset: { encargado_id: 1 },
+        });
+      } else {
+        await this.centro_model.findByIdAndUpdate(usuario.centro_id, {
+          encargado_id: usuario._id,
+        });
+      }
+    }
+
+    return this.sanitizar(usuario);
   }
 
   async asignar(id: string, dto: AsignacionDto) {
@@ -217,14 +308,29 @@ export class UsuariosService {
       }
 
       usuario.centro_id = new Types.ObjectId(dto.centro_id);
-      usuario.centro_ids = [];
-      await this.centro_model.findByIdAndUpdate(dto.centro_id, {
-        encargado_id: usuario._id,
-      });
+      usuario.circuito_ids = [];
+
+      if (usuario.estado === 'ACTIVO') {
+        await this.centro_model.findByIdAndUpdate(dto.centro_id, {
+          encargado_id: usuario._id,
+        });
+      } else {
+        await this.centro_model.findByIdAndUpdate(dto.centro_id, {
+          $unset: { encargado_id: 1 },
+        });
+      }
     }
 
     if (usuario.rol === 'COLABORADOR_SEGUIMIENTO') {
-      usuario.centro_ids = await this.validarCentros(dto.centro_ids);
+      const centroAnterior = usuario.centro_id?.toString();
+
+      if (centroAnterior) {
+        await this.centro_model.findByIdAndUpdate(centroAnterior, {
+          $unset: { encargado_id: 1 },
+        });
+      }
+
+      usuario.circuito_ids = this.normalizarCircuitos(dto.circuito_ids);
       usuario.centro_id = undefined;
     }
 
@@ -259,7 +365,16 @@ export class UsuariosService {
       return usuario.centro_id ? [usuario.centro_id] : [];
     }
 
-    return usuario.centro_ids ?? [];
+    if (!usuario.circuito_ids || usuario.circuito_ids.length === 0) {
+      return [];
+    }
+
+    const centros = await this.centro_model
+      .find({ circuito: { $in: usuario.circuito_ids } })
+      .select('_id')
+      .lean();
+
+    return centros.map((centro) => centro._id);
   }
 
   private validarCreacion(dto: CreateUsuarioDto) {
@@ -276,6 +391,21 @@ export class UsuariosService {
     if (dto.rol === 'ENCARGADO' && !dto.centro_id) {
       throw new BadRequestException('El encargado requiere un centro_id');
     }
+
+    if (dto.rol !== 'ENCARGADO' && dto.centro_id) {
+      throw new BadRequestException(
+        'Solo el Encargado puede tener un centro_id',
+      );
+    }
+
+    if (
+      dto.rol === 'ADMINISTRADOR_GENERAL' &&
+      (dto.circuito_ids?.length ?? 0) > 0
+    ) {
+      throw new BadRequestException(
+        'El Administrador General no tiene circuitos asignados',
+      );
+    }
   }
 
   private async obtenerCentro(centro_id?: string) {
@@ -291,26 +421,21 @@ export class UsuariosService {
     return centro;
   }
 
-  private async validarCentros(centro_ids?: string[]) {
-    if (!centro_ids || centro_ids.length === 0) {
+  private normalizarCircuitos(circuito_ids?: string[]) {
+    if (!circuito_ids || circuito_ids.length === 0) {
       return [];
     }
 
-    const ids = [...new Set(centro_ids)];
-    const invalidos = ids.filter((id) => !Types.ObjectId.isValid(id));
-    if (invalidos.length > 0) {
-      throw new BadRequestException('Uno o más centros son inválidos');
+    const circuitos = circuito_ids.map((circuito) => circuito.trim());
+    const limpios = circuitos.filter(Boolean);
+
+    if (new Set(limpios).size !== limpios.length) {
+      throw new BadRequestException(
+        'Los circuitos asignados no pueden repetirse',
+      );
     }
 
-    const existentes = await this.centro_model.countDocuments({
-      _id: { $in: ids },
-    });
-
-    if (existentes !== ids.length) {
-      throw new NotFoundException('Uno o más centros no existen');
-    }
-
-    return ids.map((id) => new Types.ObjectId(id));
+    return limpios;
   }
 
   private validarId(id: string, entidad: string) {

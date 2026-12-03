@@ -38,8 +38,8 @@ export class UpdateUsuarioDto {
   @IsOptional()
   @IsArray()
   @ArrayUnique()
-  @IsMongoId({ each: true })
-  centro_ids?: string[];
+  @IsString({ each: true })
+  circuito_ids?: string[];
 
   @IsOptional()
   @IsIn(ESTADO_USUARIO)

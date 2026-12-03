@@ -17,9 +17,13 @@ const REEMPLAZOS_HTML = {
 
 const tbody = document.getElementById('tabla-regiones');
 const selectRegion = document.getElementById('filtro-region');
+const selectNivel = document.getElementById('filtro-nivel');
+const thNivel = document.getElementById('th-nivel');
 const boton = document.getElementById('btn-aplicar-filtros');
 const mensaje = document.getElementById('mensaje-reportes');
 const fecha = document.getElementById('fecha-ultimo-corte');
+
+let consolidadoActual = null;
 
 function escapar(valor) {
   return String(valor ?? '').replace(
@@ -30,14 +34,14 @@ function escapar(valor) {
 
 function formatearNumero(valor) {
   const numero = Number(valor);
-  return Number.isFinite(numero) ? formateadorNumero.format(numero) : '0';
+  return Number.isFinite(numero) ? formateadorNumero.format(numero) : '—';
 }
 
 function formatearPorcentaje(valor) {
   const numero = Number(valor);
-  return `${formateadorPorcentaje.format(
-    Number.isFinite(numero) ? numero : 0,
-  )} %`;
+  return Number.isFinite(numero)
+    ? `${formateadorPorcentaje.format(numero)} %`
+    : '—';
 }
 
 function formatearFecha(valor) {
@@ -54,6 +58,65 @@ function mostrar(texto) {
   mensaje.textContent = texto;
   mensaje.className = 'alert alert-danger mt-3';
   mensaje.classList.toggle('d-none', !texto);
+}
+
+function limpiar(texto) {
+  consolidadoActual = null;
+  fecha.textContent = 'Fecha del último corte: —';
+  for (const id of [
+    'kpi-centros',
+    'kpi-completados',
+    'kpi-pendientes',
+    'kpi-subsanar',
+    'kpi-en-proceso',
+    'total-centros',
+    'total-esperados',
+    'total-completados',
+    'total-subsanar',
+    'total-en-proceso',
+    'total-pendientes',
+    'total-avance',
+  ]) {
+    document.getElementById(id).textContent = '—';
+  }
+
+  tbody.innerHTML = `
+    <tr>
+      <td colspan="8" class="text-center text-muted py-3">
+        ${escapar(texto || 'No se pudieron cargar los reportes.')}
+      </td>
+    </tr>
+  `;
+}
+
+async function cargarFiltros() {
+  try {
+    const filtros = await api.get('/reportes/consolidado/filtros');
+    const regiones = Array.isArray(filtros?.regiones)
+      ? filtros.regiones
+      : [];
+
+    selectRegion.innerHTML = '';
+    const todas = document.createElement('option');
+    todas.value = '';
+    todas.textContent = 'Todas las regiones';
+    selectRegion.append(todas);
+
+    for (const region of regiones) {
+      const opcion = document.createElement('option');
+      opcion.value = region;
+      opcion.textContent = region;
+      selectRegion.append(opcion);
+    }
+
+    if (regiones.length === 0) {
+      todas.textContent = 'No hay regiones configuradas';
+    }
+  } catch (error) {
+    selectRegion.innerHTML =
+      '<option disabled selected>No se pudieron cargar las regiones</option>';
+    mostrar(error.message);
+  }
 }
 
 function renderIndicadores(indicadores = {}) {
@@ -84,16 +147,31 @@ function renderTotal(total = {}) {
   document.getElementById('total-completados').textContent = formatearNumero(
     total.completados,
   );
+  document.getElementById('total-subsanar').textContent = formatearNumero(
+    total.subsanar,
+  );
+  document.getElementById('total-en-proceso').textContent = formatearNumero(
+    total.enProceso,
+  );
+  document.getElementById('total-pendientes').textContent = formatearNumero(
+    total.pendientes,
+  );
   document.getElementById('total-avance').textContent = formatearPorcentaje(
     total.porcentajeAvance,
   );
 }
 
-function renderRegiones(regiones = []) {
-  if (regiones.length === 0) {
+const ETIQUETAS_NIVEL = {
+  regiones: 'Región',
+  circuitos: 'Circuito',
+  centros: 'Centro educativo',
+};
+
+function renderGrupos(grupos = []) {
+  if (grupos.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" class="text-center text-muted py-3">
+        <td colspan="8" class="text-center text-muted py-3">
           No hay datos para el filtro seleccionado.
         </td>
       </tr>
@@ -101,19 +179,33 @@ function renderRegiones(regiones = []) {
     return;
   }
 
-  tbody.innerHTML = regiones
+  tbody.innerHTML = grupos
     .map(
-      (region) => `
+      (grupo) => `
         <tr>
-          <th scope="row">${escapar(region.region)}</th>
-          <td>${formatearNumero(region.centros)}</td>
-          <td>${formatearNumero(region.formulariosEsperados)}</td>
-          <td>${formatearNumero(region.completados)}</td>
-          <td>${formatearPorcentaje(region.porcentajeAvance)}</td>
+          <th scope="row">${escapar(grupo.nombre)}</th>
+          <td>${formatearNumero(grupo.centros)}</td>
+          <td>${formatearNumero(grupo.formulariosEsperados)}</td>
+          <td>${formatearNumero(grupo.completados)}</td>
+          <td>${formatearNumero(grupo.subsanar)}</td>
+          <td>${formatearNumero(grupo.enProceso)}</td>
+          <td>${formatearNumero(grupo.pendientes)}</td>
+          <td>${formatearPorcentaje(grupo.porcentajeAvance)}</td>
         </tr>
       `,
     )
     .join('');
+}
+
+function renderConsolidado() {
+  if (!consolidadoActual) {
+    return;
+  }
+
+  const nivel = selectNivel?.value || 'regiones';
+  thNivel.textContent = ETIQUETAS_NIVEL[nivel] ?? 'Grupo';
+  renderGrupos(consolidadoActual[nivel] ?? []);
+  renderTotal(consolidadoActual.total);
 }
 
 async function cargar() {
@@ -132,18 +224,25 @@ async function cargar() {
     fecha.textContent = `Fecha del último corte: ${formatearFecha(
       corte.fechaUltimoCorte,
     )}`;
+    consolidadoActual = consolidado;
     renderIndicadores(consolidado.indicadores);
-    renderRegiones(consolidado.regiones);
-    renderTotal(consolidado.total);
+    renderConsolidado();
     mostrar('');
   } catch (error) {
+    limpiar(error.message);
     mostrar(error.message);
   }
+}
+
+async function iniciar() {
+  await cargarFiltros();
+  await cargar();
 }
 
 const sesion = exigirSesion(['ADMINISTRADOR_GENERAL'], '../login.html');
 
 if (sesion) {
   boton.addEventListener('click', cargar);
-  cargar();
+  selectNivel?.addEventListener('change', renderConsolidado);
+  iniciar();
 }

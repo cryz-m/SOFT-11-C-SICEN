@@ -1,5 +1,5 @@
-const API_CENTROS = '/api/v1/colaborador/centros';
-const API_SEGUIMIENTO = '/api/v1/reportes/seguimiento';
+const API_CENTROS = apiUrl('/colaborador/centros');
+const API_SEGUIMIENTO = apiUrl('/reportes/seguimiento');
 
 const REEMPLAZOS_HTML = {
   '&': '&amp;',
@@ -13,6 +13,7 @@ const tbody = document.getElementById('tabla-centros');
 const btnFiltrar = document.getElementById('btn-filtrar');
 const selectEstado = document.getElementById('estado');
 const inputBusqueda = document.getElementById('busqueda');
+const circuitoAsignado = document.getElementById('circuito-asignado');
 
 let filas = [];
 
@@ -38,7 +39,7 @@ function usuarioDeSesion() {
 }
 
 async function obtenerJson(url) {
-  const respuesta = await fetch(url);
+  const respuesta = await apiFetch(url);
 
   if (!respuesta.ok) {
     throw new Error('No se pudieron cargar los centros');
@@ -133,6 +134,15 @@ function render() {
 async function cargar() {
   const usuario = usuarioDeSesion();
 
+  if (circuitoAsignado) {
+    const circuitos = Array.isArray(usuario?.circuito_ids)
+      ? usuario.circuito_ids
+      : [];
+    circuitoAsignado.textContent = circuitos.length
+      ? circuitos.join(', ')
+      : 'Sin circuitos asignados';
+  }
+
   if (!usuario?._id) {
     tbody.innerHTML = `
       <tr>
@@ -147,7 +157,7 @@ async function cargar() {
   try {
     const [centros, seguimiento] = await Promise.all([
       obtenerJson(
-        `${API_CENTROS}?usuario_id=${encodeURIComponent(usuario._id)}`,
+        API_CENTROS,
       ),
       obtenerJson(API_SEGUIMIENTO),
     ]);
@@ -156,9 +166,23 @@ async function cargar() {
       throw new Error('Respuesta inválida del servidor');
     }
 
-    const mapa = new Map(
-      seguimiento.map((item) => [String(item.codigoCentro), item]),
-    );
+    const mapa = new Map();
+
+    for (const item of seguimiento) {
+      const codigo = String(item.codigoCentro);
+      const acumulado = mapa.get(codigo) ?? {
+        completados: 0,
+        pendientes: 0,
+        enSubsanar: 0,
+        enProceso: 0,
+      };
+
+      acumulado.completados += Number(item.completados ?? 0);
+      acumulado.pendientes += Number(item.pendientes ?? 0);
+      acumulado.enSubsanar += Number(item.enSubsanar ?? 0);
+      acumulado.enProceso += Number(item.enProceso ?? 0);
+      mapa.set(codigo, acumulado);
+    }
 
     filas = centros.map((centro) => {
       const avance = mapa.get(String(centro.codigo));

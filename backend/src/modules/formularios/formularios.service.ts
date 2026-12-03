@@ -8,8 +8,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 
 import {
-  ESTADO_FORMULARIO,
-  TIPO_DATO,
+  ESTADO_FORMULARIO_CENSAL,
   TIPO_PREGUNTA,
 } from '../../common/estados';
 import { Pregunta } from './schemas/pregunta.schemas';
@@ -45,7 +44,8 @@ export class FormulariosService {
       query.es_plantilla = filtros.es_plantilla === 'true';
     }
     if (filtros.activo !== undefined) {
-      query.activo = filtros.activo === 'true';
+      query.estado =
+        filtros.activo === 'true' ? { $ne: 'ARCHIVADO' } : 'ARCHIVADO';
     }
 
     return this.formulario_model.find(query).sort({ creado_en: -1 }).lean();
@@ -53,7 +53,7 @@ export class FormulariosService {
 
   async plantillas() {
     return this.formulario_model
-      .find({ es_plantilla: true, activo: true })
+      .find({ es_plantilla: true, estado: { $ne: 'ARCHIVADO' } })
       .sort({ nombre: 1 })
       .lean();
   }
@@ -69,14 +69,12 @@ export class FormulariosService {
     return formulario;
   }
 
-  async create(dto: CreateFormularioDto) {
-    if (!dto.codigo || !dto.nombre || !dto.creado_por) {
-      throw new BadRequestException(
-        'codigo, nombre y creado_por son obligatorios',
-      );
+  async create(dto: CreateFormularioDto, creado_por: string) {
+    if (!dto.codigo || !dto.nombre) {
+      throw new BadRequestException('codigo y nombre son obligatorios');
     }
 
-    this.validarCreador(dto.creado_por);
+    this.validarCreador(creado_por);
     this.validarPreguntas(dto.preguntas);
 
     const codigo = dto.codigo.toUpperCase().trim();
@@ -88,12 +86,11 @@ export class FormulariosService {
     return this.formulario_model.create({
       codigo,
       nombre: dto.nombre.trim(),
-      version: dto.version ?? 1,
+      version: 1,
       estado: dto.estado ?? 'BORRADOR',
       preguntas: this.normalizarPreguntas(dto.preguntas),
       es_plantilla: dto.es_plantilla ?? false,
-      creado_por: new Types.ObjectId(dto.creado_por),
-      activo: true,
+      creado_por: new Types.ObjectId(creado_por),
     });
   }
 
@@ -104,6 +101,8 @@ export class FormulariosService {
     if (!formulario) {
       throw new NotFoundException('Formulario no encontrado');
     }
+
+    const estadoAnterior = formulario.estado;
 
     if (dto.codigo !== undefined) {
       const codigo = dto.codigo.toUpperCase().trim();
@@ -121,15 +120,21 @@ export class FormulariosService {
       formulario.nombre = dto.nombre.trim();
     }
 
-    if (dto.version !== undefined) {
-      formulario.version = dto.version;
-    }
-
     if (dto.estado !== undefined) {
-      if (!ESTADO_FORMULARIO.includes(dto.estado)) {
+      if (!ESTADO_FORMULARIO_CENSAL.includes(dto.estado)) {
         throw new BadRequestException('Estado de formulario inválido');
       }
       formulario.estado = dto.estado;
+    }
+
+    const publicando =
+      dto.estado === 'PUBLICADO' && estadoAnterior !== 'PUBLICADO';
+
+    if (
+      publicando ||
+      (dto.preguntas !== undefined && formulario.estado === 'PUBLICADO')
+    ) {
+      formulario.version += 1;
     }
 
     if (dto.preguntas !== undefined) {
@@ -150,7 +155,7 @@ export class FormulariosService {
 
     const formulario = await this.formulario_model.findByIdAndUpdate(
       id,
-      { activo: false },
+      { estado: 'ARCHIVADO' },
       { new: true },
     );
 
@@ -161,16 +166,18 @@ export class FormulariosService {
     return { mensaje: 'Formulario archivado', formulario };
   }
 
-  async duplicar(id: string, dto: DuplicarFormularioDto) {
+  async duplicar(
+    id: string,
+    dto: DuplicarFormularioDto,
+    creado_por: string,
+  ) {
     this.validarId(id);
 
-    if (!dto.codigo || !dto.nombre || !dto.creado_por) {
-      throw new BadRequestException(
-        'codigo, nombre y creado_por son obligatorios',
-      );
+    if (!dto.codigo || !dto.nombre) {
+      throw new BadRequestException('codigo y nombre son obligatorios');
     }
 
-    this.validarCreador(dto.creado_por);
+    this.validarCreador(creado_por);
 
     const original = await this.formulario_model.findById(id).lean();
     if (!original) {
@@ -191,8 +198,7 @@ export class FormulariosService {
       preguntas: [...original.preguntas],
       es_plantilla: dto.es_plantilla ?? false,
       plantilla_origen_id: original._id,
-      creado_por: new Types.ObjectId(dto.creado_por),
-      activo: true,
+      creado_por: new Types.ObjectId(creado_por),
     });
   }
 
@@ -227,20 +233,16 @@ export class FormulariosService {
       }
       ordenes.add(pregunta.orden);
 
-      if (
-        (pregunta.tipo === 'UNICA' || pregunta.tipo === 'MULTIPLE') &&
-        (!pregunta.opciones || pregunta.opciones.length < 2)
-      ) {
-        throw new BadRequestException(
-          'Las preguntas UNICA y MULTIPLE requieren al menos dos opciones',
-        );
-      }
+      if (pregunta.tipo === 'UNICA' || pregunta.tipo === 'MULTIPLE') {
+        const opciones = (pregunta.opciones ?? [])
+          .map((opcion) => opcion.trim())
+          .filter(Boolean);
 
-      if (
-        pregunta.validaciones?.tipo_dato &&
-        !TIPO_DATO.includes(pregunta.validaciones.tipo_dato)
-      ) {
-        throw new BadRequestException('Tipo de dato inválido');
+        if (new Set(opciones).size < 2) {
+          throw new BadRequestException(
+            'Las preguntas UNICA y MULTIPLE requieren al menos dos opciones distintas',
+          );
+        }
       }
     }
   }
@@ -249,7 +251,6 @@ export class FormulariosService {
     return preguntas
       .map((pregunta) => ({
         id: pregunta.id,
-        codigo: pregunta.codigo,
         tipo: pregunta.tipo,
         enunciado: pregunta.enunciado.trim(),
         opciones:

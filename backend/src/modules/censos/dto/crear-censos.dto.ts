@@ -1,10 +1,49 @@
-// DTO (Data Transfer Object): define QUÉ datos se aceptan y sus reglas.
-// El ValidationPipe de main.ts lo aplica antes de llegar al controlador.
-
 import {
-  IsArray, IsDateString, IsMongoId, IsOptional, IsString,
-  Length, ArrayMinSize, ArrayUnique,
+  ArrayMinSize,
+  ArrayUnique,
+  IsArray,
+  IsDateString,
+  IsIn,
+  IsMongoId,
+  IsOptional,
+  IsString,
+  Length,
 } from 'class-validator';
+
+import { ESTADO_CENSO } from '../../../common/estados';
+
+export class CrearCensoDto {
+  @IsOptional()
+  @IsString()
+  @Length(1, 50)
+  codigo?: string;
+
+  @IsString()
+  @Length(3, 150)
+  nombre: string;
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayUnique()
+  @IsString({ each: true })
+  ofertas: string[];
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayUnique()
+  @IsMongoId({ each: true })
+  formulario_ids: string[];
+
+  @IsDateString()
+  fecha_apertura: string;
+
+  @IsDateString()
+  fecha_cierre: string;
+
+  @IsOptional()
+  @IsIn(ESTADO_CENSO)
+  estado?: string;
+}
 
 export class ActualizarCensoDto {
   @IsOptional()
@@ -38,4 +77,8 @@ export class ActualizarCensoDto {
   @IsOptional()
   @IsDateString()
   fecha_cierre?: string;
+
+  @IsOptional()
+  @IsIn(ESTADO_CENSO)
+  estado?: string;
 }

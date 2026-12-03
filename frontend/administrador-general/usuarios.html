@@ -15,7 +15,8 @@
     <link rel="stylesheet" href="../css/tokens.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/estilos.css" />
-  </head>
+    <script src="../js/config.js"></script>
+</head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
@@ -30,7 +31,10 @@
             >
             <span class="badge text-bg-secondary">Administrador General</span>
           </p>
-          <a class="panel-apoyo text-decoration-none" href="../login.html"
+          <a
+            class="panel-apoyo text-decoration-none"
+            href="../login.html"
+            data-cerrar-sesion
             >Cerrar sesión</a
           >
         </div>
@@ -84,12 +88,19 @@
                 <th scope="col">Nombre</th>
                 <th scope="col">Correo</th>
                 <th scope="col">Rol</th>
-                <th scope="col">Centro</th>
+                <th scope="col">Asignación</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Acciones</th>
               </tr>
             </thead>
-            <tbody id="tabla-usuarios"></tbody>
+            <tbody id="tabla-usuarios">
+              <tr>
+                <td colspan="6" class="text-center text-muted py-3">
+                  <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                  Cargando usuarios...
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
 
@@ -154,7 +165,7 @@
             </div>
             <div class="col-md-6">
               <label for="usuario-centros" class="form-label"
-                >Centros asignados</label
+                >Asignación</label
               >
               <select
                 class="form-select"
@@ -164,7 +175,7 @@
                 aria-describedby="ayuda-centros"
               ></select>
               <p id="ayuda-centros" class="form-text">
-                Encargado: un centro. Colaborador: uno o varios.
+                Encargado: un centro. Colaborador: uno o varios circuitos.
               </p>
             </div>
           </div>
@@ -242,7 +253,7 @@
             </div>
             <div>
               <label for="editar-usuario-centros" class="form-label"
-                >Centros asignados</label
+                >Asignación</label
               >
               <select
                 class="form-select"
@@ -317,6 +328,7 @@
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="../js/usuarios.js"></script>
+    <script src="../js/cerrar-sesion.js"></script>
     <script src="../js/validacion.js"></script>
 </body>
 </html>

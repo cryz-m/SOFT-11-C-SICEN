@@ -1,4 +1,4 @@
-const API_BASE = '/api/v1';
+const API_BASE = window.SICEN_CONFIG?.API_BASE ?? '/api/v1';
 
 function parseBody(texto) {
   if (!texto) {
@@ -37,7 +37,10 @@ async function solicitar(ruta, opciones = {}) {
     configuracion.body = JSON.stringify(cuerpo);
   }
 
-  const respuesta = await fetch(`${API_BASE}${ruta}`, configuracion);
+  const respuesta = await window.apiFetch(
+    `${API_BASE}${ruta}`,
+    configuracion,
+  );
   const datos = parseBody(await respuesta.text());
 
   if (!respuesta.ok) {

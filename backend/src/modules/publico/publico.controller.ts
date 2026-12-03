@@ -1,5 +1,8 @@
 import { Controller, Get } from '@nestjs/common';
 
+import { Publico } from '../../common/decorators/publico.decorator';
+
+@Publico()
 @Controller('publico')
 export class PublicoController {
   @Get('informacion')

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/config.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -20,7 +21,7 @@
           <a class="fw-semibold text-decoration-none" href="../landing.html">SICEN</a>
           <span class="badge text-bg-secondary">Administrador General</span>
         </p>
-        <a class="panel-apoyo text-decoration-none" href="../login.html">Cerrar sesi&oacute;n</a>
+        <a class="panel-apoyo text-decoration-none" href="../login.html" data-cerrar-sesion>Cerrar sesi&oacute;n</a>
       </div>
       <nav aria-label="Secciones del Administrador General">
         <ul class="nav nav-pills gap-2">
@@ -51,82 +52,49 @@
             <th scope="col">Apertura</th>
             <th scope="col">Cierre</th>
             <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">CEN-2026-01</th>
-            <td>Censo de Matrícula 2026</td>
-            <td>Todos los niveles</td>
-            <td>15/01/2026</td>
-            <td>30/10/2026</td>
-            <td>
-              <span class="badge estado-badge estado-aceptado">
-                <i class="bi bi-unlock" aria-hidden="true"></i> Abierto
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">CEN-2026-02</th>
-            <td>Censo de Dotación de Personal 2026</td>
-            <td>Todos los niveles</td>
-            <td>01/02/2026</td>
-            <td>15/11/2026</td>
-            <td>
-              <span class="badge estado-badge estado-aceptado">
-                <i class="bi bi-unlock" aria-hidden="true"></i> Abierto
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">CEN-2025-04</th>
-            <td>Censo de Infraestructura 2025</td>
-            <td>Todos los niveles</td>
-            <td>01/03/2025</td>
-            <td>30/09/2025</td>
-            <td>
-              <span class="badge estado-badge estado-finalizado">
-                <i class="bi bi-lock" aria-hidden="true"></i> Cerrado
-              </span>
+            <td colspan="7" class="text-center text-muted py-3">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Cargando censos...
             </td>
           </tr>
         </tbody>
       </table>
 
       <h2 class="panel-seccion">Configurar censo</h2>
+      <div id="mensaje-censos" class="alert d-none" role="status"></div>
       <form novalidate>
         <div class="row g-3">
           <div class="col-md-6">
             <label for="censo-nombre" class="form-label">Nombre del censo</label>
-            <input type="text" class="form-control" id="censo-nombre" value="Censo de Matrícula 2026">
+            <input type="text" class="form-control" id="censo-nombre" placeholder="Nombre del censo">
           </div>
           <div class="col-md-6">
-            <label for="censo-oferta" class="form-label">Modelo de oferta educativa</label>
-            <select class="form-select" id="censo-oferta">
-              <option>Todos los niveles</option>
-              <option>Preescolar y primaria</option>
-              <option>Secundaria</option>
+            <label for="censo-oferta" class="form-label">Ofertas educativas</label>
+            <select class="form-select" id="censo-oferta" multiple size="3">
+              <option disabled selected>Cargando ofertas...</option>
             </select>
           </div>
           <div class="col-md-6">
-            <label for="censo-formulario" class="form-label">Formulario censal asociado</label>
-            <select class="form-select" id="censo-formulario">
-              <option>MOD-01 · Matrícula</option>
-              <option>MOD-02 · Dotación de Personal</option>
-              <option>MOD-03 · Infraestructura y Aulas</option>
-              <option>MOD-04 · Programa de Almuerzo</option>
+            <label for="censo-formulario" class="form-label">Formularios censales asociados</label>
+            <select class="form-select" id="censo-formulario" multiple size="3">
+              <option disabled selected>Cargando formularios...</option>
             </select>
           </div>
           <div class="col-md-3">
             <label for="censo-apertura" class="form-label">Fecha de apertura</label>
-            <input type="date" class="form-control" id="censo-apertura" value="2026-01-15">
+            <input type="date" class="form-control" id="censo-apertura">
           </div>
           <div class="col-md-3">
             <label for="censo-cierre" class="form-label">Fecha de cierre</label>
-            <input type="date" class="form-control" id="censo-cierre" value="2026-10-30">
+            <input type="date" class="form-control" id="censo-cierre">
           </div>
         </div>
-        <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#modal-guardar-censo">Guardar configuración</button>
+        <button type="button" class="btn btn-primary mt-3" id="btn-nuevo-censo" data-bs-toggle="modal" data-bs-target="#modal-guardar-censo">Guardar configuración</button>
       </form>
 
       <h2 class="panel-seccion">Controlar estado del censo</h2>
@@ -140,9 +108,7 @@
           <div class="col-md-8">
             <label for="censo-estado" class="form-label">Censo a controlar</label>
             <select class="form-select" id="censo-estado">
-              <option>CEN-2026-01 · Censo de Matrícula 2026 (Abierto)</option>
-              <option>CEN-2026-02 · Censo de Dotación de Personal 2026 (Abierto)</option>
-              <option>CEN-2025-04 · Censo de Infraestructura 2025 (Cerrado)</option>
+              <option disabled selected>Cargando censos...</option>
             </select>
           </div>
           <div class="col-md-4" role="group" aria-label="Acciones sobre el estado del censo" aria-describedby="censo-estado">
@@ -166,25 +132,25 @@
           <p class="mb-2">Estos son los valores que quedarían guardados:</p>
           <ul class="list-group mb-0">
             <li class="list-group-item d-flex justify-content-between">
-              <span class="pie-sistema">Nombre</span><span>Censo de Matrícula 2026</span>
+              <span class="pie-sistema">Nombre</span><span id="resumen-nombre">—</span>
             </li>
             <li class="list-group-item d-flex justify-content-between">
-              <span class="pie-sistema">Formulario asociado</span><span>MOD-01 · Matrícula</span>
+              <span class="pie-sistema">Formularios asociados</span><span id="resumen-formularios">—</span>
             </li>
             <li class="list-group-item d-flex justify-content-between">
-              <span class="pie-sistema">Oferta</span><span>Todos los niveles</span>
+              <span class="pie-sistema">Ofertas</span><span id="resumen-ofertas">—</span>
             </li>
             <li class="list-group-item d-flex justify-content-between">
-              <span class="pie-sistema">Apertura</span><span>15/01/2026</span>
+              <span class="pie-sistema">Apertura</span><span id="resumen-apertura">—</span>
             </li>
             <li class="list-group-item d-flex justify-content-between">
-              <span class="panel-apoyo mb-0">Cierre</span><span>30/10/2026</span>
+              <span class="panel-apoyo mb-0">Cierre</span><span id="resumen-cierre">—</span>
             </li>
           </ul>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary">Guardar configuración</button>
+          <button type="button" class="btn btn-primary" id="btn-guardar-censo">Guardar configuración</button>
         </div>
       </form>
     </div>
@@ -267,6 +233,7 @@
 
   <script src="../js/censos.js"></script>
   <script src="../js/validacion.js"></script>
+  <script src="../js/cerrar-sesion.js"></script>
 </body>
 
 </html>

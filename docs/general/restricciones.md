@@ -7,7 +7,7 @@ El sistema considera las siguientes limitaciones en su planificación:
 - Los roles se nombran de forma canónica: Administrador General, Colaborador de Seguimiento y Encargado.
 - Los roles y permisos estarán predefinidos y serán administrados por el Administrador General.
 - El acceso del Administrador General requerirá un correo con dominio `@mep.go.cr`.
-- El flujo de aprobación del formulario seguirá los estados Borrador, En revisión, Subsanar, Aceptado y Finalizado, con historial auditable.
+- El flujo de revisión de las respuestas seguirá los estados Borrador, En revisión, Subsanar, Aceptado y Finalizado, con historial auditable.
 - Las notificaciones y los instructivos adjuntos quedan fuera del alcance del proyecto.
 - La información debe garantizar confidencialidad, integridad y disponibilidad, especialmente en periodos de apertura y cierre de censos.
 - El sistema no reemplazará los sistemas existentes, sino que se integrará como un nuevo módulo de la plataforma ministerial.

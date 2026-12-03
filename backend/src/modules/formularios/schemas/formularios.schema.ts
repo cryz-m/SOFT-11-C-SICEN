@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Types } from 'mongoose';
 
-import { ESTADO_FORMULARIO } from '../../../common/estados';
+import { ESTADO_FORMULARIO_CENSAL } from '../../../common/estados';
 import { Pregunta, PreguntaSchema } from './pregunta.schemas';
 
 @Schema({
@@ -11,7 +11,7 @@ import { Pregunta, PreguntaSchema } from './pregunta.schemas';
   },
 })
 export class Formulario {
-  @Prop({ required: true, unique: true, trim: true, uppercase: true })
+  @Prop({ required: true, trim: true, uppercase: true })
   codigo: string;
 
   @Prop({ required: true, trim: true, minlength: 3, maxlength: 150 })
@@ -23,7 +23,7 @@ export class Formulario {
   @Prop({
     required: true,
     type: String,
-    enum: ESTADO_FORMULARIO,
+    enum: ESTADO_FORMULARIO_CENSAL,
     default: 'BORRADOR',
   })
   estado: string;
@@ -39,13 +39,10 @@ export class Formulario {
 
   @Prop({ type: Types.ObjectId, ref: 'Usuario', required: true })
   creado_por: Types.ObjectId;
-
-  @Prop({ required: true, default: true })
-  activo: boolean;
 }
 
 export type FormularioDocument = HydratedDocument<Formulario>;
 export const FormularioSchema = SchemaFactory.createForClass(Formulario);
 
 FormularioSchema.index({ codigo: 1 }, { unique: true });
-FormularioSchema.index({ es_plantilla: 1, activo: 1 });
+FormularioSchema.index({ es_plantilla: 1, estado: 1 });
