@@ -62,26 +62,6 @@ La estructura actual del repositorio integrado es la siguiente:
     │       └── requerimientos-funcionales.md
     └── README.md
 
-Los archivos PNG de prototipos se omiten en el árbol: hay 17 en total, 5 por cada rol y 2 compartidas entre la página de bienvenida y el inicio de sesión.
-
----
-
-## Ejecución local
-
-Backend:
-
-```bash
-cd backend
-npm install
-npm run start:dev
-```
-
-Frontend:
-
-```bash
-node frontend/server.js
-```
-
 Abrir:
 
 ```text
